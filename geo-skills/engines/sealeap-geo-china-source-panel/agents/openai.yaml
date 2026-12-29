@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文助手信源类型横向抽样"
+  short_description: "中文助手信源类型横向抽样，核对主来源组、事实支持、局限"
+  default_prompt: "请用 $sealeap-geo-china-source-panel 处理这个问题。有人说某个国产助手只看短视频，如何验证这个说法？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GEO 基准题泄漏与留出验证"
+  short_description: "GEO 基准题泄漏与留出验证，核对重复关系、留出结果、局限"
+  default_prompt: "请用 $sealeap-geo-holdout-panel 处理这个问题。反复用同一批问题改内容，提升到底能不能泛化？按已有资料给出依据和仍需核实的条件。"

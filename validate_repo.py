@@ -7,7 +7,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 KIND = "geo"
@@ -113,7 +113,145 @@ def parse(path):
     )
 
 
+# Only the reviewed files at the exact revisions registered below are valid
+# outbound GitHub references, alongside the linked SeaLeap project roots.
+UPSTREAMS = {
+    "G01": ["GEO-optim/GEO", "c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888", "Apache-2.0"],
+    "G02": ["elmohq/elmo", "42997d3b338192f3d2ca101f13e74fdaa8438d8c", "MIT"],
+    "G03": [
+        "limelit-co/open",
+        "f2eebc925f11fbfabe4123f6052cb58b823ce155",
+        "Apache-2.0",
+    ],
+    "G04": ["ansvisor/ansvisor", "559c583f676bf84cd3e97d087829a2eb59016ad7", "MIT"],
+    "G05": [
+        "vibrantlabsai/ragas",
+        "8c63f10d500c44efbf24fdb9e2920de2104c321c",
+        "Apache-2.0",
+    ],
+    "G06": [
+        "confident-ai/deepeval",
+        "faddf9fdd909f3aa79c564ca24955739570ff8f1",
+        "Apache-2.0",
+    ],
+    "G07": ["microsoft/promptflow", "33a68c9d3cf349d7fdfad1f41969af27543c0406", "MIT"],
+    "G08": [
+        "openai/openai-python",
+        "bf69c6d0b4cd2891da381c2caff3f16048f998b3",
+        "Apache-2.0",
+    ],
+    "G09": [
+        "googleapis/python-genai",
+        "5a43de52539bab3b6538cc8fcfe3eb1ffe691923",
+        "Apache-2.0",
+    ],
+    "G10": [
+        "geo-team-red/geo-optimizer",
+        "fd99d4d9334d06906af1a1346aa60a0259119be8",
+        "MIT",
+    ],
+    "G11": ["oneglanse/oneglanse", "fceb458c31e765f7ab1850151596bc0e80563956", "MIT"],
+    "G12": ["crawlseo/crawlseo", "7f06948973c995cd59e330885d15be12fb500bee", "MIT"],
+    "G13": [
+        "everyinfra/seo-skills",
+        "4bd8646ccef21e8f7c782635a8d47c9015c3bc0e",
+        "Apache-2.0",
+    ],
+    "G14": ["seranking/seo-skills", "a681ed55113e92449fc9328337c8e1ce13509cfa", "MIT"],
+    "G15": [
+        "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+        "8a417253da24e8378b609f71fd68411e42d7da7f",
+        "MIT",
+    ],
+    "G16": [
+        "google/robotstxt",
+        "22b355ff855419e6a3ff8ff09c0ad7fdb17116f9",
+        "Apache-2.0",
+    ],
+}
+PUBLIC_GUIDANCE = {
+    "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+    "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+    "https://www.cnipa.gov.cn/art/2026/5/20/art_104_206437.html",
+    "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository",
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+    "https://www.apache.org/licenses/LICENSE-2.0",
+    "https://opensource.org/license/mit",
+}
+
+
+def review_sources(check, data, known):
+    register = parse(COLLECTION / "assets/github-sources.json")
+    review = read(ROOT / "UPSTREAM_REVIEW.md")
+    rights = read(ROOT / "THIRD_PARTY_NOTICES.md")
+    by_id = {}
+    hashes = r"[a-f0-9]{40}"
+    for record in register["github"]:
+        gid, project, sha = (record[k] for k in ("id", "project", "commit"))
+        check(
+            gid not in by_id and re.fullmatch(r"G[0-9]{2,}", gid),
+            "invalid public project ID",
+        )
+        check(
+            [project, sha, record["license"]] == UPSTREAMS.get(gid),
+            "unreviewed revision: " + gid,
+        )
+        check(
+            record["usage"] == "independent_method_and_links"
+            and record["scope"]
+            and record["method"]
+            and record["limitations"],
+            "missing boundary: " + gid,
+        )
+        url = "https:" + "//github.com/" + project
+        pin = url + "/tree/" + sha
+        check(
+            re.fullmatch(hashes, sha) and record["repository"] == url,
+            "invalid project: " + gid,
+        )
+        check(
+            pin in review and pin in rights and record["license"] in rights,
+            "missing notice: " + gid,
+        )
+        legal = record["legal_files"]
+        refs = record["reviewed_files"]
+        check(
+            any(f["path"].lower().startswith("license") for f in legal) and refs,
+            "missing license: " + gid,
+        )
+        links = {pin}
+        for f in legal + refs:
+            name = f["path"]
+            check(
+                re.fullmatch(r"[\w./()\-]+", name)
+                and not name.startswith("/")
+                and ".." not in name.split("/"),
+                "invalid upstream path: " + gid,
+            )
+            expected = f"{url}/blob/{sha}/" + quote(name, safe="/._-")
+            check(
+                f["url"] == expected and re.fullmatch(hashes, f["blob"]),
+                "invalid permalink: " + gid,
+            )
+            check(
+                expected in (rights if f in legal else review),
+                "unlisted material: " + gid,
+            )
+            links.add(expected)
+        expected_users = sorted(r["name"] for r in data if gid in r["github"])
+        check(
+            expected_users and expected_users == record["used_by"],
+            "reverse project mapping: " + gid,
+        )
+        by_id[gid] = links
+        known.update(links | {url})
+    check(set(by_id) == set(UPSTREAMS), "incomplete upstream register")
+    return by_id
+
+
 def validate_url(url, known):
+    if url in PUBLIC_GUIDANCE:
+        return True
     parts = urlsplit(url.replace("&amp;", "&"))
     host = parts.hostname
     if (
@@ -124,11 +262,12 @@ def validate_url(url, known):
     ):
         return False
     if host == "github.com":
-        path = parts.path.split("/")
-        return (
-            len(path) >= 3
-            and path[1] == "xjli360"
-            and path[2].removesuffix(".git") in PROJECTS
+        if url in known:
+            return True
+        return any(
+            url == "https:" + "//github.com/xjli360/" + name + suffix
+            for name in PROJECTS
+            for suffix in ("", ".git", "/stargazers")
         )
     if host in {"img.shields.io", "sealeap.cn", "shop.example"}:
         return True
@@ -184,19 +323,21 @@ def validate():
             )
             reverse[ident] = []
             if field in ("sources", "leads"):
-                check(
-                    not {
-                        "url",
-                        "author",
-                        "handle",
-                        "metrics",
-                        "origin",
-                        "user_id",
-                        "video_id",
-                    }
-                    & set(r),
-                    "private mapping: " + ident,
-                )
+                public_fields = {
+                    "id",
+                    "channel",
+                    "observed_at",
+                    "used_by",
+                    "content_coverage",
+                    "limitations",
+                }
+                if field == "sources":
+                    public_fields.update(
+                        {"engagement_bands", "metric_verification", "support"}
+                    )
+                else:
+                    public_fields.add("read_scope")
+                check(set(r) == public_fields, "unreviewed social metadata: " + ident)
                 check(
                     r["content_coverage"] and r["limitations"],
                     "missing coverage: " + ident,
@@ -219,6 +360,7 @@ def validate():
                     "missing scope or link: " + ident,
                 )
                 known.add(r["url"])
+    methods = review_sources(check, data, known)
     header = read(ROOT / "README.md")
     overview = read(COLLECTION / "README.md")
     check(
@@ -268,6 +410,19 @@ def validate():
             "index: " + name,
         )
         expected = SKILL_FILES.union(EXTRAS if r["tools"] else set())
+        if r["github"]:
+            expected = expected | {"references/github.md"}
+            gh = read(folder / "references/github.md")
+            check(
+                len(r["github"]) == len(set(r["github"])), "duplicate project: " + name
+            )
+            for gid in r["github"]:
+                check(
+                    gid in methods
+                    and all(u in gh for u in methods[gid])
+                    and gid in read(folder / "references/evidence.md"),
+                    "missing portable source: " + name + "/" + gid,
+                )
         check(
             {
                 p.relative_to(folder).as_posix()
@@ -393,6 +548,8 @@ def validate():
         registers={k: len(v) for k, v in registers.items()},
         files=len(files),
         local_links=links,
+        github_projects=len(methods),
+        github_skills=sum(bool(s["github"]) for s in data),
         calculators=sum(bool(s["tools"]) for s in data),
         errors=errors,
     )

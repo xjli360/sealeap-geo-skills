@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 内容策略的单变量验收"
+  short_description: "AI 内容策略的单变量验收，核对风险、用户价值、复查条件"
+  default_prompt: "请用 $sealeap-geo-strategy-review 处理这个问题。不同 GEO 插件各给几条优化建议，哪些值得上线？按已有资料给出依据和仍需核实的条件。"

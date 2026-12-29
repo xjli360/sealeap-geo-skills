@@ -1,0 +1,24 @@
+{
+  "facts": [
+    {
+      "index": 0,
+      "retrieved": true,
+      "answered": true
+    },
+    {
+      "index": 1,
+      "retrieved": true,
+      "answered": false
+    },
+    {
+      "index": 2,
+      "retrieved": false,
+      "answered": true
+    },
+    {
+      "index": 3,
+      "retrieved": null,
+      "answered": false
+    }
+  ]
+}

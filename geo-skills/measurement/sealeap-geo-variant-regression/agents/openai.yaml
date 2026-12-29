@@ -1,0 +1,4 @@
+interface:
+  display_name: "提示版本回归与结论失稳"
+  short_description: "提示版本回归与结论失稳，核对配对结果、风险、保留版本"
+  default_prompt: "请用 $sealeap-geo-variant-regression 处理这个问题。改了提示模板后得分更高，怎么排除换模型和失败重跑的干扰？按已有资料给出依据和仍需核实的条件。"

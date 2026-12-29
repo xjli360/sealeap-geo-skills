@@ -313,6 +313,7 @@
         "sealeap-geo-executive-review",
         "sealeap-geo-prompt-bank",
         "sealeap-geo-prompt-weights",
+        "sealeap-geo-score-reconcile",
         "sealeap-geo-vendor-audit"
       ]
     },
@@ -347,7 +348,8 @@
         "sealeap-geo-comparison",
         "sealeap-geo-douyin",
         "sealeap-geo-douyin-claims",
-        "sealeap-geo-source-ownership"
+        "sealeap-geo-source-ownership",
+        "sealeap-geo-strategy-review"
       ]
     }
   ]

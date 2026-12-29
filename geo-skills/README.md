@@ -1,10 +1,10 @@
-# SeaLeap GEO Skills · 全部 124 个任务
+# SeaLeap GEO Skills · 全部 136 个任务
 
 按任务打开入口。需要离线复算时先看输入说明。单独安装请复制完整同名目录。
 
-[项目首页](../README.md) · [机器目录](assets/catalog.json) · [证据说明](RESEARCH.md) · [资料表](SOURCES.md)
+[项目首页](../README.md) · [机器目录](assets/catalog.json) · [证据说明](RESEARCH.md) · [资料表](SOURCES.md) · [GitHub 项目](../UPSTREAM_REVIEW.md)
 
-[测量与经营归因 (20)](#measurement) · [AI 搜索产品 (23)](#engines) · [信源与内容 (20)](#evidence) · [商品与交易 (20)](#commerce) · [社媒与内容渠道 (21)](#social) · [抓取与设备 (20)](#access)
+[测量与经营归因 (26)](#measurement) · [AI 搜索产品 (26)](#engines) · [信源与内容 (22)](#evidence) · [商品与交易 (20)](#commerce) · [社媒与内容渠道 (22)](#social) · [抓取与设备 (20)](#access)
 
 <a id="measurement"></a>
 
@@ -32,6 +32,12 @@
 | [GEO 服务商报表验收](measurement/sealeap-geo-vendor-audit/SKILL.md) | 供应商说引用率九成，验收前要拿什么证据？ | 约定指标、复算结果、抽查证据、争议 |
 | [AI 引用突降排查](measurement/sealeap-geo-anomaly/SKILL.md) | 昨天还被引用，今天全没了，如何定位？ | 异常时段、对照、域名、来源可读性 |
 | [GEO 月度经营复盘](measurement/sealeap-geo-executive-review/SKILL.md) | 怎样把引擎观察、站内访问和经营结果放进一页月报？ | 层级、本期与基期、样本量、可信范围 |
+| [GEO 基准题泄漏与留出验证](measurement/sealeap-geo-holdout-panel/SKILL.md) | 反复用同一批问题改内容，提升到底能不能泛化？ | 题簇、来源、用途、重复关系 |
+| [AI 引用来源结构变化](measurement/sealeap-geo-source-mix/SKILL.md) · [计算](measurement/sealeap-geo-source-mix/references/calculator.md) | 两期引用次数相同，为什么独立来源明显变少？ | 来源组、前后计数、份额差、总变动 |
+| [提示版本回归与结论失稳](measurement/sealeap-geo-variant-regression/SKILL.md) | 改了提示模板后得分更高，怎么排除换模型和失败重跑的干扰？ | 题号、模板差异、运行条件、配对结果 |
+| [检索缺口与答案越界拆分](measurement/sealeap-geo-retrieval-coverage/SKILL.md) · [计算](measurement/sealeap-geo-retrieval-coverage/references/calculator.md) | AI 漏掉一项关键条件，是没有检索到还是答复时丢掉了？ | 事实号、检索覆盖、答案覆盖、偏差位置 |
+| [生成式答案与付费主题交集](measurement/sealeap-geo-paid-theme-overlap/SKILL.md) | 同类问题已有 AI 推荐，还需要为对应广告词付费吗？ | 需求簇、映射可信度、支出、自然证据 |
+| [不同 GEO 工具的指标可比性](measurement/sealeap-geo-score-reconcile/SKILL.md) | 两份报告都叫可见度，一个 80 一个 35，该相信谁？ | 产品、原始指标、分母、缩放 |
 
 <a id="engines"></a>
 
@@ -62,6 +68,9 @@
 | [百度千帆检索候选与答案](engines/sealeap-geo-baidu-search/SKILL.md) | 千帆 API 第一条结果就是品牌官网，能算 AI 推荐吗？ | 入口、候选位置、摘要事实、实际引用 |
 | [Meta AI 跨应用与眼镜问答](engines/sealeap-geo-meta-ai/SKILL.md) | Meta AI 语音结果和网页版差别很大，怎样做可复核的对比？ | 设备、模式、上下文、语音内容 |
 | [Bing 网页与 AI 检索资格](engines/sealeap-geo-bing-source/SKILL.md) | 网页已被 Bing 收录，为什么生成式回答还是不引用？ | 网址、发现与索引、对应事实、引文证据 |
+| [OpenAI 与 Gemini 引用位置验收](engines/sealeap-geo-citation-offsets/SKILL.md) · [计算](engines/sealeap-geo-citation-offsets/references/calculator.md) | 中文回答里插入 emoji 后，为什么脚注落到了错误的句子？ | 记录序号、计量单位、所在段、码点范围 |
+| [网页产品与 API 结果配对](engines/sealeap-geo-engine-surface/SKILL.md) | 为什么同一个模型在网页端引用官网，API 却不给出处？ | 任务、入口、实际检索、引文 |
+| [中文助手信源类型横向抽样](engines/sealeap-geo-china-source-panel/SKILL.md) | 有人说某个国产助手只看短视频，如何验证这个说法？ | 助手入口、问题层、可读范围、主来源组 |
 
 <a id="evidence"></a>
 
@@ -89,6 +98,8 @@
 | [图表和截图的引用复核](evidence/sealeap-geo-chart-audit/SKILL.md) | AI 从图表读出一个数字，怎样检查有无误读？ | 系列、时间、轴与单位、原值或区间 |
 | [说明书、网页与 PDF 的版本统一](evidence/sealeap-geo-asset-format/SKILL.md) | 为什么 AI 引用的是多年前的 PDF，而非新网页？ | 文件、版本、页码、对应网页 |
 | [答案型内容发布前复核](evidence/sealeap-geo-publish-check/SKILL.md) | 一篇 GEO 草稿能否交给编辑发布？ | 位置、读者任务、事实依据、缺口 |
+| [多轮对话约束保留与冲突](evidence/sealeap-geo-multi-turn-constraints/SKILL.md) | 追问后推荐的商品突然不符合最初的限制，漏掉了哪一轮？ | 轮次、生效条件、撤销项、答案对象 |
+| [AI 内容策略的单变量验收](evidence/sealeap-geo-strategy-review/SKILL.md) | 不同 GEO 插件各给几条优化建议，哪些值得上线？ | 改动、检验假设、同题基线、风险 |
 
 <a id="commerce"></a>
 
@@ -144,6 +155,7 @@
 | [一份研究的多渠道改写](social/sealeap-geo-social-reuse/SKILL.md) | 同一研究要发公众号、短视频和博客，怎样防止结果失真？ | 事实号、渠道、必须同现信息、稿件 |
 | [多渠道新增引用验证](social/sealeap-geo-channel-study/SKILL.md) | 怎样判断新增引用与哪一批社媒内容有关？ | 版本、时点、可达、实际引链 |
 | [抖音 GEO 教程的主张核验](social/sealeap-geo-douyin-claims/SKILL.md) | 抖音高赞教程说某种写法能让 AI 优先推荐，怎么验证？ | 主张、材料范围、规则或假设、对照设置 |
+| [AI 答案缺口转社媒任务](social/sealeap-geo-topic-brief/SKILL.md) | 竞品频繁出现在问答里，怎么决定该做短视频、长文还是暂缓？ | 主题、未决条件、载体、证据 |
 
 <a id="access"></a>
 

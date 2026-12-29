@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "bins": [
+    {
+      "before": 5,
+      "after": 9
+    },
+    {
+      "before": 5,
+      "after": 1
+    }
+  ]
+}

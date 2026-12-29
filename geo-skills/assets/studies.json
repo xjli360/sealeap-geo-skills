@@ -10,6 +10,7 @@
       "used_by": [
         "sealeap-geo-baseline",
         "sealeap-geo-douyin-claims",
+        "sealeap-geo-holdout-panel",
         "sealeap-geo-method-note"
       ]
     },
@@ -24,6 +25,7 @@
         "sealeap-geo-baidu-search",
         "sealeap-geo-chart-audit",
         "sealeap-geo-citation-domains",
+        "sealeap-geo-citation-offsets",
         "sealeap-geo-claim-support",
         "sealeap-geo-claude-search",
         "sealeap-geo-comparison",
@@ -34,7 +36,8 @@
         "sealeap-geo-numbers",
         "sealeap-geo-perplexity-sources",
         "sealeap-geo-qwen-search",
-        "sealeap-geo-recommendation"
+        "sealeap-geo-recommendation",
+        "sealeap-geo-retrieval-coverage"
       ]
     },
     {
@@ -50,7 +53,8 @@
         "sealeap-geo-citation-drift",
         "sealeap-geo-prompt-bank",
         "sealeap-geo-prompt-weights",
-        "sealeap-geo-run-design"
+        "sealeap-geo-run-design",
+        "sealeap-geo-source-mix"
       ]
     },
     {
@@ -92,6 +96,7 @@
         "sealeap-geo-original-source",
         "sealeap-geo-paired-lift",
         "sealeap-geo-reddit-answers",
+        "sealeap-geo-topic-brief",
         "sealeap-geo-x-thread",
         "sealeap-geo-xiaohongshu"
       ]

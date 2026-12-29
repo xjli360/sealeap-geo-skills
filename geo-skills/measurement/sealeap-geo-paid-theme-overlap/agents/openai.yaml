@@ -1,0 +1,4 @@
+interface:
+  display_name: "生成式答案与付费主题交集"
+  short_description: "生成式答案与付费主题交集，核对自然证据、实验设计、停测条件"
+  default_prompt: "请用 $sealeap-geo-paid-theme-overlap 处理这个问题。同类问题已有 AI 推荐，还需要为对应广告词付费吗？按已有资料给出依据和仍需核实的条件。"

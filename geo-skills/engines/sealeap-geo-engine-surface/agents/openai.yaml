@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页产品与 API 结果配对"
+  short_description: "网页产品与 API 结果配对，核对引文、产品差异、比较范围"
+  default_prompt: "请用 $sealeap-geo-engine-surface 处理这个问题。为什么同一个模型在网页端引用官网，API 却不给出处？按已有资料给出依据和仍需核实的条件。"

@@ -1,4 +1,4 @@
-# 信源与内容 · 20 个技能
+# 信源与内容 · 22 个技能
 
 核对主张、纠正误读，编写可验证的证据页。可独立复制任一技能所在目录。
 
@@ -24,5 +24,7 @@
 | AI 从图表读出一个数字，怎样检查有无误读？ | [图表和截图的引用复核](sealeap-geo-chart-audit/SKILL.md) | 工作表与案例 |
 | 为什么 AI 引用的是多年前的 PDF，而非新网页？ | [说明书、网页与 PDF 的版本统一](sealeap-geo-asset-format/SKILL.md) | 工作表与案例 |
 | 一篇 GEO 草稿能否交给编辑发布？ | [答案型内容发布前复核](sealeap-geo-publish-check/SKILL.md) | 工作表与案例 |
+| 追问后推荐的商品突然不符合最初的限制，漏掉了哪一轮？ | [多轮对话约束保留与冲突](sealeap-geo-multi-turn-constraints/SKILL.md) | 工作表与案例 |
+| 不同 GEO 插件各给几条优化建议，哪些值得上线？ | [AI 内容策略的单变量验收](sealeap-geo-strategy-review/SKILL.md) | 工作表与案例 |
 
 [全部技能](../README.md)

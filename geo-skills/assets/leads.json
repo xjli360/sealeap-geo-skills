@@ -31,6 +31,7 @@
       "limitations": "排除未经证实的平台偏好及权重",
       "read_scope": "公开搜索索引片段，未纳入互动证据",
       "used_by": [
+        "sealeap-geo-china-source-panel",
         "sealeap-geo-deepseek-web",
         "sealeap-geo-doubao-web",
         "sealeap-geo-douyin",

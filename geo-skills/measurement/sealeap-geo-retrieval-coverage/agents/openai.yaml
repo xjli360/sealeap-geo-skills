@@ -1,0 +1,4 @@
+interface:
+  display_name: "检索缺口与答案越界拆分"
+  short_description: "检索缺口与答案越界拆分，核对答案覆盖、偏差位置、验证入口"
+  default_prompt: "请用 $sealeap-geo-retrieval-coverage 处理这个问题。AI 漏掉一项关键条件，是没有检索到还是答复时丢掉了？按已有资料给出依据和仍需核实的条件。"

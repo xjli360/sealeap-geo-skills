@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 答案缺口转社媒任务"
+  short_description: "AI 答案缺口转社媒任务，核对证据、稿件目的、验证方式"
+  default_prompt: "请用 $sealeap-geo-topic-brief 处理这个问题。竞品频繁出现在问答里，怎么决定该做短视频、长文还是暂缓？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,670 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-29",
+  "github": [
+    {
+      "id": "G01",
+      "project": "GEO-optim/GEO",
+      "title": "生成式搜索基准",
+      "repository": "https://github.com/GEO-optim/GEO",
+      "commit": "c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 363,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/LICENSE",
+          "blob": "29f81d812f3e768fa89638d1f72920dbfd1413a8"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/GEO-optim/GEO/blob/c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888/README.md",
+          "blob": "44565215517e6112dfe51f782ae2a10af37d055d"
+        }
+      ],
+      "scope": "研究问题、可见性度量和不同方法的实验位置",
+      "method": "固定问题与对照，在采样前分开探索题和验收题，记录改动假设",
+      "limitations": "没有下载基准数据、复刻提示或沿用论文的效果幅度",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-holdout-panel",
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-strategy-review"
+      ]
+    },
+    {
+      "id": "G02",
+      "project": "elmohq/elmo",
+      "title": "Elmo 引用与品牌观察",
+      "repository": "https://github.com/elmohq/elmo",
+      "commit": "42997d3b338192f3d2ca101f13e74fdaa8438d8c",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 979,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/elmohq/elmo/blob/42997d3b338192f3d2ca101f13e74fdaa8438d8c/LICENSE.md",
+          "blob": "617b14af6ca92c7dc8c155c81bb5eba5287eb606"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/elmohq/elmo/blob/42997d3b338192f3d2ca101f13e74fdaa8438d8c/README.md",
+          "blob": "3678af4a96d73562c5ae27873e5d92c4b85edb05"
+        },
+        {
+          "path": "apps/web/src/lib/visibility-stats.ts",
+          "url": "https://github.com/elmohq/elmo/blob/42997d3b338192f3d2ca101f13e74fdaa8438d8c/apps/web/src/lib/visibility-stats.ts",
+          "blob": "1154e7cc22bbb4e4b80e4cda22b61a239562bd01"
+        },
+        {
+          "path": "apps/web/src/lib/citation-channels.ts",
+          "url": "https://github.com/elmohq/elmo/blob/42997d3b338192f3d2ca101f13e74fdaa8438d8c/apps/web/src/lib/citation-channels.ts",
+          "blob": "9b26add4d9e948b31afb77c1976c75997a1a0f9b"
+        }
+      ],
+      "scope": "品牌在回答中的出现次数、引用渠道与相邻期间来源分布",
+      "method": "先声明计数单位，再看哪些来源贡献了份额变化。回答中同时出现不代表链接支持品牌主张",
+      "limitations": "不复制仪表盘、示例数据和平台内部分数",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-china-source-panel",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-citation-drift",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-source-mix",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "G03",
+      "project": "limelit-co/open",
+      "title": "Limelit Open 答案分母",
+      "repository": "https://github.com/limelit-co/open",
+      "commit": "f2eebc925f11fbfabe4123f6052cb58b823ce155",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 436,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/LICENSE",
+          "blob": "dd1e5cefa416655c96887d9d038dc166c13d8a25"
+        },
+        {
+          "path": "NOTICE",
+          "url": "https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/NOTICE",
+          "blob": "466972f5a8b231496d6be89e6b3bd271fd620f44"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/README.md",
+          "blob": "5458e241ab43be0e0d1997f15d52c0ef45180263"
+        },
+        {
+          "path": "internal/metrics/metrics.go",
+          "url": "https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/internal/metrics/metrics.go",
+          "blob": "f5a36a1c9cfc5f0482e18f212463dffc9f6ffb1f"
+        },
+        {
+          "path": "internal/citations/citations.go",
+          "url": "https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/internal/citations/citations.go",
+          "blob": "c40abf3164f8e30fae2075855d4dfcd7899d630c"
+        }
+      ],
+      "scope": "缺失回答界面、指名问题和来源归属的处理",
+      "method": "保留未触发与缺采的区别，按域、站点和编辑主体分别记录来源",
+      "limitations": "不运行上游采样器，不以域名归属替代独立性判断",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-baseline",
+        "sealeap-geo-brand-blind",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-entity-match",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-source-mix",
+        "sealeap-geo-source-ownership",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "G04",
+      "project": "ansvisor/ansvisor",
+      "title": "Ansvisor 事实与投放对照",
+      "repository": "https://github.com/ansvisor/ansvisor",
+      "commit": "559c583f676bf84cd3e97d087829a2eb59016ad7",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 288,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/ansvisor/ansvisor/blob/559c583f676bf84cd3e97d087829a2eb59016ad7/LICENSE",
+          "blob": "f437294d05a10fba83c47fa3b868012ab6deb583"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "docs/api-reference/metrics.mdx",
+          "url": "https://github.com/ansvisor/ansvisor/blob/559c583f676bf84cd3e97d087829a2eb59016ad7/docs/api-reference/metrics.mdx",
+          "blob": "1c47997c6992b8593d96266689c5b399f751f88e"
+        },
+        {
+          "path": "skills/paid-overlap/SKILL.md",
+          "url": "https://github.com/ansvisor/ansvisor/blob/559c583f676bf84cd3e97d087829a2eb59016ad7/skills/paid-overlap/SKILL.md",
+          "blob": "3ae36d36d4cfb1fc9f32cf1017a5010f4432e082"
+        },
+        {
+          "path": "skills/facts/SKILL.md",
+          "url": "https://github.com/ansvisor/ansvisor/blob/559c583f676bf84cd3e97d087829a2eb59016ad7/skills/facts/SKILL.md",
+          "blob": "30d38ced4f7a103a51ae390206a763bfe9dce777"
+        }
+      ],
+      "scope": "经营指标定义、付费主题交集与已核品牌事实",
+      "method": "把模型观察同可核实的品牌事实和同币种成本分表，交集仅用于确定需要实验的对象",
+      "limitations": "不接入商户账号，不采用产品自定义的评分权重",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-editorial-safety",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-multi-turn-constraints",
+        "sealeap-geo-paid-theme-overlap",
+        "sealeap-geo-publish-check",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-topic-brief",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "G05",
+      "project": "vibrantlabsai/ragas",
+      "title": "Ragas 检索与证据评估",
+      "repository": "https://github.com/vibrantlabsai/ragas",
+      "commit": "8c63f10d500c44efbf24fdb9e2920de2104c321c",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 16722,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c44efbf24fdb9e2920de2104c321c/LICENSE",
+          "blob": "8bcca742ae3458aa4e74d0133d51a248df16f23b"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "docs/concepts/metrics/available_metrics/context_precision.md",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c44efbf24fdb9e2920de2104c321c/docs/concepts/metrics/available_metrics/context_precision.md",
+          "blob": "3ea63525e10e7b9881a6eb1091af6471563efae2"
+        },
+        {
+          "path": "docs/concepts/metrics/available_metrics/context_recall.md",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c44efbf24fdb9e2920de2104c321c/docs/concepts/metrics/available_metrics/context_recall.md",
+          "blob": "dc3629a52edc7d20c8d8d94515bef04715acbbc2"
+        },
+        {
+          "path": "docs/concepts/metrics/available_metrics/faithfulness.md",
+          "url": "https://github.com/vibrantlabsai/ragas/blob/8c63f10d500c44efbf24fdb9e2920de2104c321c/docs/concepts/metrics/available_metrics/faithfulness.md",
+          "blob": "3ede57af9b585007a1fcf148895bc232429a0ad4"
+        }
+      ],
+      "scope": "检索前列相关性、参考材料覆盖和回答忠实度的区别",
+      "method": "对照人工确认的必需事实，拆开检索缺项与答案越界，再核主张对应片段",
+      "limitations": "没有引入评测模型、示例语料或第三方评估分数",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-claim-support",
+        "sealeap-geo-conflict",
+        "sealeap-geo-retrieval-coverage"
+      ]
+    },
+    {
+      "id": "G06",
+      "project": "confident-ai/deepeval",
+      "title": "DeepEval 多轮对话评估",
+      "repository": "https://github.com/confident-ai/deepeval",
+      "commit": "faddf9fdd909f3aa79c564ca24955739570ff8f1",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 20540,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/confident-ai/deepeval/blob/faddf9fdd909f3aa79c564ca24955739570ff8f1/LICENSE.md",
+          "blob": "a27de83203ab2f62f489794d0996e9c8704c5aa1"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "docs/content/docs/(multi-turn)/metrics-knowledge-retention.mdx",
+          "url": "https://github.com/confident-ai/deepeval/blob/faddf9fdd909f3aa79c564ca24955739570ff8f1/docs/content/docs/%28multi-turn%29/metrics-knowledge-retention.mdx",
+          "blob": "0a6233b25a83d73a30e686230f364fee528f1d92"
+        },
+        {
+          "path": "docs/content/docs/(multi-turn)/metrics-conversation-completeness.mdx",
+          "url": "https://github.com/confident-ai/deepeval/blob/faddf9fdd909f3aa79c564ca24955739570ff8f1/docs/content/docs/%28multi-turn%29/metrics-conversation-completeness.mdx",
+          "blob": "69fb6d580d87e942434c921c6d628f9e9be3cc5d"
+        }
+      ],
+      "scope": "跨轮事实保留和最终需求完成情况",
+      "method": "记录约束新增、继承、替换和失效，分别验收对话记忆与用户任务完成",
+      "limitations": "不复用评审提示词或阈值，不把自动评分当客户满意度",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-google-ai-mode",
+        "sealeap-geo-multi-turn-constraints",
+        "sealeap-geo-retrieval-coverage"
+      ]
+    },
+    {
+      "id": "G07",
+      "project": "microsoft/promptflow",
+      "title": "Microsoft Prompt flow 版本对照",
+      "repository": "https://github.com/microsoft/promptflow",
+      "commit": "33a68c9d3cf349d7fdfad1f41969af27543c0406",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 11304,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/microsoft/promptflow/blob/33a68c9d3cf349d7fdfad1f41969af27543c0406/LICENSE",
+          "blob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "docs/concepts/concept-variants.md",
+          "url": "https://github.com/microsoft/promptflow/blob/33a68c9d3cf349d7fdfad1f41969af27543c0406/docs/concepts/concept-variants.md",
+          "blob": "582c4df8aeaefc9d21a4edbc2245720021d71d63"
+        },
+        {
+          "path": "docs/how-to-guides/tune-prompts-with-variants.md",
+          "url": "https://github.com/microsoft/promptflow/blob/33a68c9d3cf349d7fdfad1f41969af27543c0406/docs/how-to-guides/tune-prompts-with-variants.md",
+          "blob": "23e41a8219c6f701c448975153c9b22fd47620b6"
+        }
+      ],
+      "scope": "同一节点多个配置版本及其比较方法",
+      "method": "固定样本与其他条件，保存版本差异、失败记录和可回退版本",
+      "limitations": "不运行云端实验，不要求付费账号或上传对话",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-holdout-panel",
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-run-design",
+        "sealeap-geo-strategy-review",
+        "sealeap-geo-variant-regression"
+      ]
+    },
+    {
+      "id": "G08",
+      "project": "openai/openai-python",
+      "title": "OpenAI Python SDK 引用字段",
+      "repository": "https://github.com/openai/openai-python",
+      "commit": "bf69c6d0b4cd2891da381c2caff3f16048f998b3",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 32483,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/openai/openai-python/blob/bf69c6d0b4cd2891da381c2caff3f16048f998b3/LICENSE",
+          "blob": "cbb5bb26e40dd13a02c7874298f70b9d68bab57e"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "src/openai/types/responses/response_output_text.py",
+          "url": "https://github.com/openai/openai-python/blob/bf69c6d0b4cd2891da381c2caff3f16048f998b3/src/openai/types/responses/response_output_text.py",
+          "blob": "b391b7a92338714fee93991de94686bd8f380a03"
+        },
+        {
+          "path": "src/openai/types/responses/response_function_web_search.py",
+          "url": "https://github.com/openai/openai-python/blob/bf69c6d0b4cd2891da381c2caff3f16048f998b3/src/openai/types/responses/response_function_web_search.py",
+          "blob": "315db4132f34875e1cecfcd274b58deef04a66a4"
+        }
+      ],
+      "scope": "Responses 输出文本 URL 标注的码点区间、搜索调用与来源字段",
+      "method": "只核公开字段含义，将调用候选、内联引用和实际支持关系分开",
+      "limitations": "不复制 SDK、请求示例或真实返回，不推断其他产品的字符计量单位",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-citation-offsets",
+        "sealeap-geo-engine-surface"
+      ]
+    },
+    {
+      "id": "G09",
+      "project": "googleapis/python-genai",
+      "title": "Google Gen AI Python SDK 引用字段",
+      "repository": "https://github.com/googleapis/python-genai",
+      "commit": "5a43de52539bab3b6538cc8fcfe3eb1ffe691923",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 4172,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/googleapis/python-genai/blob/5a43de52539bab3b6538cc8fcfe3eb1ffe691923/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "google/genai/types.py",
+          "url": "https://github.com/googleapis/python-genai/blob/5a43de52539bab3b6538cc8fcfe3eb1ffe691923/google/genai/types.py",
+          "blob": "201fe4dfcb15a11dbc577c56a095e29cb4a3b359"
+        }
+      ],
+      "scope": "Segment、GroundingSupport 和 GroundingMetadata 的分段、字节范围与来源索引",
+      "method": "先按内容分段，再验字节边界和索引范围。位置有效后再人工核引用支持",
+      "limitations": "未使用用户文本或 Google 返回数据，未推定所有 SDK 版本使用相同字段",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-citation-offsets",
+        "sealeap-geo-engine-surface",
+        "sealeap-geo-gemini-sources"
+      ]
+    },
+    {
+      "id": "G10",
+      "project": "geo-team-red/geo-optimizer",
+      "title": "可选内容策略的对照",
+      "repository": "https://github.com/geo-team-red/geo-optimizer",
+      "commit": "fd99d4d9334d06906af1a1346aa60a0259119be8",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 102,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/geo-team-red/geo-optimizer/blob/fd99d4d9334d06906af1a1346aa60a0259119be8/LICENSE",
+          "blob": "b65e3f4850c037a70c3f690f9a355033f9dfa114"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/geo-team-red/geo-optimizer/blob/fd99d4d9334d06906af1a1346aa60a0259119be8/README.md",
+          "blob": "34fe9c0b84805b6a32f9d1b784cbb122438bfbb7"
+        },
+        {
+          "path": "API.md",
+          "url": "https://github.com/geo-team-red/geo-optimizer/blob/fd99d4d9334d06906af1a1346aa60a0259119be8/API.md",
+          "blob": "ebc4beca6d92eafb860f1b78bb5b4d5a81f17bfa"
+        }
+      ],
+      "scope": "可替换的优化策略与单次实验设置",
+      "method": "将正文组织、来源补足和数值澄清作为不同候选，按变量分批测试",
+      "limitations": "不采用自动改写、不照搬策略内容或预设效果分",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-publish-check",
+        "sealeap-geo-strategy-review",
+        "sealeap-geo-variant-regression"
+      ]
+    },
+    {
+      "id": "G11",
+      "project": "oneglanse/oneglanse",
+      "title": "OneGlanse 的产品入口区分",
+      "repository": "https://github.com/oneglanse/oneglanse",
+      "commit": "fceb458c31e765f7ab1850151596bc0e80563956",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 287,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/oneglanse/oneglanse/blob/fceb458c31e765f7ab1850151596bc0e80563956/LICENSE",
+          "blob": "cd7bf10364f03a00356102ed18010ebcffef4538"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/oneglanse/oneglanse/blob/fceb458c31e765f7ab1850151596bc0e80563956/README.md",
+          "blob": "05573bcb06a79b42b652e320c2c833c76727ecad"
+        }
+      ],
+      "scope": "网页产品观察与模型接口返回的条件差异",
+      "method": "门户问答与 API 分组，保留产品差异和信息缺失",
+      "limitations": "只读设计说明，不采用网页自动采集、模拟登录或账户工具",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-china-source-panel",
+        "sealeap-geo-engine-surface",
+        "sealeap-geo-gemini-sources",
+        "sealeap-geo-run-design",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "G12",
+      "project": "crawlseo/crawlseo",
+      "title": "CrawlSEO 报表来源",
+      "repository": "https://github.com/crawlseo/crawlseo",
+      "commit": "7f06948973c995cd59e330885d15be12fb500bee",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 765,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/crawlseo/crawlseo/blob/7f06948973c995cd59e330885d15be12fb500bee/LICENSE",
+          "blob": "e5911558bccc2e29a424bf9b0701e513bef22391"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/crawlseo/crawlseo/blob/7f06948973c995cd59e330885d15be12fb500bee/README.md",
+          "blob": "fa1b88fba7a775c58daf0065c4f8cb6f332593f9"
+        },
+        {
+          "path": "lib/ai-search-metrics.ts",
+          "url": "https://github.com/crawlseo/crawlseo/blob/7f06948973c995cd59e330885d15be12fb500bee/lib/ai-search-metrics.ts",
+          "blob": "b79a684aa6273986268bfe4ecb0adb1ca2e16872"
+        }
+      ],
+      "scope": "站点范围、同步完成标识与生成式搜索的日期和页面层统计",
+      "method": "先查同步与数据覆盖，再解释缺行。区分网页搜索、Discover 和分析会话",
+      "limitations": "不同步真实站点，不把未完成的提取当作实际零曝光",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-google-gen-report",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "G13",
+      "project": "everyinfra/seo-skills",
+      "title": "EveryInfra 多语言内容观察",
+      "repository": "https://github.com/everyinfra/seo-skills",
+      "commit": "4bd8646ccef21e8f7c782635a8d47c9015c3bc0e",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 2534,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/everyinfra/seo-skills/blob/4bd8646ccef21e8f7c782635a8d47c9015c3bc0e/LICENSE",
+          "blob": "a7caea5bf68f6253696cce9b878a39ff8cb04a8c"
+        },
+        {
+          "path": "NOTICE",
+          "url": "https://github.com/everyinfra/seo-skills/blob/4bd8646ccef21e8f7c782635a8d47c9015c3bc0e/NOTICE",
+          "blob": "4ee566fb4262a0b367a79d485da296dfacc8e18c"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "skills/seo-suite/references/content/chinese-ai-search-guide.md",
+          "url": "https://github.com/everyinfra/seo-skills/blob/4bd8646ccef21e8f7c782635a8d47c9015c3bc0e/skills/seo-suite/references/content/chinese-ai-search-guide.md",
+          "blob": "d6e14adb4d782f63fd5e5a50725f7554175c1dbd"
+        },
+        {
+          "path": "skills/seo-suite/references/markets/ja.md",
+          "url": "https://github.com/everyinfra/seo-skills/blob/4bd8646ccef21e8f7c782635a8d47c9015c3bc0e/skills/seo-suite/references/markets/ja.md",
+          "blob": "977b38623f3243468e26229ad1311b9b5d7e3325"
+        },
+        {
+          "path": "skills/seo-suite/references/content/discover-news-seo.md",
+          "url": "https://github.com/everyinfra/seo-skills/blob/4bd8646ccef21e8f7c782635a8d47c9015c3bc0e/skills/seo-suite/references/content/discover-news-seo.md",
+          "blob": "e11311cfbad4e5561530472df0ef937b1a0e52cf"
+        }
+      ],
+      "scope": "中文生成式检索问题、日语市场差异与新闻内容的审阅维度",
+      "method": "市场和终端各自留样，保留时点与数据范围，按当地语言复查语义",
+      "limitations": "未使用项目数据集、排名、复算结果、原文、截图或其引用的第三方素材",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-china-source-panel",
+        "sealeap-geo-deepseek-web",
+        "sealeap-geo-doubao-web",
+        "sealeap-geo-yuanbao-weixin"
+      ]
+    },
+    {
+      "id": "G14",
+      "project": "seranking/seo-skills",
+      "title": "SE Ranking 任务设计",
+      "repository": "https://github.com/seranking/seo-skills",
+      "commit": "a681ed55113e92449fc9328337c8e1ce13509cfa",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 239,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/seranking/seo-skills/blob/a681ed55113e92449fc9328337c8e1ce13509cfa/LICENSE",
+          "blob": "ca6b9a33c8234bf47cdcfb2dc157b308195845c5"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "skills/seo-drift/SKILL.md",
+          "url": "https://github.com/seranking/seo-skills/blob/a681ed55113e92449fc9328337c8e1ce13509cfa/skills/seo-drift/SKILL.md",
+          "blob": "0271bd1684632556ae229fe69cb9d0ae22a2a7ee"
+        },
+        {
+          "path": "skills/seo-backlink-gap/SKILL.md",
+          "url": "https://github.com/seranking/seo-skills/blob/a681ed55113e92449fc9328337c8e1ce13509cfa/skills/seo-backlink-gap/SKILL.md",
+          "blob": "09756da3a7bb8db3b50d3a3eb6d75bc812102955"
+        },
+        {
+          "path": "skills/seo-ai-search-share-of-voice/SKILL.md",
+          "url": "https://github.com/seranking/seo-skills/blob/a681ed55113e92449fc9328337c8e1ce13509cfa/skills/seo-ai-search-share-of-voice/SKILL.md",
+          "blob": "be7d1d8596fdc2853eaa588760a47d2ef4ab3aa3"
+        },
+        {
+          "path": "skills/ai-search-gaps-to-social-campaign/SKILL.md",
+          "url": "https://github.com/seranking/seo-skills/blob/a681ed55113e92449fc9328337c8e1ce13509cfa/skills/ai-search-gaps-to-social-campaign/SKILL.md",
+          "blob": "a0d3884949b79abef22f9d7a32ff7ebe96bb2781"
+        }
+      ],
+      "scope": "基线漂移、外部来源交集、问题簇份额与内容复测",
+      "method": "固定范围后对照变化，区分缺失和新增，保留不适合发布或联络的情形",
+      "limitations": "不需要上游账号，不复制扩展、示例报告或自动发布流程",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-channel-study",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-social-reuse",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-topic-brief"
+      ]
+    },
+    {
+      "id": "G15",
+      "project": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "title": "Ryze 自然与付费入口",
+      "repository": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "commit": "8a417253da24e8378b609f71fd68411e42d7da7f",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 13200,
+      "license": "MIT",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/8a417253da24e8378b609f71fd68411e42d7da7f/LICENSE",
+          "blob": "9fc6a756254551135b7deeb7c274206bf874dc63"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "skills/seo-vs-ads/SKILL.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/8a417253da24e8378b609f71fd68411e42d7da7f/skills/seo-vs-ads/SKILL.md",
+          "blob": "241f53e1670bcd891fbbba83907f772bb7ab397c"
+        },
+        {
+          "path": "skills/ai-visibility/SKILL.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/8a417253da24e8378b609f71fd68411e42d7da7f/skills/ai-visibility/SKILL.md",
+          "blob": "3ff0505fb2a70ad613136b7d96ca5f809427ad5d"
+        },
+        {
+          "path": "skills/rank-tracking/SKILL.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/8a417253da24e8378b609f71fd68411e42d7da7f/skills/rank-tracking/SKILL.md",
+          "blob": "07a9958b00a313079554b4a255652b2a29068a51"
+        }
+      ],
+      "scope": "自然和付费词重叠、AI 引荐分析与同查询位置变化",
+      "method": "以可比较的查询组为单位，查流量来源、口径和转化，单列无法映射的部分",
+      "limitations": "没有复用固定排名判断、广告调整指令、推广信息或服务接入",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-paid-theme-overlap",
+        "sealeap-geo-referrals",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "G16",
+      "project": "google/robotstxt",
+      "title": "Google robots.txt 规则解析",
+      "repository": "https://github.com/google/robotstxt",
+      "commit": "22b355ff855419e6a3ff8ff09c0ad7fdb17116f9",
+      "reviewed_at": "2026-12-29",
+      "stars_at_review": 3484,
+      "license": "Apache-2.0",
+      "legal_files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/google/robotstxt/blob/22b355ff855419e6a3ff8ff09c0ad7fdb17116f9/LICENSE",
+          "blob": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b"
+        }
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/google/robotstxt/blob/22b355ff855419e6a3ff8ff09c0ad7fdb17116f9/README.md",
+          "blob": "194d2db0bec41b1450bf8555302aaa5fe7555d05"
+        }
+      ],
+      "scope": "输入网址规范与解析器职责范围",
+      "method": "把规则文件、网址表示、解析结果及真实机器人访问分层确认",
+      "limitations": "不嵌入解析库，不能从离线规则推断其他厂商的访问实现",
+      "usage": "independent_method_and_links",
+      "used_by": [
+        "sealeap-geo-crawler-policy"
+      ]
+    }
+  ]
+}

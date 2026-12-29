@@ -1,0 +1,37 @@
+{
+  "parts": [
+    "甲😀乙"
+  ],
+  "annotations": [
+    {
+      "unit": "codepoint",
+      "part": 0,
+      "start": 2,
+      "end": 3,
+      "sources": 1,
+      "links": [
+        0
+      ]
+    },
+    {
+      "unit": "utf8",
+      "part": 0,
+      "start": 7,
+      "end": 10,
+      "sources": 1,
+      "links": [
+        0
+      ]
+    },
+    {
+      "unit": "utf8",
+      "part": 0,
+      "start": 2,
+      "end": 10,
+      "sources": 1,
+      "links": [
+        1
+      ]
+    }
+  ]
+}

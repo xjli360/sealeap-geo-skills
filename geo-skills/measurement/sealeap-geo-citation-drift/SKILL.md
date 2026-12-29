@@ -27,4 +27,10 @@ metadata:
 
 需要批量计算时，先读[输入与判定](references/calculator.md)，使用[脚本](scripts/analyze.py)和[合成样例](assets/example.json)。
 
+## 资料对照
+
+同时观察网址替换和来源份额的移动。地址几乎不变但头部来源占比剧烈变化时，单纯看链接交集会漏判。
+
+对应项目的核读范围与使用限制见 [GitHub 参考](references/github.md)。
+
 需要处理冲突或缺测时，按[工作表与合成案例](references/playbook.md)复核。涉及平台行为的结论对照[资料和适用范围](references/evidence.md)，标明观察日期和证据位置。

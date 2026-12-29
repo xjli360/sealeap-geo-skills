@@ -93,11 +93,27 @@ def install(entry, to):
     if destination.exists() or destination.is_symlink():
         raise ValueError("Destination exists. No overwrite.")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(
-        src,
-        destination,
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
-    )
+    allowed = {
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/playbook.md",
+        "references/evidence.md",
+        "LICENSE",
+        "NOTICE",
+    }
+    if entry.get("github"):
+        allowed.add("references/github.md")
+    if entry["tools"]:
+        allowed.update(
+            {"assets/example.json", "scripts/analyze.py", "references/calculator.md"}
+        )
+    if not all((src / item).is_file() for item in allowed):
+        raise ValueError("Incomplete package")
+    destination.mkdir()
+    for item in sorted(allowed):
+        target = destination / item
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src / item, target)
     return destination
 
 
@@ -108,6 +124,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="*", help="keywords or exact skill name")
     parser.add_argument("--group", choices=sorted(catalog["groups"]))
+    parser.add_argument(
+        "--github", metavar="ID_OR_REPO", help="filter by project ID or owner/repo"
+    )
     parser.add_argument(
         "--tools", action="store_true", help="only skills with offline tools"
     )
@@ -127,6 +146,7 @@ def main():
             or args.query
             or args.group
             or args.tools
+            or args.github
             or args.json
         ):
             parser.error("use only --install EXACT_NAME --to SKILLS_DIR")
@@ -135,17 +155,34 @@ def main():
             parser.error("not an exact skill name in this collection")
         try:
             print(install(matches[0], args.to))
-        except (OSError, ValueError) as exc:
+        except OSError:
+            parser.error("Local copy failed. Check the package and destination.")
+        except ValueError as exc:
             parser.error(str(exc))
         return 0
     if args.limit < 1:
         parser.error("--limit must be positive")
     query = norm(" ".join(args.query))
+    upstream = None
+    if args.github is not None:
+        registry = json.loads(
+            (COLLECTION / "assets/github-sources.json").read_text(encoding="utf-8")
+        )
+        ids = [
+            row["id"]
+            for row in registry["github"]
+            if norm(args.github) in (norm(row["project"]), norm(row["id"]))
+        ]
+        if len(ids) != 1:
+            parser.error("Use a registered project id or owner/repo.")
+        upstream = ids[0]
     ranked = []
     for row in items:
         if (args.group and row["group"] != args.group) or (
             args.tools and not row["tools"]
         ):
+            continue
+        if upstream and upstream not in row["github"]:
             continue
         value = score(row, query)
         if value:

@@ -1,4 +1,4 @@
-# 测量与经营归因 · 20 个技能
+# 测量与经营归因 · 26 个技能
 
 建立题库、复算提及与引用、分析引荐和订单。可独立复制任一技能所在目录。
 
@@ -24,5 +24,11 @@
 | 供应商说引用率九成，验收前要拿什么证据？ | [GEO 服务商报表验收](sealeap-geo-vendor-audit/SKILL.md) | 工作表与案例 |
 | 昨天还被引用，今天全没了，如何定位？ | [AI 引用突降排查](sealeap-geo-anomaly/SKILL.md) | 工作表与案例 |
 | 怎样把引擎观察、站内访问和经营结果放进一页月报？ | [GEO 月度经营复盘](sealeap-geo-executive-review/SKILL.md) | 工作表与案例 |
+| 反复用同一批问题改内容，提升到底能不能泛化？ | [GEO 基准题泄漏与留出验证](sealeap-geo-holdout-panel/SKILL.md) | 工作表与案例 |
+| 两期引用次数相同，为什么独立来源明显变少？ | [AI 引用来源结构变化](sealeap-geo-source-mix/SKILL.md) | [离线工具](sealeap-geo-source-mix/references/calculator.md) |
+| 改了提示模板后得分更高，怎么排除换模型和失败重跑的干扰？ | [提示版本回归与结论失稳](sealeap-geo-variant-regression/SKILL.md) | 工作表与案例 |
+| AI 漏掉一项关键条件，是没有检索到还是答复时丢掉了？ | [检索缺口与答案越界拆分](sealeap-geo-retrieval-coverage/SKILL.md) | [离线工具](sealeap-geo-retrieval-coverage/references/calculator.md) |
+| 同类问题已有 AI 推荐，还需要为对应广告词付费吗？ | [生成式答案与付费主题交集](sealeap-geo-paid-theme-overlap/SKILL.md) | 工作表与案例 |
+| 两份报告都叫可见度，一个 80 一个 35，该相信谁？ | [不同 GEO 工具的指标可比性](sealeap-geo-score-reconcile/SKILL.md) | 工作表与案例 |
 
 [全部技能](../README.md)

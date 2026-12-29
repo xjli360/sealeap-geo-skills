@@ -17,13 +17,18 @@
         "sealeap-geo-douyin-claims",
         "sealeap-geo-google-ai-mode",
         "sealeap-geo-google-ai-overviews",
+        "sealeap-geo-holdout-panel",
         "sealeap-geo-llms-evaluation",
         "sealeap-geo-paired-lift",
         "sealeap-geo-prompt-bank",
         "sealeap-geo-prompt-weights",
         "sealeap-geo-question-map",
+        "sealeap-geo-retrieval-coverage",
         "sealeap-geo-source-gap",
+        "sealeap-geo-strategy-review",
         "sealeap-geo-structured-parity",
+        "sealeap-geo-topic-brief",
+        "sealeap-geo-variant-regression",
         "sealeap-geo-visibility"
       ]
     },
@@ -50,7 +55,8 @@
       "checked_at": "2026-12-29",
       "scope": "先分别验证平台账号，再看这些内容在 Google 的表现。平台内曝光需要另取。",
       "used_by": [
-        "sealeap-geo-channel-study"
+        "sealeap-geo-channel-study",
+        "sealeap-geo-topic-brief"
       ]
     },
     {
@@ -63,6 +69,7 @@
       "used_by": [
         "sealeap-geo-editorial-safety",
         "sealeap-geo-question-map",
+        "sealeap-geo-strategy-review",
         "sealeap-geo-vendor-audit"
       ]
     },
@@ -89,15 +96,18 @@
         "sealeap-geo-facebook",
         "sealeap-geo-fact-ledger",
         "sealeap-geo-method-note",
+        "sealeap-geo-multi-turn-constraints",
         "sealeap-geo-numbers",
         "sealeap-geo-original-source",
         "sealeap-geo-podcast",
         "sealeap-geo-prompt-bank",
         "sealeap-geo-publish-check",
         "sealeap-geo-recommendation",
+        "sealeap-geo-retrieval-coverage",
         "sealeap-geo-returns",
         "sealeap-geo-sizing",
         "sealeap-geo-social-reuse",
+        "sealeap-geo-topic-brief",
         "sealeap-geo-wholesale",
         "sealeap-geo-xiaohongshu",
         "sealeap-geo-zhihu"
@@ -112,7 +122,10 @@
       "scope": "外部估算和分数有各自的数据来源与计算方法，单独标示，避免当作 Google 内部指标。",
       "used_by": [
         "sealeap-geo-douyin-claims",
+        "sealeap-geo-holdout-panel",
         "sealeap-geo-prompt-weights",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-variant-regression",
         "sealeap-geo-vendor-audit"
       ]
     },
@@ -140,6 +153,7 @@
         "sealeap-geo-compatibility",
         "sealeap-geo-conflict",
         "sealeap-geo-method-note",
+        "sealeap-geo-multi-turn-constraints",
         "sealeap-geo-source-gap",
         "sealeap-geo-substitutes"
       ]
@@ -436,6 +450,7 @@
       "used_by": [
         "sealeap-geo-assisted-sales",
         "sealeap-geo-embedded-browser",
+        "sealeap-geo-paid-theme-overlap",
         "sealeap-geo-paired-lift",
         "sealeap-geo-referrals",
         "sealeap-geo-zero-click"
@@ -552,7 +567,8 @@
       "scope": "区分渠道在转化路径上的贡献与模型分配结果，记录所用归因设置和观察范围。",
       "used_by": [
         "sealeap-geo-assisted-sales",
-        "sealeap-geo-executive-review"
+        "sealeap-geo-executive-review",
+        "sealeap-geo-paid-theme-overlap"
       ]
     },
     {
@@ -671,10 +687,15 @@
         "sealeap-geo-brand-blind",
         "sealeap-geo-chatgpt-context",
         "sealeap-geo-chatgpt-search",
+        "sealeap-geo-citation-offsets",
         "sealeap-geo-competitive-share",
         "sealeap-geo-desktop-mobile",
+        "sealeap-geo-engine-surface",
+        "sealeap-geo-multi-turn-constraints",
+        "sealeap-geo-paid-theme-overlap",
         "sealeap-geo-recommendation",
         "sealeap-geo-run-design",
+        "sealeap-geo-variant-regression",
         "sealeap-geo-visibility",
         "sealeap-geo-voice"
       ]
@@ -723,7 +744,9 @@
         "sealeap-geo-bing-ai-performance",
         "sealeap-geo-bing-citation-share",
         "sealeap-geo-bing-source",
-        "sealeap-geo-copilot-boundary"
+        "sealeap-geo-copilot-boundary",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-source-mix"
       ]
     },
     {
@@ -737,7 +760,9 @@
         "sealeap-geo-bing-ai-performance",
         "sealeap-geo-bing-citation-share",
         "sealeap-geo-competitive-share",
-        "sealeap-geo-executive-review"
+        "sealeap-geo-executive-review",
+        "sealeap-geo-score-reconcile",
+        "sealeap-geo-source-mix"
       ]
     },
     {
@@ -748,6 +773,7 @@
       "checked_at": "2026-12-29",
       "scope": "相关内容可能来自网页、上传文件或连接的工作区。先区分来源性质再核对具体陈述。",
       "used_by": [
+        "sealeap-geo-citation-offsets",
         "sealeap-geo-claim-support",
         "sealeap-geo-desktop-mobile",
         "sealeap-geo-gemini-sources",
@@ -789,6 +815,7 @@
       "scope": "区分联网搜索和提供网址后的页面获取，记录引用、功能状态和工作区限制。",
       "used_by": [
         "sealeap-geo-claude-search",
+        "sealeap-geo-engine-surface",
         "sealeap-geo-fetch-failure"
       ]
     },
@@ -834,6 +861,7 @@
       "checked_at": "2026-12-29",
       "scope": "接口协议影响工具开启方式和返回形式。需核实际检索记录、引用和搜索策略。",
       "used_by": [
+        "sealeap-geo-china-source-panel",
         "sealeap-geo-qwen-search"
       ]
     },
@@ -845,7 +873,9 @@
       "checked_at": "2026-12-29",
       "scope": "声明搜索工具后仍需核是否触发。阅读指定链接、联网搜索和深度思考搜索分别留证。",
       "used_by": [
-        "sealeap-geo-deepseek-web"
+        "sealeap-geo-china-source-panel",
+        "sealeap-geo-deepseek-web",
+        "sealeap-geo-engine-surface"
       ]
     },
     {
@@ -867,6 +897,7 @@
       "checked_at": "2026-12-29",
       "scope": "区分工具配置和模型实际发起的搜索，可能发生多次检索。豆包客户端表现需单独采样。",
       "used_by": [
+        "sealeap-geo-china-source-panel",
         "sealeap-geo-doubao-web",
         "sealeap-geo-douyin"
       ]
@@ -879,6 +910,7 @@
       "checked_at": "2026-12-29",
       "scope": "微信内可搜索内容与服务。公开介绍未提供公众号自然排序公式，也不证明站外可见。",
       "used_by": [
+        "sealeap-geo-china-source-panel",
         "sealeap-geo-wechat-article",
         "sealeap-geo-yuanbao-weixin"
       ]
@@ -1184,6 +1216,7 @@
         "sealeap-geo-reddit-community",
         "sealeap-geo-review-summary",
         "sealeap-geo-social-reuse",
+        "sealeap-geo-strategy-review",
         "sealeap-geo-vendor-audit",
         "sealeap-geo-zhihu"
       ]

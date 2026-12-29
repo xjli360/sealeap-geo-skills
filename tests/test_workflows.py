@@ -176,3 +176,96 @@ class Workflows(unittest.TestCase):
             data["strata"][0].update(edit)
             with self.assertRaises(ValueError):
                 RUN["prompt-weights"](data)
+
+    def test_unicode_offsets_preserve_parts(self):
+        texts = ["甲😀乙", "a\u0301\r\n🌊"]
+        annotations = []
+        for p, text in enumerate(texts):
+            for i in range(len(text)):
+                for j in range(i + 1, len(text) + 1):
+                    for unit in ("codepoint", "utf8"):
+                        left, right = (
+                            (i, j)
+                            if unit == "codepoint"
+                            else (len(text[:i].encode()), len(text[:j].encode()))
+                        )
+                        annotations.append(
+                            dict(
+                                unit=unit,
+                                part=p,
+                                start=left,
+                                end=right,
+                                sources=2,
+                                links=[1],
+                            )
+                        )
+        result = RUN["citation-offsets"](dict(parts=texts, annotations=annotations))
+        self.assertEqual(result["no_issues"], len(annotations))
+        refs = result["annotations"]
+        for a, b in zip(refs[::2], refs[1::2]):
+            self.assertEqual((a["part"], a["span"]), (b["part"], b["span"]))
+        for text in texts:
+            self.assertNotIn(text, str(result))
+
+    def test_offsets_missing_and_invalid_refs(self):
+        item = example("citation-offsets")
+        row = item["annotations"][0]
+        for edit, code in [
+            ({"part": 5}, "missing_part"),
+            ({"part": None}, "missing_span"),
+            ({"start": 3}, "empty_or_reversed"),
+            ({"end": 8}, "past_end"),
+            ({"links": None}, "source_mapping_unknown"),
+            ({"links": [0, 0]}, "duplicate_index"),
+            ({"links": []}, "no_mapped_source"),
+        ]:
+            out = RUN["citation-offsets"](
+                dict(parts=item["parts"], annotations=[dict(row, **edit)])
+            )
+            self.assertIn(code, out["annotations"][0]["issues"])
+        sample = RUN["citation-offsets"](item)["annotations"][-1]
+        self.assertIn("source_out_of_range", sample["issues"])
+        self.assertIn("inside_codepoint", sample["issues"])
+
+    def test_source_mix_distance(self):
+        data = example("source-mix")
+        fn = RUN["source-mix"]
+        self.assertEqual(fn(data)["distance"], 0.4)
+        self.assertEqual(fn(data)["delta_pp"], [40, -40])
+        data["bins"] = [dict(before=0, after=2), dict(before=4, after=0)]
+        self.assertEqual(fn(data)["distance"], 1)
+        data["bins"][0]["after"] = 0
+        self.assertEqual(fn(data)["status"], "no_denominator")
+        self.assertIsNone(fn(data)["distance"])
+
+    def test_source_mix_unobserved(self):
+        fn = RUN["source-mix"]
+        data = dict(
+            complete=False,
+            bins=[
+                dict(before=9, after=8),
+                dict(before=4, after=None),
+                dict(before=None, after=7),
+            ],
+        )
+        result = fn(data)
+        self.assertIsNone(result["distance"])
+        self.assertEqual(result["missing_by_period"], [1, 1])
+        self.assertEqual((result["before_known"], result["after_known"]), (13, 15))
+        data["complete"] = True
+        with self.assertRaises(ValueError):
+            fn(data)
+
+    def test_missing_retrieval_vs_negative(self):
+        data = example("retrieval-coverage")
+        fn = RUN["retrieval-coverage"]
+        self.assertEqual(fn(data)["jointly_observed"], 3)
+        self.assertEqual(fn(data)["counts"]["retrieved_only"], 1)
+        self.assertEqual(fn(data)["counts"]["answered_only"], 1)
+        for f in data["facts"]:
+            f["retrieved"] = None
+        self.assertEqual(fn(data)["counts"]["unknown"], 4)
+        self.assertIsNone(fn(data)["retrieval_rate_on_paired"])
+        data["facts"].append(data["facts"][1])
+        with self.assertRaises(ValueError):
+            fn(data)

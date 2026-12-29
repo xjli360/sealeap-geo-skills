@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenAI 与 Gemini 引用位置验收"
+  short_description: "OpenAI 与 Gemini 引用位置验收，核对码点范围、索引状态、复核建议"
+  default_prompt: "请用 $sealeap-geo-citation-offsets 处理这个问题。中文回答里插入 emoji 后，为什么脚注落到了错误的句子？按已有资料给出依据和仍需核实的条件。"

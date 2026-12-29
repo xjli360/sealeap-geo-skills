@@ -1,0 +1,4 @@
+interface:
+  display_name: "不同 GEO 工具的指标可比性"
+  short_description: "不同 GEO 工具的指标可比性，核对缩放、可复算值、不可比因素"
+  default_prompt: "请用 $sealeap-geo-score-reconcile 处理这个问题。两份报告都叫可见度，一个 80 一个 35，该相信谁？按已有资料给出依据和仍需核实的条件。"

@@ -1,4 +1,4 @@
-# AI 搜索产品 · 23 个技能
+# AI 搜索产品 · 26 个技能
 
 按具体产品验证搜索、来源、购物和报表能力。可独立复制任一技能所在目录。
 
@@ -27,5 +27,8 @@
 | 千帆 API 第一条结果就是品牌官网，能算 AI 推荐吗？ | [百度千帆检索候选与答案](sealeap-geo-baidu-search/SKILL.md) | 工作表与案例 |
 | Meta AI 语音结果和网页版差别很大，怎样做可复核的对比？ | [Meta AI 跨应用与眼镜问答](sealeap-geo-meta-ai/SKILL.md) | 工作表与案例 |
 | 网页已被 Bing 收录，为什么生成式回答还是不引用？ | [Bing 网页与 AI 检索资格](sealeap-geo-bing-source/SKILL.md) | 工作表与案例 |
+| 中文回答里插入 emoji 后，为什么脚注落到了错误的句子？ | [OpenAI 与 Gemini 引用位置验收](sealeap-geo-citation-offsets/SKILL.md) | [离线工具](sealeap-geo-citation-offsets/references/calculator.md) |
+| 为什么同一个模型在网页端引用官网，API 却不给出处？ | [网页产品与 API 结果配对](sealeap-geo-engine-surface/SKILL.md) | 工作表与案例 |
+| 有人说某个国产助手只看短视频，如何验证这个说法？ | [中文助手信源类型横向抽样](sealeap-geo-china-source-panel/SKILL.md) | 工作表与案例 |
 
 [全部技能](../README.md)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 引用来源结构变化"
+  short_description: "AI 引用来源结构变化，核对份额差、总变动、样本缺口"
+  default_prompt: "请用 $sealeap-geo-source-mix 处理这个问题。两期引用次数相同，为什么独立来源明显变少？按已有资料给出依据和仍需核实的条件。"

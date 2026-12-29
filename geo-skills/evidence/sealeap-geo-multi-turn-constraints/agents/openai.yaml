@@ -1,0 +1,4 @@
+interface:
+  display_name: "多轮对话约束保留与冲突"
+  short_description: "多轮对话约束保留与冲突，核对答案对象、违背项、改问"
+  default_prompt: "请用 $sealeap-geo-multi-turn-constraints 处理这个问题。追问后推荐的商品突然不符合最初的限制，漏掉了哪一轮？按已有资料给出依据和仍需核实的条件。"

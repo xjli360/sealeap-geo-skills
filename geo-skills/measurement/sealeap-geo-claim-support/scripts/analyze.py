@@ -7,9 +7,13 @@ import sys
 from pathlib import Path
 
 
+class InputError(ValueError):
+    """Only pass messages built from public field names, counts or row numbers."""
+
+
 def require(condition, message):
     if not condition:
-        raise ValueError(message)
+        raise InputError(message)
 
 
 def fields(item, keys):
@@ -44,7 +48,7 @@ def unique(pairs):
 
 
 def reject(_):
-    raise ValueError("invalid JSON number")
+    raise InputError("invalid JSON number")
 
 
 def analyze(data):
@@ -108,10 +112,19 @@ def main():
         data = json.loads(source, object_pairs_hook=unique, parse_constant=reject)
         result = analyze(data)
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
-    except (OSError, ValueError, TypeError, OverflowError, RecursionError) as exc:
+        return 0
+    except InputError as exc:
         print(f"Invalid input: {exc}", file=sys.stderr)
-        return 2
-    return 0
+    except OSError:
+        print(
+            "Cannot read input or write output. Check local permissions.",
+            file=sys.stderr,
+        )
+    except json.JSONDecodeError as exc:
+        print(f"Invalid JSON at line {exc.lineno}, column {exc.colno}", file=sys.stderr)
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        print("Invalid document, encoding or number.", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":

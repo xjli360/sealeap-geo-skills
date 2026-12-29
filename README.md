@@ -6,28 +6,32 @@
   <p>
     <a href="https://sealeap.cn/"><img src="https://img.shields.io/badge/Website-sealeap.cn-0ea5e9?style=for-the-badge" alt="SeaLeap 官网" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" /></a>
-    <img src="https://img.shields.io/badge/Skills-124-00a8e1?style=for-the-badge" alt="124 Skills" />
+    <img src="https://img.shields.io/badge/Skills-136-00a8e1?style=for-the-badge" alt="136 Skills" />
     <img src="https://img.shields.io/badge/Free-100%25-22c55e?style=for-the-badge" alt="完全免费" />
     <a href="https://github.com/xjli360/sealeap-geo-skills/stargazers"><img src="https://img.shields.io/github/stars/xjli360/sealeap-geo-skills?style=for-the-badge&amp;logo=github" alt="GitHub stars" /></a>
   </p>
-  <p><a href="#技能目录">技能目录</a> · <a href="#从问题开始">从问题开始</a> · <a href="#开始使用">开始使用</a> · <a href="#离线工具">离线工具</a> · <a href="#来源与质量">来源与质量</a> · <a href="#sealeap-开源项目">开源项目</a></p>
+  <p><a href="#技能目录">技能目录</a> · <a href="#从问题开始">从问题开始</a> · <a href="UPSTREAM_REVIEW.md">GitHub 资源</a> · <a href="#开始使用">开始使用</a> · <a href="#离线工具">离线工具</a> · <a href="#来源与质量">来源与质量</a> · <a href="#sealeap-开源项目">开源项目</a></p>
 </div>
 
 ## 项目目标
 
 先用顾客的问题查一遍真实答案。区分提到品牌、链接官网、主张有证据、适合当前需求和最终成交，找出最值得修的一处错误。
 
-**2026-12-29** · [124 个可独立安装的 Agent Skills](geo-skills/README.md) · 6 个任务组 · 5 个离线工具 · [机器可读目录](geo-skills/assets/catalog.json)
+**2026-12-29** · [136 个可独立安装的 Agent Skills](geo-skills/README.md) · 6 个任务组 · 8 个离线工具 · [机器可读目录](geo-skills/assets/catalog.json)
+
+## 开源项目整合
+
+本库将 [**16 个 GitHub 项目**](UPSTREAM_REVIEW.md) 的资料映射到 **44 个技能**。从 [OpenAI 与 Gemini 引用位置验收](geo-skills/engines/sealeap-geo-citation-offsets/SKILL.md) 开始，或按项目查[对应方法与边界](UPSTREAM_REVIEW.md)。上游代码、提示词和用户数据未随包引入。详见[第三方许可](THIRD_PARTY_NOTICES.md)和[隐私检查](PRIVACY.md)。
 
 ## 技能目录
 
 | 任务 | 数量 | 交付重点 |
 | --- | --- | --- |
-| [测量与经营归因](geo-skills/measurement/README.md) | 20 | 建立题库、复算提及与引用、分析引荐和订单 |
-| [AI 搜索产品](geo-skills/engines/README.md) | 23 | 按具体产品验证搜索、来源、购物和报表能力 |
-| [信源与内容](geo-skills/evidence/README.md) | 20 | 核对主张、纠正误读，编写可验证的证据页 |
+| [测量与经营归因](geo-skills/measurement/README.md) | 26 | 建立题库、复算提及与引用、分析引荐和订单 |
+| [AI 搜索产品](geo-skills/engines/README.md) | 26 | 按具体产品验证搜索、来源、购物和报表能力 |
+| [信源与内容](geo-skills/evidence/README.md) | 22 | 核对主张、纠正误读，编写可验证的证据页 |
 | [商品与交易](geo-skills/commerce/README.md) | 20 | 排查选型、价格、履约、售后与购买路径 |
-| [社媒与内容渠道](geo-skills/social/README.md) | 21 | 追溯原帖、视频、评论、转发和跨平台证据 |
+| [社媒与内容渠道](geo-skills/social/README.md) | 22 | 追溯原帖、视频、评论、转发和跨平台证据 |
 | [抓取与设备](geo-skills/access/README.md) | 20 | 核对爬虫用途、站点控制、手机、桌面、电视与多模态入口 |
 
 **产品与市场**　ChatGPT、Google AI Overviews 与 AI Mode、Gemini、Bing、Copilot、Perplexity、Claude、Grok、Brave、Meta AI、百度千帆、豆包、DeepSeek、千问、元宝和 Kimi 等。客户端、API、已登录工作区与公开访问分别记录。
@@ -69,6 +73,7 @@ cd sealeap-geo-skills
 python3 find_skill.py "引用率"
 python3 find_skill.py --group social --limit 5
 python3 find_skill.py --tools --json
+python3 find_skill.py --github G08
 ```
 
 选中一个同名目录，保留 `SKILL.md`、`agents/`、`references/`、许可和随包脚本。支持直接读文件的 Agent 可以从 [品牌提及与自有来源引用率](geo-skills/measurement/sealeap-geo-visibility/SKILL.md) 开始。也可以将整个包复制到自己的 Skills 目录。以下命令只安装一个指定包，已有同名目录时会停止。
@@ -94,6 +99,9 @@ python3 find_skill.py --install sealeap-geo-visibility --to "$HOME/.agents/skill
 | [跨期引用稳定性](geo-skills/measurement/sealeap-geo-citation-drift/SKILL.md) | [输入说明](geo-skills/measurement/sealeap-geo-citation-drift/references/calculator.md) | [JSON](geo-skills/measurement/sealeap-geo-citation-drift/assets/example.json) |
 | [逐条主张与引用支持度](geo-skills/measurement/sealeap-geo-claim-support/SKILL.md) | [输入说明](geo-skills/measurement/sealeap-geo-claim-support/references/calculator.md) | [JSON](geo-skills/measurement/sealeap-geo-claim-support/assets/example.json) |
 | [问题权重与样本偏斜](geo-skills/measurement/sealeap-geo-prompt-weights/SKILL.md) | [输入说明](geo-skills/measurement/sealeap-geo-prompt-weights/references/calculator.md) | [JSON](geo-skills/measurement/sealeap-geo-prompt-weights/assets/example.json) |
+| [AI 引用来源结构变化](geo-skills/measurement/sealeap-geo-source-mix/SKILL.md) | [输入说明](geo-skills/measurement/sealeap-geo-source-mix/references/calculator.md) | [JSON](geo-skills/measurement/sealeap-geo-source-mix/assets/example.json) |
+| [检索缺口与答案越界拆分](geo-skills/measurement/sealeap-geo-retrieval-coverage/SKILL.md) | [输入说明](geo-skills/measurement/sealeap-geo-retrieval-coverage/references/calculator.md) | [JSON](geo-skills/measurement/sealeap-geo-retrieval-coverage/assets/example.json) |
+| [OpenAI 与 Gemini 引用位置验收](geo-skills/engines/sealeap-geo-citation-offsets/SKILL.md) | [输入说明](geo-skills/engines/sealeap-geo-citation-offsets/references/calculator.md) | [JSON](geo-skills/engines/sealeap-geo-citation-offsets/assets/example.json) |
 | [AI 报价与库存三方对账](geo-skills/commerce/sealeap-geo-offer-parity/SKILL.md) | [输入说明](geo-skills/commerce/sealeap-geo-offer-parity/references/calculator.md) | [JSON](geo-skills/commerce/sealeap-geo-offer-parity/assets/example.json) |
 
 从仓库根目录试跑一次。
@@ -106,14 +114,15 @@ python3 geo-skills/measurement/sealeap-geo-visibility/scripts/analyze.py geo-ski
 
 ## 来源与质量
 
-本库登记了**95 条规则及产品资料**、**6 份研究与方法资料**、**21 条匿名公开内容观察**、**9 条选题线索**。详见[研究范围与取舍](geo-skills/RESEARCH.md)和[公开资料表](geo-skills/SOURCES.md)。同一材料可以支撑多个任务，两个仓库的共享资料用同一编号。视频说明、文章正文、产品文档和实际账号记录分别标识。
+本库登记了**95 条规则及产品资料**、**6 份研究与方法资料**、**21 条去标识化内容观察**、**9 条选题线索**。详见[研究范围与取舍](geo-skills/RESEARCH.md)和[公开资料表](geo-skills/SOURCES.md)。同一材料可以支撑多个任务，两个仓库的共享资料用同一编号。按实际取得的材料注明阅读范围，平台或 API 可用性需分别验证。
 
-每个样本保留问题版本、条件和有效性。以官方资料说明功能边界，以回答和原文判断主张，以订单确认交易。禁止伪造测评、编造来源、植入隐藏指令或承诺固定推荐。 所有工具在本地处理输入，样例不含真实客户资料。公开库不包含登录凭据、私人数据、原帖映射或原始音视频。
+每个样本保留问题版本、条件和有效性。以官方资料说明功能边界，以回答和原文判断主张，以订单确认交易。禁止伪造测评、编造来源、植入隐藏指令或承诺固定推荐。 所有工具在本地处理输入，样例不含真实客户资料。不公开登录凭据、客户记录、个人原帖映射或原始音视频。公开版采取去标识化措施，仍需防范多种信息组合带来的反查风险。
 
 ### 验证与贡献
 
 ```bash
 python3 validate_repo.py
+python3 privacy_check.py --history
 python3 -m unittest discover -s tests -v
 ```
 
