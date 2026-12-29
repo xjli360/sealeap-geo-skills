@@ -1,0 +1,902 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-30",
+  "mcp": "https://mcp.swanyo.com/mcp",
+  "models": "https://model.swanyo.com/v1/models",
+  "model_roles": {
+    "归类": "将允许使用的素材按业务条件归类，给每类附证据编号和待核点，保留歧义。",
+    "审阅": "按给出的依据逐项查错，输出支持、冲突、缺失条件和可执行的复核步骤。",
+    "对比": "仅比较同一对象和范围的已给材料，列出不一致的字段、时间和验证办法。",
+    "抽取": "从已授权片段提取可证事实、对象和例外，遗漏处保持未知，不还原被遮蔽内容。",
+    "摘要": "按来源和口径分别归纳已核汇总，保留时间窗口、分母和证据缺口。",
+    "改写": "按已有事实写可审阅草稿，列保留的前提与需人工批准的表述，禁止自动发布。",
+    "翻译": "对照本地用语、单位和限定词做双语核对，保留型号和地区差异。",
+    "试问": "用原始测试题做一次独立的模型接口观察，不添加品牌暗示或额外背景。"
+  },
+  "sources": [
+    {
+      "provider": "reddit",
+      "capability": "reddit_post_search",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "按实际问题或品牌检索公开帖子，保留样本时点和社区语境。不要将热度换算成市场占比。",
+      "required": [
+        "search_name"
+      ],
+      "fields": [
+        "search_name",
+        "post_type",
+        "main_sentiment",
+        "page"
+      ],
+      "id": "reddit/reddit_post_search",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-channel-study",
+        "sealeap-geo-holdout-panel",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-question-map",
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-reddit-community",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-topic-brief"
+      ]
+    },
+    {
+      "provider": "reddit",
+      "capability": "reddit_post_request",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "用已获准的帖子编号回查主帖，只提取问题条件，不在公开结果保留标识。",
+      "required": [
+        "reddit_id"
+      ],
+      "fields": [
+        "reddit_id"
+      ],
+      "id": "reddit/reddit_post_request",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-reddit-community"
+      ]
+    },
+    {
+      "provider": "reddit",
+      "capability": "reddit_comment_request",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "需要异议样本时才读取评论，先按帖与回复去重，去掉个人身份后归纳。",
+      "required": [
+        "reddit_id"
+      ],
+      "fields": [
+        "reddit_id",
+        "page"
+      ],
+      "id": "reddit/reddit_comment_request",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-reddit-community"
+      ]
+    },
+    {
+      "provider": "tiktok_shop",
+      "capability": "tiktok_video_search_from_name",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "按目标站点和搜索方式查带货视频。明确语义后再传 query_type，禁止照抄冲突的默认值。",
+      "required": [],
+      "fields": [
+        "query_type",
+        "name",
+        "page",
+        "site"
+      ],
+      "id": "tiktok_shop/tiktok_video_search_from_name",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-channel-study",
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "provider": "tiktok_shop",
+      "capability": "tiktok_video_request",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "核一条带货视频的可见元数据与商品关系，不能把说明当完整字幕。",
+      "required": [
+        "video_id"
+      ],
+      "fields": [
+        "video_id",
+        "site"
+      ],
+      "id": "tiktok_shop/tiktok_video_request",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "provider": "tiktok_shop",
+      "capability": "tiktok_video_tag_search",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "按标签与站点取样，不从标签热度反推实际检索人数。",
+      "required": [
+        "tag_name"
+      ],
+      "fields": [
+        "tag_name",
+        "page",
+        "site"
+      ],
+      "id": "tiktok_shop/tiktok_video_tag_search",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-question-map",
+        "sealeap-geo-topic-brief"
+      ]
+    },
+    {
+      "provider": "tiktok_shop",
+      "capability": "tiktok_product_detail",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "用目标站点的商品标识对照公开详情，未显示的子款不补值。",
+      "required": [
+        "product_id"
+      ],
+      "fields": [
+        "product_id",
+        "site"
+      ],
+      "id": "tiktok_shop/tiktok_product_detail",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-bundle",
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-sizing",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "provider": "tiktok_shop",
+      "capability": "tiktok_similar_product",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "生成可比较的候选清单，逐一检查规格与可售地区。",
+      "required": [
+        "name"
+      ],
+      "fields": [
+        "name",
+        "page",
+        "query_type",
+        "site"
+      ],
+      "id": "tiktok_shop/tiktok_similar_product",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-comparison",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "provider": "kalodata",
+      "capability": "content_research",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "按地区和日期筛选 TikTok 内容样本，注明榜单范围与时间。",
+      "required": [],
+      "fields": [
+        "region",
+        "language",
+        "currency",
+        "date_range",
+        "sort_field",
+        "rank_field",
+        "asc",
+        "page_size",
+        "page_number",
+        "category_ids",
+        "shop_id",
+        "creator_id",
+        "product_id",
+        "revenue_range",
+        "followers_range",
+        "ads_roas",
+        "keyword",
+        "is_ai_video",
+        "views_range",
+        "publish_date_range"
+      ],
+      "id": "kalodata/content_research",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-topic-brief"
+      ]
+    },
+    {
+      "provider": "kalodata",
+      "capability": "video_detail",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "核对同地区同窗的视频详情，不能凭标题推断演示内容。",
+      "required": [
+        "video_id"
+      ],
+      "fields": [
+        "region",
+        "language",
+        "currency",
+        "date_range",
+        "video_id",
+        "need_extra"
+      ],
+      "id": "kalodata/video_detail",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "provider": "kalodata",
+      "capability": "product_comment_insight",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "查看指定市场的商品评论洞察，分清汇总主题与已核单条意见。",
+      "required": [
+        "country_code",
+        "product_id"
+      ],
+      "fields": [
+        "product_id",
+        "country_code"
+      ],
+      "id": "kalodata/product_comment_insight",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-review-summary"
+      ]
+    },
+    {
+      "provider": "kalodata",
+      "capability": "livestream_detail",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "核对 TikTok 场次与日期，口播和优惠仍需现场记录或授权回放。",
+      "required": [
+        "livestream_id"
+      ],
+      "fields": [
+        "region",
+        "language",
+        "currency",
+        "date_range",
+        "livestream_id",
+        "need_extra"
+      ],
+      "id": "kalodata/livestream_detail",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-livestream"
+      ]
+    },
+    {
+      "provider": "walmart",
+      "capability": "walmart_keyword_detail",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "查看 Walmart 站内热搜词指标，只用作平台需求参照。",
+      "required": [
+        "keyword"
+      ],
+      "fields": [
+        "keyword"
+      ],
+      "id": "walmart/walmart_keyword_detail",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-prompt-bank"
+      ]
+    },
+    {
+      "provider": "walmart",
+      "capability": "walmart_keyword_search_results",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "检查关键词对应的 Walmart 结果样本，记录窗口和页面范围。",
+      "required": [
+        "keyword"
+      ],
+      "fields": [
+        "keyword",
+        "page"
+      ],
+      "id": "walmart/walmart_keyword_search_results",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "provider": "walmart",
+      "capability": "walmart_product_detail_by_product_id",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "按商品编号核 Walmart 商品卡，选中门店、实际库存和结算另查。",
+      "required": [
+        "product_id"
+      ],
+      "fields": [
+        "product_id"
+      ],
+      "id": "walmart/walmart_product_detail_by_product_id",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-comparison",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-conflict",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-image-answer",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-shipping",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-sizing",
+        "sealeap-geo-stock-window",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "provider": "walmart",
+      "capability": "walmart_keyword_extends",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "发现同品类扩展词，再按购买任务去重。",
+      "required": [
+        "keyword"
+      ],
+      "fields": [
+        "keyword",
+        "page"
+      ],
+      "id": "walmart/walmart_keyword_extends",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-question-map"
+      ]
+    },
+    {
+      "provider": "sellersprite",
+      "capability": "keyword_research",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "按 Amazon 站点研究相关词和市场信号，保留估算来源。",
+      "required": [],
+      "fields": [
+        "marketplace",
+        "keyword",
+        "page",
+        "size"
+      ],
+      "id": "sellersprite/keyword_research",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-question-map"
+      ]
+    },
+    {
+      "provider": "sellersprite",
+      "capability": "asin_detail",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "按 marketplace 和 ASIN 核商品属性，与目标子款和观察时间配对。",
+      "required": [
+        "marketplace",
+        "asin"
+      ],
+      "fields": [
+        "marketplace",
+        "asin"
+      ],
+      "id": "sellersprite/asin_detail",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-bundle",
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-comparison",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-regional-fit"
+      ]
+    },
+    {
+      "provider": "sellersprite",
+      "capability": "asin_competitor",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "选择同站竞争候选，核价位与规格是否可比。",
+      "required": [
+        "marketplace",
+        "asin"
+      ],
+      "fields": [
+        "marketplace",
+        "asin",
+        "size"
+      ],
+      "id": "sellersprite/asin_competitor",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-comparison",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "provider": "keepa",
+      "capability": "keepa",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "核对同站、同款的价格与排名历史，促销资格及到手价另查。",
+      "required": [
+        "asin"
+      ],
+      "fields": [
+        "marketplace",
+        "asin",
+        "period"
+      ],
+      "id": "keepa/keepa",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-conflict",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion"
+      ]
+    },
+    {
+      "provider": "xiyou_insight",
+      "capability": "get_asin_info_change_trends",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "查标题与主图历史变动，按站点和日期核实，相关变化不能直接作为因果。",
+      "required": [
+        "asin",
+        "start_date",
+        "end_date",
+        "country"
+      ],
+      "fields": [
+        "country",
+        "intent_summary",
+        "asin",
+        "start_date",
+        "end_date"
+      ],
+      "id": "xiyou_insight/get_asin_info_change_trends",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-version-control"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "catalog.getCatalogItem",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "只读目标店铺授权市场的目录属性，区分 ASIN、父子款和语言。",
+      "required": [
+        "store_id",
+        "region",
+        "path",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "path",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/catalog.getCatalogItem",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-bundle",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-conflict",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-image-answer",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-sizing",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "catalog.searchCatalogItems",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "按授权市场找目录候选，回读匹配款式后再比对。",
+      "required": [
+        "store_id",
+        "region",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/catalog.searchCatalogItems",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "listings.getListingsItem",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "读已确认卖家 SKU 的 listing 与问题，目录采纳和消费者展示必须另验。",
+      "required": [
+        "store_id",
+        "region",
+        "path",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "path",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/listings.getListingsItem",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-bundle",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-stock-window",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "feedback.getItemReviewTopics",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "核商品的评论主题，不能由主题列表倒推全部评价占比。",
+      "required": [
+        "store_id",
+        "region",
+        "path",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "path",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/feedback.getItemReviewTopics",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-review-summary"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "feedback.getItemReviewTrends",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "观察同商品评论主题变化，不处理个人消费者资料。",
+      "required": [
+        "store_id",
+        "region",
+        "path",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "path",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/feedback.getItemReviewTrends",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-review-summary"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "pricing_v0.getItemOffers",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "对照同 ASIN、站点和成色的报价，核税费与促销资格。",
+      "required": [
+        "store_id",
+        "region",
+        "path",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "path",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/pricing_v0.getItemOffers",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-conflict",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion",
+        "sealeap-geo-shipping"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "inventory.getInventorySummaries",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "在授权站点读取库存汇总，区分可售、预留和实际配送能力。",
+      "required": [
+        "store_id",
+        "region",
+        "query"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "query",
+        "pagination"
+      ],
+      "id": "amazon-sp-api/inventory.getInventorySummaries",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-stock-window"
+      ]
+    },
+    {
+      "provider": "amazon-ads",
+      "capability": "attribution.reports.query",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "限定已确认的店铺、广告档案和时间窗做归因核对，不能代替自然搜索会话。",
+      "required": [
+        "store_id",
+        "region",
+        "startDate",
+        "endDate"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "profile_id",
+        "reportType",
+        "startDate",
+        "endDate",
+        "groupBy",
+        "metrics",
+        "advertiserIds",
+        "count",
+        "cursorId"
+      ],
+      "id": "amazon-ads/attribution.reports.query",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-assisted-sales",
+        "sealeap-geo-executive-review",
+        "sealeap-geo-paid-theme-overlap",
+        "sealeap-geo-referrals"
+      ]
+    },
+    {
+      "provider": "amazon-ads",
+      "capability": "reports.download",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": true,
+      "purpose": "仅在已知授权广告档案与现有报告编号时读取，无法访问时改用脱敏报表。",
+      "required": [
+        "store_id",
+        "region",
+        "report_id"
+      ],
+      "fields": [
+        "store_id",
+        "region",
+        "profile_id",
+        "report_id"
+      ],
+      "id": "amazon-ads/reports.download",
+      "status": "store",
+      "used_by": [
+        "sealeap-geo-paid-theme-overlap"
+      ]
+    },
+    {
+      "provider": "amazon-sp-api",
+      "capability": "listStores",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "仅用于目标不清时列出已授权店铺，选定前不查业务。",
+      "required": [],
+      "fields": [
+        "region",
+        "offset",
+        "limit"
+      ],
+      "id": "amazon-sp-api/listStores",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-assisted-sales",
+        "sealeap-geo-bundle",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-conflict",
+        "sealeap-geo-executive-review",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-image-answer",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-paid-theme-overlap",
+        "sealeap-geo-promotion",
+        "sealeap-geo-referrals",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-review-summary",
+        "sealeap-geo-shipping",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-sizing",
+        "sealeap-geo-stock-window",
+        "sealeap-geo-substitutes",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "provider": "tianyancha",
+      "capability": "tianyancha_company_search",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "只有中国公司全名未知时才用关键词查企业候选。只核机构公开名称，不查个人信息。",
+      "required": [
+        "search_keyword"
+      ],
+      "fields": [
+        "search_keyword",
+        "page_num",
+        "page_size"
+      ],
+      "id": "tianyancha/tianyancha_company_search",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-entity-match",
+        "sealeap-geo-entity-profile",
+        "sealeap-geo-source-ownership",
+        "sealeap-geo-wholesale"
+      ]
+    },
+    {
+      "provider": "google_trends",
+      "capability": "google_trends",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "核趋势参照。当前说明仅列 marketplace，需补足关键词、地区和期间的正式字段约定。不能按默认站点或猜测字段发起请求。",
+      "required": [],
+      "fields": [
+        "marketplace"
+      ],
+      "id": "google_trends/google_trends",
+      "status": "needs_contract",
+      "used_by": [
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "provider": "sellersprite",
+      "capability": "ocr",
+      "verified_at": "2026-12-30",
+      "schema_status": "adapter_contract",
+      "requires_store": false,
+      "purpose": "如需抽取获准图片内的文字，先核完整的图片输入约定。当前仅列站点字段，不得猜参数或上传原始截图。",
+      "required": [],
+      "fields": [
+        "marketplace"
+      ],
+      "id": "sellersprite/ocr",
+      "status": "needs_contract",
+      "used_by": [
+        "sealeap-geo-asset-format",
+        "sealeap-geo-camera",
+        "sealeap-geo-chart-audit",
+        "sealeap-geo-desktop-mobile",
+        "sealeap-geo-image-answer"
+      ]
+    },
+    {
+      "provider": "sorftime",
+      "capability": "product_reviews",
+      "verified_at": "2026-12-30",
+      "schema_status": "verified_catalog",
+      "requires_store": false,
+      "purpose": "允许使用商品评论时，仅按明确站点核实主题和反例。提炼后不留个人账号或原评论。",
+      "required": [
+        "asin"
+      ],
+      "fields": [
+        "asin",
+        "review_type",
+        "amz_site"
+      ],
+      "id": "sorftime/product_reviews",
+      "status": "candidate",
+      "used_by": [
+        "sealeap-geo-review-summary"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 按任务打开入口。需要离线复算时先看输入说明。单独安装请复制完整同名目录。
 
-[项目首页](../README.md) · [机器目录](assets/catalog.json) · [证据说明](RESEARCH.md) · [资料表](SOURCES.md) · [GitHub 项目](../UPSTREAM_REVIEW.md)
+[项目首页](../README.md) · [Swanyo 工具](../SWANYO.md) · [机器目录](assets/catalog.json) · [证据说明](RESEARCH.md) · [资料表](SOURCES.md) · [GitHub 项目](../UPSTREAM_REVIEW.md)
 
 [测量与经营归因 (26)](#measurement) · [AI 搜索产品 (26)](#engines) · [信源与内容 (22)](#evidence) · [商品与交易 (20)](#commerce) · [社媒与内容渠道 (22)](#social) · [抓取与设备 (20)](#access)
 

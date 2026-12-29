@@ -20,11 +20,13 @@ REVIEWED_LOGO = "1b27c85750119f6ebe9f67023106085d137e5a7ba0569b65315ed324cc7caa2
 PUBLIC_TEXT = {".md", ".yaml", ".json", ".py"}
 FIXED_FILES = {"LICENSE", "NOTICE", ".gitignore"}
 PATTERNS = {
+    "swanyo_token": r"""(?:SWANYO_MCP_TOKEN|SWANYO_MODEL_API_KEY)[\"']?\s*[:=]\s*[\"']?[^\s\"'{},;]{4,}""",
+    "social_account": r"""(?:(?<![\w])(?:reddit_id|username|author_name|uniqueid)[\"']?\s*[:=]\s*[\"']?[\w.-]{3,}|(?<![\w/])u/[\w-]{3,}\b)""",
     "email": r"(?<![\w.])[\w.+-]{1,64}@[\w.-]{1,128}\.[a-z]{2,24}\b",
     "home_path": r"(?:/(?:users|home)/[^/\s]+/|[a-z]:[\\/]users[\\/]|/(?:private/)?var/folders/)",
     "mobile_cn": r"(?<![\da-f])(?:\+?86[ -]?)?1[3-9]\d[ -]?\d{4}[ -]?\d{4}(?![\da-f])",
     "id_number": r"(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dx](?!\d)",
-    "credential": r"""(?:bearer\s+[a-z0-9_.~+/-]{8,}|-----BEGIN (?:\w+ )*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-)[a-z0-9_.-]{18,}|AKIA[A-Z0-9]{16})""",
+    "credential": r"""(?:bearer\s+[a-z0-9_.~+/-]{8,}|-----BEGIN (?:\w+ )*PRIVATE KEY-----|(?:swy_(?:models|live)_[a-z0-9_-]{8,})|(?:gh[pousr]_|github_pat_|sk-)[a-z0-9_.-]{18,}|AKIA[A-Z0-9]{16})""",
     "sensitive_field": r"""(?:api[_-]?key|secret[_-]?key|authorization|access[_-]?token|refresh[_-]?token|xsec_token|sessionid|client_secret|password|set-cookie|cookie|private_key|login_token)["']?\s*[:=]\s*["']?[^\s"'{},;]{4,}""",
     "url_token": r"""[?&](?:token|access_token|refresh_token|auth|signature|sig|x-amz-signature|x-goog-signature|secret|auth_token|access_key|xsec_token|api_key|session|password|code)=[^\s&#]+""",
     "url_login": r"""https?://[^/\s"'<>]+@""",

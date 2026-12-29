@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "collection": "sealeap-geo-skills",
   "edition": "2026-12-29",
   "groups": {
@@ -45,7 +45,19 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "tiktok_shop/tiktok_video_search_from_name",
+          "sellersprite/keyword_research"
+        ],
+        "discovery": "品牌搜索",
+        "model_role": "归类",
+        "purpose": "从公开问题里选未经品牌提示的需求。模型只对已有回答标注提及、引用及错项，按真实产品与市场留样。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-prompt-bank",
@@ -82,7 +94,20 @@
         "L01"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "tiktok_shop/tiktok_video_tag_search",
+          "walmart/walmart_keyword_detail",
+          "sellersprite/keyword_research"
+        ],
+        "discovery": "用户搜索词",
+        "model_role": "改写",
+        "purpose": "把匿名公开问题按购买阶段去重，生成原问、口语改写与盲测题。扩写不计真实频次。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-brand-blind",
@@ -115,7 +140,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "保留地区、预算和用途，去除品牌名、独有口号和型号提示。若要实际试问，按同一模型与协议另建对照。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-run-design",
@@ -150,7 +183,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "试问",
+        "purpose": "在所选模型上按预登记条件进行单次接口采样。产品端样本另存，不能重试至命中。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-visibility",
@@ -188,7 +229,15 @@
         "L10"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "AI 引用",
+        "model_role": "归类",
+        "purpose": "只从脱敏答案形成可复核的提及与官网引链标记，拒答和不可见来源单列，比例由本地脚本复算。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-entity-match",
@@ -219,7 +268,17 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "tianyancha/tianyancha_company_search"
+        ],
+        "discovery": "企业主体",
+        "model_role": "归类",
+        "purpose": "用机构公开名称和核实过的别名判同名歧义，列出歧义语境，不检索个人资料。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-recommendation",
@@ -250,7 +309,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "归类",
+        "purpose": "按需求场景区分正向、条件式、否定和仅列名，不将列表位置解释为偏好。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-competitive-share",
@@ -283,7 +350,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/asin_competitor",
+          "walmart/walmart_keyword_search_results",
+          "tiktok_shop/tiktok_similar_product"
+        ],
+        "discovery": "竞品分析",
+        "model_role": "归类",
+        "purpose": "按品类核竞品名册，助手提及必须取自原始回答。商品竞争关系不等于 AI 推荐。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-citation-domains",
@@ -317,7 +396,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "引用来源",
+        "model_role": "归类",
+        "purpose": "按已核实的发布主体合并转载，URL 归一和来源计数留在本地，不向模型发送私有链接。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-citation-drift",
@@ -353,7 +440,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "只用已确认的链接代号和配对样本离线计算，模型无法还原未观察到的链接。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-claim-support",
@@ -386,7 +481,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "逐一比对脱敏主张与人工核过的原文片段，输出支持、冲突和不明的理由。最终判定与计算由人和脚本完成。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-source-ownership",
@@ -421,7 +524,17 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "tianyancha/tianyancha_company_search"
+        ],
+        "discovery": "品牌主体",
+        "model_role": "归类",
+        "purpose": "分清品牌控制、平台托管、付费合作与独立编辑，缺证时不推断隶属关系。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-referrals",
@@ -453,7 +566,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-ads/attribution.reports.query"
+        ],
+        "discovery": "GA4 引荐",
+        "model_role": "审阅",
+        "purpose": "以实际会话为主。仅在 Amazon Attribution 范围核单独的渠道数据，不能替代全站引荐。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-assisted-sales",
@@ -482,7 +605,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-ads/attribution.reports.query"
+        ],
+        "discovery": "订单归因",
+        "model_role": "摘要",
+        "purpose": "仅使用分币种的已聚合路径，识别辅助与末次来源重叠。订单连接、退款及去重在本地处理。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-prompt-weights",
@@ -515,7 +648,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "用已经确认的分层权重离线计算，缺层保留上下界，不用生成模型补权重。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-paired-lift",
@@ -550,7 +691,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "检查同题配对中存在的模型、时间和编辑差异，只用本地计算的对照结果解释。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-zero-click",
@@ -584,7 +733,17 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "google_trends/google_trends"
+        ],
+        "discovery": "生成式搜索表现",
+        "model_role": "对比",
+        "purpose": "在原生曝光、点击与引荐三个层级分别核差额。趋势仅作需求背景，不能补写未发生或未观测的点击。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-vendor-audit",
@@ -619,7 +778,15 @@
         "L07"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "AI 可见度",
+        "model_role": "审阅",
+        "purpose": "对照可公开的口径和匿名复算表，找出择优重跑、隐藏分母及未披露限制。合同原件不送模型。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-anomaly",
@@ -653,7 +820,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "搜索表现",
+        "model_role": "归类",
+        "purpose": "按采集异常、页面不可达和引用被替换提出可证伪假设，保留首次失败的真实时间。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-executive-review",
@@ -685,7 +860,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-ads/attribution.reports.query"
+        ],
+        "discovery": "归因报告",
+        "model_role": "摘要",
+        "purpose": "把已核问答、站长报表和渠道归因分栏写成月报，禁止合并重叠收入或外推缺月。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-holdout-panel",
@@ -718,7 +903,17 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search"
+        ],
+        "discovery": "用户搜索词",
+        "model_role": "归类",
+        "purpose": "将外部问题按独立需求簇分组，留出题的答案与标签不放入开发提示。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-source-mix",
@@ -752,7 +947,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "按完整的两期来源组离线计算份额距离，绝不按推荐排序反造来源分布。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-variant-regression",
@@ -784,7 +987,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "试问",
+        "purpose": "固定相同模型和输入事实，按获准的版本逐次采样。每次只换一个变量，保留拒答或截断记录。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-retrieval-coverage",
@@ -818,7 +1029,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "只在已提供候选材料时对齐主张和答案。模型判断不能用来补全未知检索轨迹。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-paid-theme-overlap",
@@ -850,7 +1069,18 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-ads/reports.download",
+          "amazon-ads/attribution.reports.query"
+        ],
+        "discovery": "Google Ads 搜索词",
+        "model_role": "归类",
+        "purpose": "区分自然问题、实际支付词、平台与币种，只对匿名主题做配对。交集支出不代表可节省金额。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-score-reconcile",
@@ -885,7 +1115,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "AI 可见度",
+        "model_role": "对比",
+        "purpose": "把两份报表拆成分子、分母、观察入口与评分权重。缺明细时拒绝推算原始率。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-chatgpt-search",
@@ -920,7 +1158,15 @@
         "L10"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "ChatGPT 搜索",
+        "model_role": "审阅",
+        "purpose": "从获准的回答与引用片段中区分内联引用和延伸阅读，接口对照不能替代 ChatGPT 页面。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-chatgpt-context",
@@ -949,7 +1195,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "对比",
+        "purpose": "按新会话、地区和个性化开关对照已采样回答，不能用另一模型模拟用户记忆。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-chatgpt-shopping",
@@ -978,7 +1232,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/asin_detail",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品报价",
+        "model_role": "对比",
+        "purpose": "在对应商家存在同一款时补公开商品证据，重点检查真实 ChatGPT 商品卡与落地页的差异。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-google-ai-overviews",
@@ -1009,7 +1275,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Google AI Overviews",
+        "model_role": "归类",
+        "purpose": "仅对真实搜索截图或获准文字做触发、展开和引文标记，禁止生成模拟摘要充当曝光。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-google-ai-mode",
@@ -1040,7 +1314,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Google AI Mode",
+        "model_role": "对比",
+        "purpose": "把原始首轮和追问分段，检查哪些新约束引入了来源，不能把推测词记成真实检索。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-google-gen-report",
@@ -1074,7 +1356,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Google Search Console",
+        "model_role": "摘要",
+        "purpose": "从同一属性的原始汇总说明图表与网址分组差额，原生报表缺失时不估访问量。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-gemini-sources",
@@ -1106,7 +1396,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Gemini 来源",
+        "model_role": "审阅",
+        "purpose": "区分公开网页、相关链接和已标记的附件类型，不向网关传任何私人文件或工作区内容。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bing-ai-performance",
@@ -1136,7 +1434,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Bing Webmaster",
+        "model_role": "摘要",
+        "purpose": "对照被引页和检索用语，保留工具覆盖的实际产品，不能从站点引用量反推访客。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bing-citation-share",
@@ -1163,7 +1469,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Bing Citation Share",
+        "model_role": null,
+        "purpose": "只接受同一检索用语下的原生分子与分母，缺失总量时保留原百分比。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-copilot-boundary",
@@ -1190,7 +1504,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "在内部授权环境核工作来源和公开资料的边界，组织文件及其名称不传给外部模型。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-perplexity-sources",
@@ -1219,7 +1541,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Perplexity",
+        "model_role": "审阅",
+        "purpose": "按原始编号把来源映射到可证主张，识别转载和不支持该型号的材料。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-claude-search",
@@ -1248,7 +1578,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Claude 网页搜索",
+        "model_role": "对比",
+        "purpose": "比对指定读链与自主检索两组证据。即使使用 Claude 系列接口，也要分开记录产品网页与请求结果。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-grok-x",
@@ -1277,7 +1615,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "X 帖子搜索",
+        "model_role": "抽取",
+        "purpose": "从有权使用的公开摘要里恢复时间、更正与主张关系，Grok 和普通 X 检索分开记录。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-brave-answers",
@@ -1306,7 +1652,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Brave 搜索",
+        "model_role": "对比",
+        "purpose": "比较已观察的普通结果和回答引用，不能把模型新列出的地址写入原始结果集。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-deepseek-web",
@@ -1339,7 +1693,15 @@
         "L04"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "DeepSeek 搜索",
+        "model_role": "审阅",
+        "purpose": "核已有请求中的实际工具事件、指定链接和脚注。网关对话本身不保证已经联网。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-doubao-web",
@@ -1371,7 +1733,15 @@
         "L04"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "豆包 搜索",
+        "model_role": "归类",
+        "purpose": "按客户端、接口、地点和视频卡分组，不能用 TikTok 商品数据推断抖音或豆包引用。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-yuanbao-weixin",
@@ -1403,7 +1773,15 @@
         "L04"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "微信公众号",
+        "model_role": "对比",
+        "purpose": "按元宝、搜一搜与云端三个来源分开标记可见正文和转载，不输入私人聊天记录。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-qwen-search",
@@ -1431,7 +1809,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "千问 联网",
+        "model_role": "审阅",
+        "purpose": "对照接口协议和实际返回字段，标出搜索开关与已执行的差异。流式片段应先在本地归并。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-kimi-search",
@@ -1460,7 +1846,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Kimi 检索",
+        "model_role": "对比",
+        "purpose": "核候选、引用与可用证据三组计数。计费、模型版本和实际检索量都要有对应回执。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-reddit-answers",
@@ -1489,7 +1883,19 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "reddit/reddit_post_request",
+          "reddit/reddit_comment_request"
+        ],
+        "discovery": "Reddit AI",
+        "model_role": "审阅",
+        "purpose": "在实际 Reddit 答案之外，用已授权的帖子与评论摘要核对意见是否有条件，不能把帖子搜索当 AI 答案。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-baidu-search",
@@ -1519,7 +1925,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "百度搜索",
+        "model_role": "对比",
+        "purpose": "将千帆接口候选和真实百度回答的引用分开标注，保留未验证的推荐状态。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-meta-ai",
@@ -1547,7 +1961,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Meta AI",
+        "model_role": "对比",
+        "purpose": "对照真实设备输出的可听答复和可见脚注，涉及个人画面的材料只在本机处理。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bing-source",
@@ -1578,7 +2000,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Bing 收录",
+        "model_role": "对比",
+        "purpose": "从同题的实际索引记录和引用材料定位证据缺口，未验证真实抓取时不假定收录。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-citation-offsets",
@@ -1613,7 +2043,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "保留对应接口的原始码点或字节单位，用合成片段离线定位，不以模型重写文本后的位置替换原坐标。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-engine-surface",
@@ -1646,7 +2084,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "试问",
+        "purpose": "只对目标产品有明确可比型号和协议时采集接口侧样本。另取真实网页样本，无法控制的差异需列出。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-china-source-panel",
@@ -1682,7 +2128,15 @@
         "L04"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "中文 AI 检索",
+        "model_role": "归类",
+        "purpose": "按实际来源类别与同源副本分组，保留未显示的来源，不让模型补造链接。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-fact-ledger",
@@ -1717,7 +2171,20 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "sellersprite/asin_detail",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品资料",
+        "model_role": "抽取",
+        "purpose": "将核定的公开产品属性拆为可核实的单项陈述，保留市场、单位和适用期。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-entity-profile",
@@ -1746,7 +2213,17 @@
         "L08"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "tianyancha/tianyancha_company_search"
+        ],
+        "discovery": "品牌主体",
+        "model_role": "改写",
+        "purpose": "对照授权和主体材料写消歧说明，只在机构全名未知且适用时查企业候选，不能把经销关系改成从属。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-answer-block",
@@ -1778,7 +2255,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "根据核过的同一版本资料写直接回答，把对象、条件和例外放在同一段。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-definition",
@@ -1807,7 +2292,15 @@
         "L08"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "按来源语境给出定义与边界反例，不把内部说法包装为行业标准。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-comparison",
@@ -1841,7 +2334,20 @@
         "L08"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/asin_competitor",
+          "sellersprite/asin_detail",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_similar_product"
+        ],
+        "discovery": "竞品参数",
+        "model_role": "对比",
+        "purpose": "在相同市场与测试口径下核每个单元格，保留缺项，不用模型生成数值。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-method-note",
@@ -1872,7 +2378,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "将匿名样本和本地计算结果整理为方法说明，列明失败样本与不能外推的范围。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-numbers",
@@ -1902,7 +2416,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "只检查已复算数值的单位、基期与文案表述，汇率与百分比先在本机计算。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-version-control",
@@ -1932,7 +2454,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "xiyou_insight/get_asin_info_change_trends"
+        ],
+        "discovery": "变更记录",
+        "model_role": "抽取",
+        "purpose": "把适用时间、公告时间与更新时间放入版本链。商品变更历史仅适用于相关 Amazon 素材。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-conflict",
@@ -1962,7 +2494,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "amazon-sp-api/pricing_v0.getItemOffers",
+          "keepa/keepa",
+          "walmart/walmart_product_detail_by_product_id"
+        ],
+        "discovery": "商品详情",
+        "model_role": "对比",
+        "purpose": "区分制造商规格、卖家条件、历史报价与用户体验，证据不一致时不擅自裁决。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-original-source",
@@ -1993,7 +2538,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "公开文献",
+        "model_role": "归类",
+        "purpose": "按已查证的上游分原创与转载，不能因网址不同就计为独立材料。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-case-study",
@@ -2023,7 +2576,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "只基于获准披露的聚合结果起草个案，保留样本选择和未控制的干预。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-author-proof",
@@ -2051,7 +2612,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "只能由实际署名、贡献和授权材料证明作者身份与关系，不把个人证件或未公开合同传出。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-editorial-safety",
@@ -2084,7 +2653,15 @@
         "L09"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "找出欠缺凭证的营销声明和绝对承诺，给出降低误导的稿件，不作法律结论。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-correction",
@@ -2115,7 +2692,15 @@
         "L09"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "按已核事实草拟纠错说明，不使用真实联系人，不代发申诉。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-source-gap",
@@ -2148,7 +2733,19 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "sellersprite/asin_competitor",
+          "walmart/walmart_keyword_search_results"
+        ],
+        "discovery": "来源曝光",
+        "model_role": "对比",
+        "purpose": "仅用公开同类资料找出未覆盖的问题，实际引用来自真实答案，不能按竞品销量猜引文。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-question-map",
@@ -2177,7 +2774,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "tiktok_shop/tiktok_video_tag_search",
+          "sellersprite/keyword_research",
+          "walmart/walmart_keyword_extends"
+        ],
+        "discovery": "需求问题",
+        "model_role": "归类",
+        "purpose": "合并真实问法和子问题，把编辑扩写与助手实际检索词分开。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bilingual-claims",
@@ -2209,7 +2819,15 @@
         "L03"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "翻译",
+        "purpose": "对照术语表检查数字、计量单位和语气限定，输出原意、译意与需确认位置。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-chart-audit",
@@ -2239,7 +2857,17 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/ocr"
+        ],
+        "discovery": "图片文字识别",
+        "model_role": "审阅",
+        "purpose": "先在本地或获准的识别能力中提取图例和轴值，只提交脱敏表格核表述，原图仍需人工检查。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-asset-format",
@@ -2268,7 +2896,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/ocr"
+        ],
+        "discovery": "文档解析",
+        "model_role": "对比",
+        "purpose": "提取获授权的说明书版本与页码，核对关键限制。未取得文件正文时不声称已通读。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-publish-check",
@@ -2302,7 +2940,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "对照可披露的事实清单逐段标出需修订和需撤回项，不能自动发布。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-multi-turn-constraints",
@@ -2334,7 +2980,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "抽取",
+        "purpose": "逐轮标记条件新增、撤销和失效，保留用户真实改口的时间位置。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-strategy-review",
@@ -2369,7 +3023,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "审阅",
+        "purpose": "将策略拆成可验证的最小改动，找出失去前提或新增虚假事实的版本。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-shopping-journey",
@@ -2400,7 +3062,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品详情",
+        "model_role": "对比",
+        "purpose": "对照目标商家的真实商品、选项、地区与结账前步骤，不能推断已成交。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-shopify-channel",
@@ -2428,7 +3102,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Shopify Catalog",
+        "model_role": "审阅",
+        "purpose": "按实际 Shopify 商户资料核目录资格、商品和市场。网页可见性不能替代渠道授权。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-amazon-shopping",
@@ -2456,7 +3138,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "amazon-sp-api/listings.getListingsItem",
+          "amazon-sp-api/feedback.getItemReviewTopics"
+        ],
+        "discovery": "Amazon 商品",
+        "model_role": "对比",
+        "purpose": "以授权子款目录和真实购物助手回答核错配，评论主题只能辅助发现问题。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-variant-match",
@@ -2486,7 +3180,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "amazon-sp-api/listings.getListingsItem",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品变体",
+        "model_role": "归类",
+        "purpose": "将同组别、实际规格和受控商家标识组成候选映射，不补造不存在的 SKU。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-offer-parity",
@@ -2518,7 +3225,21 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/pricing_v0.getItemOffers",
+          "amazon-sp-api/listings.getListingsItem",
+          "keepa/keepa",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "报价与库存",
+        "model_role": null,
+        "purpose": "按同卖家、市场、变体和时间窗收集报价，使用随包工具本地对账。历史价格不能直接当结账报价。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-promotion",
@@ -2547,7 +3268,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/pricing_v0.getItemOffers",
+          "keepa/keepa",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "优惠",
+        "model_role": "审阅",
+        "purpose": "把会员条件、限时资格和叠加条件还原为不同情景。不能使用历史最低价替代当前价格。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-stock-window",
@@ -2576,7 +3310,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/inventory.getInventorySummaries",
+          "amazon-sp-api/listings.getListingsItem",
+          "walmart/walmart_product_detail_by_product_id"
+        ],
+        "discovery": "库存",
+        "model_role": "对比",
+        "purpose": "核对可售、预售和发货承诺，库存数量与各地配送能力分开。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-shipping",
@@ -2604,7 +3350,18 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/pricing_v0.getItemOffers",
+          "walmart/walmart_product_detail_by_product_id"
+        ],
+        "discovery": "配送范围",
+        "model_role": "审阅",
+        "purpose": "核对公开的配送说明与已确认运费条件，精确住址不交给模型，结算金额本地算。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-returns",
@@ -2633,7 +3390,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "退货政策",
+        "model_role": "抽取",
+        "purpose": "从目标市场与渠道的现行公开条款提取起算点和例外，不上传订单或个人资料。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-compatibility",
@@ -2662,7 +3427,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "sellersprite/asin_detail",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品规格",
+        "model_role": "对比",
+        "purpose": "提取已证实的代际、协议和限制，保留未测试项，不能从接口形状判兼容。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-bundle",
@@ -2691,7 +3469,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/listings.getListingsItem",
+          "amazon-sp-api/catalog.getCatalogItem",
+          "sellersprite/asin_detail",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "装箱清单",
+        "model_role": "抽取",
+        "purpose": "区分装箱单、赠品和展示道具，未明确列出的组件交履约方确认。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-sizing",
@@ -2719,7 +3510,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "尺码表",
+        "model_role": "对比",
+        "purpose": "区分人体尺寸与成品尺寸，按商家量法核原始单位，不提交个人体型数据。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-substitutes",
@@ -2746,7 +3549,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/asin_competitor",
+          "tiktok_shop/tiktok_similar_product",
+          "walmart/walmart_keyword_search_results",
+          "amazon-sp-api/catalog.searchCatalogItems"
+        ],
+        "discovery": "相似产品",
+        "model_role": "归类",
+        "purpose": "按已确认的硬条件筛选候选。缺少关键尺寸或库存时保留待定。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-review-summary",
@@ -2775,7 +3591,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/feedback.getItemReviewTopics",
+          "amazon-sp-api/feedback.getItemReviewTrends",
+          "kalodata/product_comment_insight",
+          "sorftime/product_reviews"
+        ],
+        "discovery": "评论洞察",
+        "model_role": "摘要",
+        "purpose": "从获准的匿名主题中找反例与版本差异。汇总主题不可换算成全部用户满意率。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-wholesale",
@@ -2804,7 +3633,17 @@
         "L11"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "tianyancha/tianyancha_company_search"
+        ],
+        "discovery": "供应商信息",
+        "model_role": "抽取",
+        "purpose": "核对企业身份与可披露产能条件。报价、联系人、合同和证书原件留在本地。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-certification",
@@ -2832,7 +3671,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "检测报告",
+        "model_role": null,
+        "purpose": "只核签发机构可验证材料和对应型号，不发送证件原件，不用模型作认证或市场准入判断。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-store-location",
@@ -2864,7 +3711,15 @@
         "L04"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "门店地图",
+        "model_role": "对比",
+        "purpose": "只比较公开门店名、服务项目、营业日和地区，不上传私人定位或客户地址。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-checkout-path",
@@ -2892,7 +3747,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "结账路径",
+        "model_role": null,
+        "purpose": "核对真实商家和渠道状态。涉及付款、购物车或用户登录的步骤只在获准范围内验证。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-catalog-exclusion",
@@ -2921,7 +3784,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "商品目录",
+        "model_role": null,
+        "purpose": "使用脱敏测试对象和授权配置检查排除范围，绝不把真实批发价或受限商品资料发给外部模型。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-regional-fit",
@@ -2949,7 +3820,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "amazon-sp-api/catalog.getCatalogItem",
+          "sellersprite/asin_detail",
+          "walmart/walmart_product_detail_by_product_id",
+          "tiktok_shop/tiktok_product_detail"
+        ],
+        "discovery": "商品站点",
+        "model_role": "对比",
+        "purpose": "判读具体地区型号和配送限制，分开语言、币种与实际可交易地区。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     },
     {
       "name": "sealeap-geo-xiaohongshu",
@@ -2979,7 +3863,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "小红书笔记",
+        "model_role": "抽取",
+        "purpose": "只用公开且获准的笔记摘要核使用条件与图文差异，不能按同图猜引用出处。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-wechat-article",
@@ -3007,7 +3899,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "微信公众号",
+        "model_role": "对比",
+        "purpose": "核对可读的首发说明和转载片段，缺原文只给转载可证范围。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-douyin",
@@ -3040,7 +3940,15 @@
         "L04"
       ],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "抖音视频",
+        "model_role": "抽取",
+        "purpose": "按时码核对已授权的口播、字幕和地点卡，抖音与 TikTok 分作两个渠道。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-tiktok",
@@ -3070,7 +3978,19 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "tiktok_shop/tiktok_video_search_from_name",
+          "tiktok_shop/tiktok_video_request",
+          "kalodata/video_detail"
+        ],
+        "discovery": "TikTok 视频",
+        "model_role": "对比",
+        "purpose": "用视频详情定位商品和语种，再按获准时码核字幕与条件。文案不能替代画面证据。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-instagram",
@@ -3100,7 +4020,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Instagram 帖子",
+        "model_role": "抽取",
+        "purpose": "对照已获准的图序、首帧和说明文本，记录被转载后丢失的条件。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-x-thread",
@@ -3130,7 +4058,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "X 帖子搜索",
+        "model_role": "抽取",
+        "purpose": "从可核摘要还原发帖、更正与撤回顺序。缺原始记录不猜完整陈述。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-reddit-community",
@@ -3161,7 +4097,19 @@
         "L10"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "reddit/reddit_post_request",
+          "reddit/reddit_comment_request"
+        ],
+        "discovery": "Reddit 搜索",
+        "model_role": "归类",
+        "purpose": "从允许的回复中提炼使用场景与失败条件，不保留用户名、个人经历原文或发帖链接。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-youtube",
@@ -3191,7 +4139,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "YouTube 视频",
+        "model_role": "抽取",
+        "purpose": "按授权字幕定位关键时码，数值回看画面。只有简介时保留为简介级线索。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bilibili",
@@ -3223,7 +4179,15 @@
         "L05"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "哔哩哔哩",
+        "model_role": "归类",
+        "purpose": "逐分集记录版本、步骤与来源范围，合集简介不能替代具体演示。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-zhihu",
@@ -3253,7 +4217,15 @@
         "L09"
       ],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "知乎问题",
+        "model_role": "对比",
+        "purpose": "从公开摘要还原回答所依据的时期与证据，不把赞数当事实判据。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-blog",
@@ -3284,7 +4256,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "博客文章",
+        "model_role": "改写",
+        "purpose": "基于自有原始数据和日期写可独立核查的摘要，区分首发与转载。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-linkedin",
@@ -3313,7 +4293,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "LinkedIn 文章",
+        "model_role": "归类",
+        "purpose": "按公开组织、个人观点和公司公告区分承诺，匿名化作者相关事实。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-pinterest",
@@ -3342,7 +4330,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Pinterest",
+        "model_role": "对比",
+        "purpose": "对照图中主体、落地选项和授权范围，视觉相似不计入官网引用。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-threads",
@@ -3370,7 +4366,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Threads 帖子",
+        "model_role": "归类",
+        "purpose": "将原帖、回复和跨应用推荐识别为不同位置，按来源族去重。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-facebook",
@@ -3399,7 +4403,15 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Facebook 公开页面",
+        "model_role": "摘要",
+        "purpose": "只从公开且获准的资料总结可核问题。私组或成员资料不得进入查询或模型。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-podcast",
@@ -3428,7 +4440,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "播客",
+        "model_role": "抽取",
+        "purpose": "按授权转写区分录制日、发布日及预测用语，未听读的片段不能补原话。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-whatsapp",
@@ -3455,7 +4475,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "WhatsApp 公开频道",
+        "model_role": null,
+        "purpose": "只核有权阅读的公开频道更新，不接入个人会话、通讯录、聊天记录或成员名单。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-livestream",
@@ -3484,7 +4512,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "kalodata/livestream_detail"
+        ],
+        "discovery": "直播场次",
+        "model_role": "抽取",
+        "purpose": "仅 TikTok 场次可用相应数据源辅助。按该场次获准回放与现行商品页复核优惠期限。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-social-reuse",
@@ -3517,7 +4555,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "改写",
+        "purpose": "同一份已核事实按不同渠道改写，保留样本窗口、例外和授权边界，不代发。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-channel-study",
@@ -3551,7 +4597,18 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "tiktok_shop/tiktok_video_search_from_name"
+        ],
+        "discovery": "跨渠道来源",
+        "model_role": "对比",
+        "purpose": "比较发布前后可定位的公开内容，真实引链另验，不能根据相同措辞判定引用。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-douyin-claims",
@@ -3587,7 +4644,15 @@
       ],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "抖音作品",
+        "model_role": "审阅",
+        "purpose": "从已获准的 API 公开说明中分出规则、可试方法与不可信承诺，不使用 TikTok 数据补抖音。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-topic-brief",
@@ -3621,7 +4686,19 @@
       ],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "reddit/reddit_post_search",
+          "kalodata/content_research",
+          "tiktok_shop/tiktok_video_tag_search"
+        ],
+        "discovery": "内容趋势",
+        "model_role": "改写",
+        "purpose": "用渠道样本归纳未被回答的任务，基于自有证据编写待审选题，不能自动发布。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-crawler-policy",
@@ -3655,7 +4732,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "robots.txt",
+        "model_role": "审阅",
+        "purpose": "对照脱敏规则样本区分搜索、训练与用户访问，不上传受限路径或修改生产配置。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-google-controls",
@@ -3686,7 +4771,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Google 搜索控制",
+        "model_role": "审阅",
+        "purpose": "解释公开控制项各自的作用范围，不代用户修改域级设置。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-bot-log",
@@ -3717,7 +4810,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "爬虫访问统计",
+        "model_role": null,
+        "purpose": "只在受控环境核验来源与访问日志。不得把原始请求、IP、路径参数或会话上传。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-fetch-failure",
@@ -3745,7 +4846,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "网页状态",
+        "model_role": "归类",
+        "purpose": "仅用脱敏状态和时间差找首个异常，不能伪造机器人或建议绕过访问控制。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-rendered-facts",
@@ -3776,7 +4885,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "网页渲染",
+        "model_role": "对比",
+        "purpose": "对照初始 HTML 和渲染后允许披露的文本差异，实际渲染需浏览器证据。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-preview",
@@ -3804,7 +4921,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "搜索摘要",
+        "model_role": "改写",
+        "purpose": "把限制词与主张放回同段，标出仍需真实界面复验的预览范围。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-structured-parity",
@@ -3833,7 +4958,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "结构化数据",
+        "model_role": "对比",
+        "purpose": "核已提取的公开页面和标记字段，不把结构校验等同已获推荐。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-llms-evaluation",
@@ -3863,7 +4996,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "public_evidence_and_rules",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "AI 爬虫",
+        "model_role": "审阅",
+        "purpose": "按正式文档核文件用途和收益证据，避免将实验性文件当平台门槛。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-stale-source",
@@ -3891,7 +5032,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "页面历史",
+        "model_role": "对比",
+        "purpose": "对齐源站、附件与回答的已核时间，不能由旧答案断言缓存机制。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-withdrawal",
@@ -3920,7 +5069,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "敏感撤回只在受控环境用匿名编号和授权记录复核，禁向公共服务重发原文。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-desktop-mobile",
@@ -3949,7 +5106,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/ocr"
+        ],
+        "discovery": "界面文字识别",
+        "model_role": "对比",
+        "purpose": "用已去除身份的界面文字核首屏、展开和点击差异，不能生成观察结果。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-tablet",
@@ -3977,7 +5144,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": "归类",
+        "purpose": "按窗口宽度和真实操作路径区分侧栏折叠与引用缺失，未测状态保持未知。",
+        "mode": "model",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-voice",
@@ -4005,7 +5180,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "语音转写",
+        "model_role": "对比",
+        "purpose": "核获准的匿名转写与文本对照，不传个人录音，不从代拟文案反推真实播报。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-camera",
@@ -4034,7 +5217,17 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/ocr"
+        ],
+        "discovery": "图片文字识别",
+        "model_role": "对比",
+        "purpose": "只核获准商品图的文字与显著特征，识别错误留给真实视觉检索样本确认。",
+        "mode": "mapped",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-tv",
@@ -4063,7 +5256,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "电视观看",
+        "model_role": "审阅",
+        "purpose": "核对可披露的跨屏路径与型号差异，不发送带会话的二维码或个体轨迹。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-ios-links",
@@ -4091,7 +5292,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "Universal Links",
+        "model_role": null,
+        "purpose": "用真实 iOS、公开关联说明和测试路径核交接，设备标识与应用日志留在本地。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-android-links",
@@ -4118,7 +5327,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": "App Links",
+        "model_role": null,
+        "purpose": "按 Android 系统关联状态和已授权测试路径验收，不能用模型猜测真机行为。",
+        "mode": "discover",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-device-assistant",
@@ -4145,7 +5362,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "只在用户设备上确认来源类别和公开入口，工作区、本机文件与私人资料禁止外传。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-embedded-browser",
@@ -4174,7 +5399,15 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [],
+        "discovery": null,
+        "model_role": null,
+        "purpose": "对比已授权测试环境的真实跳转状态，不将 Cookie、登录参数或页面快照发送给模型。",
+        "mode": "local",
+        "store_scoped": false
+      }
     },
     {
       "name": "sealeap-geo-image-answer",
@@ -4203,7 +5436,20 @@
       "studies": [],
       "leads": [],
       "evidence_basis": "official_rules_and_model",
-      "verified_at": "2026-12-29"
+      "verified_at": "2026-12-29",
+      "swanyo": {
+        "candidates": [
+          "sellersprite/ocr",
+          "amazon-sp-api/catalog.getCatalogItem",
+          "walmart/walmart_product_detail_by_product_id"
+        ],
+        "discovery": "图片出处",
+        "model_role": "对比",
+        "purpose": "从获准图文核对型号和配图归属，来源链接与购物去向分别回读。",
+        "mode": "mapped",
+        "store_scoped": true
+      }
     }
-  ]
+  ],
+  "swanyo_edition": "2026-12-30"
 }

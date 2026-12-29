@@ -249,8 +249,167 @@ def review_sources(check, data, known):
     return by_id
 
 
+SWANYO_LINKS = {
+    "https://mcp.swanyo.com",
+    "https://mcp.swanyo.com/mcp",
+    "https://mcp.swanyo.com/api/client/install-guide",
+    "https://model.swanyo.com",
+    "https://model.swanyo.com/v1/models",
+    "https://model.swanyo.com/docs",
+}
+
+
+def swanyo_checks(check, data, assets):
+    directory = parse(assets / "swanyo.json")
+    check(
+        directory["mcp"] == "https://mcp.swanyo.com/mcp"
+        and directory["models"] == "https://model.swanyo.com/v1/models",
+        "Swanyo host changed",
+    )
+    check(
+        (ROOT / "SWANYO.md").is_file() and (ROOT / "swanyo_tools.py").is_file(),
+        "missing Swanyo guide or helper",
+    )
+    sources = {r["id"]: r for r in directory["sources"]}
+    check(len(sources) == len(directory["sources"]), "duplicate candidate")
+    mapping = {k: [] for k in sources}
+    dashboard = read(ROOT / "SWANYO.md")
+    for key, s in sources.items():
+        check(
+            key == s["provider"] + "/" + s["capability"] and key in dashboard,
+            "source mapping: " + key,
+        )
+        check(
+            s["schema_status"]
+            in {"verified_catalog", "adapter_contract", "configured_contract"}
+            and set(s["required"]) <= set(s["fields"]),
+            "check live schema: " + key,
+        )
+        check(
+            s["status"] in {"candidate", "store", "needs_contract"}
+            and s["verified_at"] == directory["checked_at"],
+            "missing verification date",
+        )
+        check(
+            s["requires_store"]
+            == (
+                s["provider"] in {"amazon-sp-api", "amazon-ads"}
+                and s["capability"] != "listStores"
+            ),
+            "store boundary: " + key,
+        )
+        check(
+            set(s)
+            == {
+                "id",
+                "provider",
+                "capability",
+                "purpose",
+                "fields",
+                "required",
+                "status",
+                "verified_at",
+                "schema_status",
+                "requires_store",
+                "used_by",
+            },
+            "unexpected fields: " + key,
+        )
+    for entry in data:
+        r = entry["swanyo"]
+        name = entry["name"]
+        check(
+            set(r)
+            == {
+                "candidates",
+                "discovery",
+                "store_scoped",
+                "mode",
+                "model_role",
+                "purpose",
+            },
+            "invalid service profile: " + name,
+        )
+        ids = r["candidates"]
+        expected = (
+            "mapped"
+            if ids
+            else "discover"
+            if r["discovery"]
+            else "model"
+            if r["model_role"]
+            else "local"
+        )
+        check(
+            expected == r["mode"] and len(ids) == len(set(ids)),
+            "mode or duplicate: " + name,
+        )
+        check(
+            not r["model_role"] or r["model_role"] in directory["model_roles"],
+            "unknown role: " + name,
+        )
+        check(set(ids) <= sources.keys(), "unregistered source: " + name)
+        store = any(sources[k]["requires_store"] for k in ids if k in sources)
+        check(r["store_scoped"] == store, "store scope: " + name)
+        if store:
+            mapping["amazon-sp-api/listStores"].append(name)
+        base = COLLECTION / entry["path"]
+        doc = base / "references/swanyo.md"
+        check(r["purpose"] in read(base / "SKILL.md"), "missing task boundary: " + name)
+        if expected == "local":
+            check(not doc.exists(), "local task must stay offline: " + name)
+            continue
+        content = read(doc)
+        check(
+            r["purpose"] in content
+            and "references/swanyo.md" in read(base / "SKILL.md"),
+            "lost routing: " + name,
+        )
+        if ids or r["discovery"]:
+            for marker in (
+                "swanyo_search_capabilities",
+                "swanyo_describe_capability",
+                "swanyo_query_data",
+                "swanyo_read_result",
+                "coverage.next_unread",
+                "read_id",
+                "coverage.result_complete",
+                directory["mcp"],
+            ):
+                check(marker in content, "missing data contract: " + name)
+        if store:
+            check(
+                all(x in content for x in ("store_target.store", "listStores", "整店")),
+                "missing scope: " + name,
+            )
+        if r["model_role"]:
+            check(
+                directory["models"] in content and "protocols" in content,
+                "missing model contract: " + name,
+            )
+        for k in ids:
+            if k in sources:
+                mapping[k].append(name)
+                check(
+                    k in content and sources[k]["purpose"] in content,
+                    "source mismatch: " + name,
+                )
+    for key, users in mapping.items():
+        check(
+            users and sorted(users) == sources[key]["used_by"],
+            "reverse source mapping: " + key,
+        )
+    return {
+        "sources": len(sources),
+        "mapped": sum(bool(x["swanyo"]["candidates"]) for x in data),
+        "discovery_only": sum(x["swanyo"]["mode"] == "discover" for x in data),
+        "model_assist": sum(bool(x["swanyo"]["model_role"]) for x in data),
+        "local_only": sum(x["swanyo"]["mode"] == "local" for x in data),
+    }
+
+
 def validate_url(url, known):
-    if url in PUBLIC_GUIDANCE:
+    if url in PUBLIC_GUIDANCE or url in SWANYO_LINKS:
         return True
     parts = urlsplit(url.replace("&amp;", "&"))
     host = parts.hostname
@@ -360,6 +519,7 @@ def validate():
                     "missing scope or link: " + ident,
                 )
                 known.add(r["url"])
+    swanyo = swanyo_checks(check, data, assets)
     methods = review_sources(check, data, known)
     header = read(ROOT / "README.md")
     overview = read(COLLECTION / "README.md")
@@ -410,6 +570,8 @@ def validate():
             "index: " + name,
         )
         expected = SKILL_FILES.union(EXTRAS if r["tools"] else set())
+        if r["swanyo"]["mode"] != "local":
+            expected = expected | {"references/swanyo.md"}
         if r["github"]:
             expected = expected | {"references/github.md"}
             gh = read(folder / "references/github.md")
@@ -550,6 +712,7 @@ def validate():
         local_links=links,
         github_projects=len(methods),
         github_skills=sum(bool(s["github"]) for s in data),
+        swanyo=swanyo,
         calculators=sum(bool(s["tools"]) for s in data),
         errors=errors,
     )

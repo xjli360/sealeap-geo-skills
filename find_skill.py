@@ -101,6 +101,8 @@ def install(entry, to):
         "LICENSE",
         "NOTICE",
     }
+    if entry["swanyo"]["mode"] != "local":
+        allowed.add("references/swanyo.md")
     if entry.get("github"):
         allowed.add("references/github.md")
     if entry["tools"]:
@@ -130,6 +132,12 @@ def main():
     parser.add_argument(
         "--tools", action="store_true", help="only skills with offline tools"
     )
+    parser.add_argument(
+        "--swanyo",
+        choices=("mapped", "discover", "model", "local"),
+        help="filter by routing",
+    )
+    parser.add_argument("--provider", help="filter by exact MCP provider")
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--json", action="store_true")
     parser.add_argument(
@@ -147,6 +155,8 @@ def main():
             or args.group
             or args.tools
             or args.github
+            or args.swanyo
+            or args.provider
             or args.json
         ):
             parser.error("use only --install EXACT_NAME --to SKILLS_DIR")
@@ -183,6 +193,16 @@ def main():
         ):
             continue
         if upstream and upstream not in row["github"]:
+            continue
+        routing = row["swanyo"]
+        if args.swanyo == "model":
+            if not routing["model_role"]:
+                continue
+        elif args.swanyo and args.swanyo != routing["mode"]:
+            continue
+        if args.provider and norm(args.provider) not in {
+            s.split("/")[0] for s in routing["candidates"]
+        }:
             continue
         value = score(row, query)
         if value:

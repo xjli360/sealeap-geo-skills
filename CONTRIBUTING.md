@@ -6,7 +6,9 @@
 2. 在 `agents/openai.yaml` 填显示名、25 到 64 字的摘要和含完整 `$技能名` 的默认请求。引用只指向本包内文件或已登记的公开资料。
 3. `references/playbook.md` 放可填写的工作表、合成案例和判断边界，`references/evidence.md` 放适用资料、核查日期及读取限制。随包保留根目录的 LICENSE 和 NOTICE。
 4. 将入口登记到 [geo-skills/assets/catalog.json](geo-skills/assets/catalog.json)，按[来源类型](geo-skills/RESEARCH.md)维护指向本包的 used_by、资料表、组内索引、总目录和首页数量。新域名需核来源及用途，再更新验证器白名单。个人来源仅保留匿名编号。
-5. 确定性计算可以提供标准库脚本、`assets/example.json` 与 `references/calculator.md`。补充正常、缺失、冲突及零分母的适用测试，工具默认只读本地脱敏数据。
+5. 确定性计算可以提供标准库脚本、`assets/example.json` 与 `references/calculator.md`。补充正常、缺失、冲突及零分母的适用测试，离线计算器只读本地脱敏数据。
+
+6. 需要远程服务时，更新 [Swanyo 工具说明](SWANYO.md) 和 `swanyo` 任务字段。使用真实发现的能力并核对最新 Schema，保留独立包的 `references/swanyo.md`。没有数据源时只写检索词，纯本地步骤不引入联网。不得提交凭据、账号清单或实际调用数据。
 
 ## 本地验收
 

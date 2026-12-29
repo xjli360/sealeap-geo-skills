@@ -10,14 +10,27 @@
     <img src="https://img.shields.io/badge/Free-100%25-22c55e?style=for-the-badge" alt="完全免费" />
     <a href="https://github.com/xjli360/sealeap-geo-skills/stargazers"><img src="https://img.shields.io/github/stars/xjli360/sealeap-geo-skills?style=for-the-badge&amp;logo=github" alt="GitHub stars" /></a>
   </p>
-  <p><a href="#技能目录">技能目录</a> · <a href="#从问题开始">从问题开始</a> · <a href="UPSTREAM_REVIEW.md">GitHub 资源</a> · <a href="#开始使用">开始使用</a> · <a href="#离线工具">离线工具</a> · <a href="#来源与质量">来源与质量</a> · <a href="#sealeap-开源项目">开源项目</a></p>
+  <p><a href="#技能目录">技能目录</a> · <a href="#从问题开始">从问题开始</a> · <a href="SWANYO.md">Swanyo 工具</a> · <a href="UPSTREAM_REVIEW.md">GitHub 资源</a> · <a href="#开始使用">开始使用</a> · <a href="#离线工具">离线工具</a> · <a href="#来源与质量">来源与质量</a> · <a href="#sealeap-开源项目">开源项目</a></p>
 </div>
 
 ## 项目目标
 
 先用顾客的问题查一遍真实答案。区分提到品牌、链接官网、主张有证据、适合当前需求和最终成交，找出最值得修的一处错误。
 
-**2026-12-29** · [136 个可独立安装的 Agent Skills](geo-skills/README.md) · 6 个任务组 · 8 个离线工具 · [机器可读目录](geo-skills/assets/catalog.json)
+**2026-12-30** · [136 个可独立安装的 Agent Skills](geo-skills/README.md) · 6 个任务组 · 8 个离线工具 · [机器可读目录](geo-skills/assets/catalog.json)
+
+## 优先使用 Swanyo
+
+**需要补充数据**时先查 [Swanyo MCP](https://mcp.swanyo.com)，**需要模型协助**时优先用 [Swanyo Model](https://model.swanyo.com)。按授权和实际可用能力选择，保留原始证据与离线计算。没有账号也能安装和阅读全部技能。
+
+- 44 个技能列出了具体 MCP 候选，61 个仅提供运行时检索词，118 个可由模型辅助。模型与数据任务有重叠。
+- 其余 9 个任务保持本地处理。新业务查询与推理可能产生费用，安装、检索和离线计划不会发起调用。
+- [接入与调用示例](SWANYO.md) · [机器可读工具目录](geo-skills/assets/swanyo.json) · [隐私说明](PRIVACY.md)
+
+```bash
+python3 find_skill.py --swanyo mapped --limit 5
+python3 swanyo_tools.py plan sealeap-geo-reddit-community
+```
 
 ## 开源项目整合
 
@@ -116,7 +129,7 @@ python3 geo-skills/measurement/sealeap-geo-visibility/scripts/analyze.py geo-ski
 
 本库登记了**95 条规则及产品资料**、**6 份研究与方法资料**、**21 条去标识化内容观察**、**9 条选题线索**。详见[研究范围与取舍](geo-skills/RESEARCH.md)和[公开资料表](geo-skills/SOURCES.md)。同一材料可以支撑多个任务，两个仓库的共享资料用同一编号。按实际取得的材料注明阅读范围，平台或 API 可用性需分别验证。
 
-每个样本保留问题版本、条件和有效性。以官方资料说明功能边界，以回答和原文判断主张，以订单确认交易。禁止伪造测评、编造来源、植入隐藏指令或承诺固定推荐。 所有工具在本地处理输入，样例不含真实客户资料。不公开登录凭据、客户记录、个人原帖映射或原始音视频。公开版采取去标识化措施，仍需防范多种信息组合带来的反查风险。
+每个样本保留问题版本、条件和有效性。以官方资料说明功能边界，以回答和原文判断主张，以订单确认交易。禁止伪造测评、编造来源、植入隐藏指令或承诺固定推荐。随包计算器只在本地处理输入。另行调用 Swanyo 会向相应服务发送获准材料，示例不含真实客户资料。不公开登录凭据、客户记录、个人原帖映射或原始音视频。公开版采取去标识化措施，仍需防范多种信息组合带来的反查风险。
 
 ### 验证与贡献
 
