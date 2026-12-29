@@ -1,0 +1,4 @@
+interface:
+  display_name: "非公开商品分发复核"
+  short_description: "非公开商品分发复核，核对外显证据、处置、回读并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-catalog-exclusion 处理这个问题。只在网页隐藏批发价，AI 还会展示吗？按已有资料给出依据和仍需核实的条件。"

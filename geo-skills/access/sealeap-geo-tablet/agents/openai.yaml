@@ -1,0 +1,4 @@
+interface:
+  display_name: "平板分屏与来源侧栏"
+  short_description: "平板分屏与来源侧栏，核对目标段、返回状态、问题类型"
+  default_prompt: "请用 $sealeap-geo-tablet 处理这个问题。平板分屏时脚注不见了，怎样确认引用还在？按已有资料给出依据和仍需核实的条件。"

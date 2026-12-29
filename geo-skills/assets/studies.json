@@ -1,0 +1,100 @@
+{
+  "edition": "2026-12-29",
+  "studies": [
+    {
+      "id": "P01",
+      "title": "GEO 研究原始摘要",
+      "url": "https://arxiv.org/abs/2311.09735",
+      "scope": "研究提出了生成式引擎的可见性评估思路。实验设定和当前线上服务有差异，不套用提升幅度。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-method-note"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "生成式搜索可验证性研究摘要",
+      "url": "https://arxiv.org/abs/2304.09848",
+      "scope": "区分主张是否得到完整支撑、每一条引用是否支持关联主张。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-answer-block",
+        "sealeap-geo-baidu-search",
+        "sealeap-geo-chart-audit",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-claim-support",
+        "sealeap-geo-claude-search",
+        "sealeap-geo-comparison",
+        "sealeap-geo-deepseek-web",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-gemini-sources",
+        "sealeap-geo-kimi-search",
+        "sealeap-geo-numbers",
+        "sealeap-geo-perplexity-sources",
+        "sealeap-geo-qwen-search",
+        "sealeap-geo-recommendation"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Ahrefs 引用稳定性研究节选",
+      "url": "https://ahrefs.com/blog/how-stable-are-ai-citations/",
+      "scope": "品牌事实题与泛需求题分开比较，单次链接出现无法代表持续性。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-brand-blind",
+        "sealeap-geo-chatgpt-context",
+        "sealeap-geo-citation-drift",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-prompt-weights",
+        "sealeap-geo-run-design"
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Ahrefs 品牌可见性相关研究节选",
+      "url": "https://ahrefs.com/blog/ai-brand-visibility-correlations/",
+      "scope": "商业样本中提及和可见度的相关性只用于提出假设，不推导因果。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-entity-match",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-source-ownership"
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Pew Research Center 点击行为研究节选",
+      "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "scope": "限定调查人群和时间，比较含摘要与不含摘要的搜索，谨防意图差异导致的混杂。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-google-ai-overviews",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "公开帖子与 AI 引用路径研究摘要",
+      "url": "https://arxiv.org/abs/2610.11932",
+      "scope": "从发布到观察到引用存在多重筛选与背景干扰，不能仅按先后顺序归因。",
+      "checked_at": "2026-12-29",
+      "used_by": [
+        "sealeap-geo-blog",
+        "sealeap-geo-case-study",
+        "sealeap-geo-channel-study",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-facebook",
+        "sealeap-geo-grok-x",
+        "sealeap-geo-original-source",
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-x-thread",
+        "sealeap-geo-xiaohongshu"
+      ]
+    }
+  ]
+}

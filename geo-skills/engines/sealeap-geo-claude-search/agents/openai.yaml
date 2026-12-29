@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude 联网与指定网址对照"
+  short_description: "Claude 联网与指定网址对照，核对读取状态、自然命中、证据"
+  default_prompt: "请用 $sealeap-geo-claude-search 处理这个问题。给 Claude 链接能读到，为什么自然提问未引用？按已有资料给出依据和仍需核实的条件。"

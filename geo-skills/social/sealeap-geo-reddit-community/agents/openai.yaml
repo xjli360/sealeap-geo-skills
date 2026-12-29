@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit 社区意见转成验证题"
+  short_description: "Reddit 社区意见转成验证题，核对相反意见、中性问法、待补凭证"
+  default_prompt: "请用 $sealeap-geo-reddit-community 处理这个问题。能从 Reddit 的吐槽提炼出可信的 AI 问题库吗？按已有资料给出依据和仍需核实的条件。"

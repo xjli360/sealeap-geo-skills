@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini 相关链接与私人来源"
+  short_description: "Gemini 相关链接与私人来源，核对对应句、外部可核性、处理"
+  default_prompt: "请用 $sealeap-geo-gemini-sources 处理这个问题。Gemini 答复带链接，哪些可作为公开引用？按已有资料给出依据和仍需核实的条件。"

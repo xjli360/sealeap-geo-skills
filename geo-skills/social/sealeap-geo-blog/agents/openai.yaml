@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立博客原始资料页"
+  short_description: "独立博客原始资料页，核对版本、副本差异、修订并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-blog 处理这个问题。一篇博客被大量摘要转载，怎样让读者找到原始证据？按已有资料给出依据和仍需核实的条件。"

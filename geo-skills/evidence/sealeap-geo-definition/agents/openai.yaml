@@ -1,0 +1,4 @@
+interface:
+  display_name: "术语定义与反例"
+  short_description: "术语定义与反例，核对判据、反例、未知条件并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-definition 处理这个问题。同一个行业术语被 AI 用错，如何写清边界？按已有资料给出依据和仍需核实的条件。"

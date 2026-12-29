@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌提及与自有来源引用率"
+  short_description: "品牌提及与自有来源引用率，核对提及率、官网引用率、同时出现"
+  default_prompt: "请用 $sealeap-geo-visibility 处理这个问题。如何从多次回答里算出不重复的品牌提及率和官网引用率？按已有资料给出依据和仍需核实的条件。"

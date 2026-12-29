@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Find a SeaLeap skill locally. Copy one exact package only on an explicit request."""
+
+import argparse
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+COLLECTION = ROOT / "geo-skills"
+ALIASES = {
+    "wx": "微信",
+    "wechat": "微信",
+    "xhs": "小红书",
+    "rednote": "小红书",
+    "小红薯": "小红书",
+    "douyin": "抖音",
+    "tk": "tiktok",
+    "dy": "抖音",
+    "ins": "instagram",
+    "ig": "instagram",
+    "yt": "youtube",
+    "twitter": "x",
+    "redits": "reddit",
+    "redit": "reddit",
+    "bilibili": "b 站",
+    "b站": "b 站",
+    "小破站": "b 站",
+    "油管": "youtube",
+    "gsc": "search console",
+    "公众号": "公众号",
+    "手机端": "移动",
+    "百度": "百度",
+    "谷歌": "google",
+    "桌面端": "桌面",
+}
+
+
+def norm(value):
+    return unicodedata.normalize("NFKC", value).casefold().strip()
+
+
+def score(entry, query):
+    if not query:
+        return 1
+    if norm(entry["name"]) == query:
+        return 10000
+    title = norm(entry["title"])
+    body = norm(" ".join([entry["question"], entry["inputs"], *entry["columns"]]))
+    slug = entry["name"].split("-", 2)[2]
+    points = 0
+    for raw in query.split():
+        word = ALIASES.get(raw, raw)
+        if word == "x":
+            points += (
+                70 if slug.startswith("x-") else 50 if re.search(r"\bx\b", title) else 0
+            )
+        elif word in title:
+            points += 40
+        elif word == slug or word in slug.split("-"):
+            points += 30
+        elif word in body:
+            points += 18
+        elif word in slug:
+            points += 8
+        elif re.search(r"[\u3400-\u9fff]", word) and len(word) > 2:
+            pieces = set(word[i : i + 2] for i in range(len(word) - 1))
+            points += sum(3 if p in title else int(p in body) for p in pieces)
+    return points
+
+
+def install(entry, to):
+    name = entry["name"]
+    group = entry["group"]
+    if not re.fullmatch(r"sealeap-geo-[a-z0-9-]{1,50}", name) or not re.fullmatch(
+        "[a-z-]+", group
+    ):
+        raise ValueError("Invalid package identity")
+    src = COLLECTION / group / name
+    if (
+        entry["path"] != f"{group}/{name}"
+        or src.resolve() != src
+        or not (src / "SKILL.md").is_file()
+        or any(p.is_symlink() for p in src.rglob("*"))
+    ):
+        raise ValueError("Invalid or linked package")
+    destination = Path(to).expanduser().resolve() / name
+    if destination.is_relative_to(ROOT):
+        raise ValueError("Choose a destination outside this repository")
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("Destination exists. No overwrite.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(
+        src,
+        destination,
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+    )
+    return destination
+
+
+def main():
+    catalog = json.loads(
+        (COLLECTION / "assets/catalog.json").read_text(encoding="utf-8")
+    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query", nargs="*", help="keywords or exact skill name")
+    parser.add_argument("--group", choices=sorted(catalog["groups"]))
+    parser.add_argument(
+        "--tools", action="store_true", help="only skills with offline tools"
+    )
+    parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--install",
+        metavar="EXACT_NAME",
+        help="copy a named package without overwriting",
+    )
+    parser.add_argument("--to", metavar="SKILLS_DIR")
+    args = parser.parse_args()
+    items = catalog["skills"]
+    if args.install is not None or args.to is not None:
+        if (
+            not (args.install and args.to)
+            or args.query
+            or args.group
+            or args.tools
+            or args.json
+        ):
+            parser.error("use only --install EXACT_NAME --to SKILLS_DIR")
+        matches = [x for x in items if x["name"] == args.install]
+        if len(matches) != 1:
+            parser.error("not an exact skill name in this collection")
+        try:
+            print(install(matches[0], args.to))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return 0
+    if args.limit < 1:
+        parser.error("--limit must be positive")
+    query = norm(" ".join(args.query))
+    ranked = []
+    for row in items:
+        if (args.group and row["group"] != args.group) or (
+            args.tools and not row["tools"]
+        ):
+            continue
+        value = score(row, query)
+        if value:
+            ranked.append((value, row))
+    output = [
+        x for _, x in sorted(ranked, key=lambda pair: (-pair[0], pair[1]["name"]))
+    ][: args.limit]
+    if args.json:
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+    else:
+        for item in output:
+            print(
+                f"{item['title']}  {item['name']}\n  {item['question']}\n  {COLLECTION.name}/{item['path']}/SKILL.md"
+            )
+        if not output:
+            print("没有匹配结果。试试平台名或更短的任务词。", file=sys.stderr)
+    return 0 if output else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

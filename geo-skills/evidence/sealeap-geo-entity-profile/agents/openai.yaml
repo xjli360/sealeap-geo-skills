@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌主体消歧页"
+  short_description: "品牌主体消歧页，核对关系类型、公开凭证、拟改位置并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-entity-profile 处理这个问题。AI 总把公司、商标和系列当成同一个主体，官网要改哪里？按已有资料给出依据和仍需核实的条件。"

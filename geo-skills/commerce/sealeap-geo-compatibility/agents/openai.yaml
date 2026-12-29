@@ -1,0 +1,4 @@
+interface:
+  display_name: "配件兼容性矩阵"
+  short_description: "配件兼容性矩阵，核对协议、特定功能、证据等级并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-compatibility 处理这个问题。接口形状一致是否就能推荐为兼容配件？按已有资料给出依据和仍需核实的条件。"

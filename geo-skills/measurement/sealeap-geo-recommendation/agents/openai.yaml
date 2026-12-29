@@ -1,0 +1,4 @@
+interface:
+  display_name: "推荐、否定与中性提及"
+  short_description: "推荐、否定与中性提及，核对立场、限制条件、是否满足需求"
+  default_prompt: "请用 $sealeap-geo-recommendation 处理这个问题。AI 点名了我们，究竟是建议购买还是提醒避开？按已有资料给出依据和仍需核实的条件。"

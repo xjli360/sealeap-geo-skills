@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instagram 图组与 Reels 引用"
+  short_description: "Instagram 图组与 Reels 引用，核对限定语、可达范围、归属"
+  default_prompt: "请用 $sealeap-geo-instagram 处理这个问题。如何判断 AI 看到的是 Instagram 封面、正文还是转贴？按已有资料给出依据和仍需核实的条件。"

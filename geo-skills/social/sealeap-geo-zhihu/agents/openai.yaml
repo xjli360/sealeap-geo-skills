@@ -1,0 +1,4 @@
+interface:
+  display_name: "知乎多回答与资历核对"
+  short_description: "知乎多回答与资历核对，核对资历依据、证据族、分歧并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-zhihu 处理这个问题。同一问题下高赞回答互相矛盾，怎样供 AI 核查？按已有资料给出依据和仍需核实的条件。"

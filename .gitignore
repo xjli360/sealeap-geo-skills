@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.source-materials/
+.private/
+transcripts/
+*.log
+*.csv
+*.xlsx
+*.mp4
+local-data/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 商品变体归并"
+  short_description: "AI 商品变体归并，核对候选子款、映射依据、可售性"
+  default_prompt: "请用 $sealeap-geo-variant-match 处理这个问题。AI 把不同颜色、容量或代际合成一个报价怎么办？按已有资料给出依据和仍需核实的条件。"

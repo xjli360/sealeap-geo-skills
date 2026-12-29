@@ -1,0 +1,4 @@
+interface:
+  display_name: "相机搜索与视觉误认"
+  short_description: "相机搜索与视觉误认，核对候选、型号证据、误认并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-camera 处理这个问题。拍图问 AI 总认错相似款，怎样做对照？按已有资料给出依据和仍需核实的条件。"

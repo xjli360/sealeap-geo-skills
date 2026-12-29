@@ -1,0 +1,4 @@
+interface:
+  display_name: "腾讯元宝与微信来源边界"
+  short_description: "腾讯元宝与微信来源边界，核对正文可见、来源关系、范围"
+  default_prompt: "请用 $sealeap-geo-yuanbao-weixin 处理这个问题。元宝、微信搜一搜和云端搜索对公众号的覆盖相同吗？按已有资料给出依据和仍需核实的条件。"

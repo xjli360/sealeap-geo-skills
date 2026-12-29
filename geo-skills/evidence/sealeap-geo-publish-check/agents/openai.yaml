@@ -1,0 +1,4 @@
+interface:
+  display_name: "答案型内容发布前复核"
+  short_description: "答案型内容发布前复核，核对缺口、处置、复验并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-publish-check 处理这个问题。一篇 GEO 草稿能否交给编辑发布？按已有资料给出依据和仍需核实的条件。"

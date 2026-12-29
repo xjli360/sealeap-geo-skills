@@ -1,0 +1,66 @@
+{
+  "comparisons": [
+    {
+      "id": "a",
+      "feed": {
+        "sku": "001",
+        "market": "DE",
+        "seller": "A",
+        "currency": "EUR",
+        "basis": "public-tax-in",
+        "window": "W1",
+        "price_minor": 4990,
+        "stock": "in_stock",
+        "variant": "blue-42"
+      },
+      "page": {
+        "sku": "001",
+        "market": "DE",
+        "seller": "A",
+        "currency": "EUR",
+        "basis": "public-tax-in",
+        "window": "W1",
+        "price_minor": 4990,
+        "stock": "in_stock",
+        "variant": "blue-42"
+      },
+      "card": {
+        "sku": "001",
+        "market": "DE",
+        "seller": "A",
+        "currency": "EUR",
+        "basis": "public-tax-in",
+        "window": "W1",
+        "price_minor": 3990,
+        "stock": "in_stock",
+        "variant": "blue-42"
+      }
+    },
+    {
+      "id": "b",
+      "feed": {
+        "sku": "001",
+        "market": "DE",
+        "seller": "A",
+        "currency": "EUR",
+        "basis": "public-tax-in",
+        "window": "W1",
+        "price_minor": 4990,
+        "stock": "in_stock",
+        "variant": "blue-42"
+      },
+      "page": {
+        "sku": "001",
+        "market": "DE",
+        "seller": "A",
+        "currency": "EUR",
+        "basis": "member",
+        "window": "W1",
+        "price_minor": 4990,
+        "stock": "in_stock",
+        "variant": "blue-42"
+      },
+      "card": null
+    }
+  ]
+}

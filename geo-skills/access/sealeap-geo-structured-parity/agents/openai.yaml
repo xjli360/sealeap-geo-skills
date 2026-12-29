@@ -1,0 +1,4 @@
+interface:
+  display_name: "可见正文与结构化事实一致性"
+  short_description: "可见正文与结构化事实一致性，核对标记值、冲突来源、回测"
+  default_prompt: "请用 $sealeap-geo-structured-parity 处理这个问题。架构化标记正确，为什么 AI 仍会读错商品或企业？按已有资料给出依据和仍需核实的条件。"

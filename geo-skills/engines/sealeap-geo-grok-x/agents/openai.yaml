@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grok 对公开 X 帖和网页的使用"
+  short_description: "Grok 对公开 X 帖和网页的使用，核对首发链、更正版本、适用结论"
+  default_prompt: "请用 $sealeap-geo-grok-x 处理这个问题。Grok 回答引用了旧帖，怎样追到原始说明？按已有资料给出依据和仍需核实的条件。"

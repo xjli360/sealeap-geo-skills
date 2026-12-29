@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT 联网答案溯源"
+  short_description: "ChatGPT 联网答案溯源，核对脚注目标、归属、缺口"
+  default_prompt: "请用 $sealeap-geo-chatgpt-search 处理这个问题。ChatGPT 搜索里有品牌却找不到我们的网站，引用了什么？按已有资料给出依据和仍需核实的条件。"

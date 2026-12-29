@@ -1,0 +1,4 @@
+interface:
+  display_name: "同名品牌与别称匹配"
+  short_description: "同名品牌与别称匹配，核对支持特征、排除特征、判定并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-entity-match 处理这个问题。品牌名也是常用词，如何剔除误报？按已有资料给出依据和仍需核实的条件。"

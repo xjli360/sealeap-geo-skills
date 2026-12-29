@@ -1,0 +1,4 @@
+interface:
+  display_name: "多模态答案图片归属"
+  short_description: "多模态答案图片归属，核对文字脚注、交易去向、处置并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-image-answer 处理这个问题。AI 生成的商品答案配了我们的图，却把来源给了别人，怎么算？按已有资料给出依据和仍需核实的条件。"

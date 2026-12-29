@@ -1,0 +1,354 @@
+{
+  "edition": "2026-12-29",
+  "sources": [
+    {
+      "id": "E01",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的回答形式及品牌提及与链接引用",
+      "support": "将提及、引用和引荐分列",
+      "limitations": "课程宣传中的权重和转化倍数未采用",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-recommendation",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "E02",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "节目介绍中的内容生产与新搜索场景",
+      "support": "先检查读者任务和原有 SEO 基础",
+      "limitations": "节目提要不含可复现排名实验",
+      "used_by": [
+        "sealeap-geo-answer-block",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-publish-check"
+      ]
+    },
+    {
+      "id": "E03",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的 AI 引荐识别与分类",
+      "support": "保留 Direct 和来源丢失这一类缺口",
+      "limitations": "未复现其分析后台和工具配置",
+      "used_by": [
+        "sealeap-geo-assisted-sales",
+        "sealeap-geo-referrals"
+      ]
+    },
+    {
+      "id": "E04",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中曝光、提及、引用和份额的区分",
+      "support": "给各类可见性分别定义分母",
+      "limitations": "不沿用任何平台黑箱指标",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-bing-ai-performance",
+        "sealeap-geo-brand-blind",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-executive-review",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "E05",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 10 万至不足 100 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "课程模块说明中跨引擎、来源格式与新鲜度的差别",
+      "support": "固定问题后按引擎和版本复测",
+      "limitations": "课程与分集可能重叠，不作独立效果研究",
+      "used_by": [
+        "sealeap-geo-citation-drift",
+        "sealeap-geo-google-ai-mode",
+        "sealeap-geo-question-map",
+        "sealeap-geo-run-design",
+        "sealeap-geo-version-control",
+        "sealeap-geo-youtube"
+      ]
+    },
+    {
+      "id": "E06",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "访谈提要中的检索与品牌引用",
+      "support": "同时观察搜索结果与回答来源",
+      "limitations": "无法推断内部索引供应关系",
+      "used_by": [
+        "sealeap-geo-bing-source",
+        "sealeap-geo-brave-answers",
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-source-gap"
+      ]
+    },
+    {
+      "id": "E07",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的 robots 与 AI 爬虫检查",
+      "support": "分别核实搜索、训练与用户访问",
+      "limitations": "不把 llms.txt 视为必需或访问控制",
+      "used_by": [
+        "sealeap-geo-bot-log",
+        "sealeap-geo-crawler-policy",
+        "sealeap-geo-llms-evaluation"
+      ]
+    },
+    {
+      "id": "E08",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的脚本渲染、地图和规范地址",
+      "support": "比较可见正文与渲染版本",
+      "limitations": "未验证各机器人等待时长",
+      "used_by": [
+        "sealeap-geo-rendered-facts"
+      ]
+    },
+    {
+      "id": "E09",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "生成式报告培训简介中的指标与筛选",
+      "support": "核对搜索、推荐及页面维度",
+      "limitations": "以当前官方报告和账号权限为准",
+      "used_by": [
+        "sealeap-geo-google-ai-overviews",
+        "sealeap-geo-google-gen-report"
+      ]
+    },
+    {
+      "id": "E10",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "发布回顾中的生成式报告与控制项",
+      "support": "区分报表可见和站点控制",
+      "limitations": "功能适用范围按最新文档复核",
+      "used_by": [
+        "sealeap-geo-google-controls"
+      ]
+    },
+    {
+      "id": "E11",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "地图问答访谈提要中的门店资料和具体需求",
+      "support": "逐分店核对属性与评论时效",
+      "limitations": "未采纳排序配方",
+      "used_by": [
+        "sealeap-geo-store-location"
+      ]
+    },
+    {
+      "id": "E17",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "章节中的自动补全与观看留存",
+      "support": "把补全词与真实搜索访问分列",
+      "limitations": "未采用排名承诺",
+      "used_by": [
+        "sealeap-geo-youtube"
+      ]
+    },
+    {
+      "id": "E19",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的商品变体、活动和购物阶段",
+      "support": "按变体、活动生命周期分别验收",
+      "limitations": "未验证具体商店或类目",
+      "used_by": [
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "id": "E21",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "Instagram 教学简介中的设置与外部检索",
+      "support": "分别核可见性和实际搜索收录",
+      "limitations": "不能据此认定全部内容可索引",
+      "used_by": [
+        "sealeap-geo-instagram"
+      ]
+    },
+    {
+      "id": "E22",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "TikTok 选题教学简介",
+      "support": "将搜索洞察词映射到单条视频",
+      "limitations": "未核后台权限",
+      "used_by": [
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "id": "E24",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 万至不足 10 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "简介中的画板和 Pin 关键词研究",
+      "support": "区分画板主题与具体落地意图",
+      "limitations": "不采用流量保证",
+      "used_by": [
+        "sealeap-geo-pinterest"
+      ]
+    },
+    {
+      "id": "E25",
+      "channel": "YouTube",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "播放 1 千至不足 1 万"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "国际化播客简介中的语言与国家区分",
+      "support": "按等价页面核对语种与市场",
+      "limitations": "不将历史界面当作当前限制",
+      "used_by": [
+        "sealeap-geo-bilingual-claims"
+      ]
+    },
+    {
+      "id": "E26",
+      "channel": "LinkedIn",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "点赞 100 至 499"
+      ],
+      "metric_verification": "public_page",
+      "content_coverage": "组织帖公开正文中原创帖与转发的比较",
+      "support": "追溯内容首发和再分发版本",
+      "limitations": "转述外部研究，未核百分比和站点排行",
+      "used_by": [
+        "sealeap-geo-linkedin",
+        "sealeap-geo-original-source",
+        "sealeap-geo-social-reuse",
+        "sealeap-geo-source-ownership"
+      ]
+    },
+    {
+      "id": "E27",
+      "channel": "Reddit",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "帖子净票 50 至 99"
+      ],
+      "metric_verification": "search_index",
+      "content_coverage": "公开帖子与可见回复中有关提示词取样的讨论",
+      "support": "锁定同一问题清单再比较品牌出现",
+      "limitations": "票数为索引快照，回复可能含推广",
+      "used_by": [
+        "sealeap-geo-channel-study",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-executive-review",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-prompt-weights",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "E28",
+      "channel": "Reddit",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "帖子净票 50 至 99"
+      ],
+      "metric_verification": "search_index",
+      "content_coverage": "公开讨论中有关摘要与点击变化的分歧",
+      "support": "保留相近查询和基线条件",
+      "limitations": "不把帖子里的点击降幅当行业常数",
+      "used_by": [
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "E30",
+      "channel": "抖音",
+      "observed_at": "2026-12-29",
+      "engagement_bands": [
+        "点赞 1 万至不足 10 万"
+      ],
+      "metric_verification": "live_public_api",
+      "content_coverage": "公开作品说明中的参数组织、对比材料与多引擎差异",
+      "support": "把参数核对、来源独立性和跨引擎复测分开",
+      "limitations": "未验证“更省计算就易被引用”等因果主张",
+      "used_by": [
+        "sealeap-geo-comparison",
+        "sealeap-geo-douyin",
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-source-ownership"
+      ]
+    }
+  ]
+}

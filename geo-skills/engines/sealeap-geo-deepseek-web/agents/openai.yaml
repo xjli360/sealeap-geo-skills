@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepSeek 联网检索与读链"
+  short_description: "DeepSeek 联网检索与读链，核对搜索事件、读链、引用"
+  default_prompt: "请用 $sealeap-geo-deepseek-web 处理这个问题。DeepSeek 能读取商品网址，能证明它主动搜索到了吗？按已有资料给出依据和仍需核实的条件。"

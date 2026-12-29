@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT 位置与个性化对照"
+  short_description: "ChatGPT 位置与个性化对照，核对变化项、新增候选、解释限制"
+  default_prompt: "请用 $sealeap-geo-chatgpt-context 处理这个问题。同一问题在我的账号和访客窗口为什么推荐不同品牌？按已有资料给出依据和仍需核实的条件。"

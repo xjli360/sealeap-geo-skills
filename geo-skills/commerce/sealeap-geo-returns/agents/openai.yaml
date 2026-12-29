@@ -1,0 +1,4 @@
+interface:
+  display_name: "退换货问答条件"
+  short_description: "退换货问答条件，核对状态条件、费用、依据并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-returns 处理这个问题。怎样让 AI 在回答退货期时保留例外？按已有资料给出依据和仍需核实的条件。"

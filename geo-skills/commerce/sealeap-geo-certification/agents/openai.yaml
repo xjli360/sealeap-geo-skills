@@ -1,0 +1,4 @@
+interface:
+  display_name: "检测与资质陈述核查"
+  short_description: "检测与资质陈述核查，核对可支持句、越界句、复核并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-certification 处理这个问题。AI 把某个部件的测试报告当成整机认证怎么办？按已有资料给出依据和仍需核实的条件。"

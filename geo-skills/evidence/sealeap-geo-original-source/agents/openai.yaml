@@ -1,0 +1,4 @@
+interface:
+  display_name: "转载源头与独立佐证"
+  short_description: "转载源头与独立佐证，核对关系、独有增量、独立证据数"
+  default_prompt: "请用 $sealeap-geo-original-source 处理这个问题。多篇报道都说同一件事，是否足以证明真实性？按已有资料给出依据和仍需核实的条件。"

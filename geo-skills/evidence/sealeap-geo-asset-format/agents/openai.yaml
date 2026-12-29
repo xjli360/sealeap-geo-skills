@@ -1,0 +1,4 @@
+interface:
+  display_name: "说明书、网页与 PDF 的版本统一"
+  short_description: "说明书、网页与 PDF 的版本统一，核对对应网页、冲突事实、修复"
+  default_prompt: "请用 $sealeap-geo-asset-format 处理这个问题。为什么 AI 引用的是多年前的 PDF，而非新网页？按已有资料给出依据和仍需核实的条件。"

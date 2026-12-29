@@ -1,0 +1,4 @@
+interface:
+  display_name: "套装和配件清单"
+  short_description: "套装和配件清单，核对随箱状态、图片差异、修改稿并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-bundle 处理这个问题。用户以为包装里包括展示图里的所有东西，如何排查？按已有资料给出依据和仍需核实的条件。"

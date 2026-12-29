@@ -1,0 +1,4 @@
+interface:
+  display_name: "配送范围与到手总额"
+  short_description: "配送范围与到手总额，核对服务档、已知合计、缺项并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-shipping 处理这个问题。AI 回答包邮，为什么结算前仍需付运费？按已有资料给出依据和仍需核实的条件。"

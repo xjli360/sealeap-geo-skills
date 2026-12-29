@@ -1,0 +1,4 @@
+interface:
+  display_name: "原创测量与方法说明"
+  short_description: "原创测量与方法说明，核对分母、统计量、局限并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-method-note 处理这个问题。有一组实测数字，怎样发布才能让他人复查？按已有资料给出依据和仍需核实的条件。"

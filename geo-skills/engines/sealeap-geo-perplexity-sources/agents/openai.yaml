@@ -1,0 +1,4 @@
+interface:
+  display_name: "Perplexity 多来源核对"
+  short_description: "Perplexity 多来源核对，核对目标页、同源组、独立支持数"
+  default_prompt: "请用 $sealeap-geo-perplexity-sources 处理这个问题。Perplexity 列了六条来源，为何结论仍可能有误？按已有资料给出依据和仍需核实的条件。"

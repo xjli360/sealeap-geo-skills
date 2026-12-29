@@ -1,0 +1,4 @@
+interface:
+  display_name: "手机与桌面 AI 来源差异"
+  short_description: "手机与桌面 AI 来源差异，核对可展开、可点击、差异"
+  default_prompt: "请用 $sealeap-geo-desktop-mobile 处理这个问题。电脑有来源列表，手机端却找不到链接，如何判定？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "代理结账与普通跳转识别"
+  short_description: "代理结账与普通跳转识别，核对最后可验步骤、卖家、未决动作"
+  default_prompt: "请用 $sealeap-geo-checkout-path 处理这个问题。进入聊天内购买入口就等于已启用代理结账吗？按已有资料给出依据和仍需核实的条件。"

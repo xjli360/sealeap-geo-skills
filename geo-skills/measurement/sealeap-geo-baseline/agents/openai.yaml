@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 可见度基线审计"
+  short_description: "AI 可见度基线审计，核对引用、错项、优先动作并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-baseline 处理这个问题。第一次做 GEO，怎样判断现在的问题在哪？按已有资料给出依据和仍需核实的条件。"

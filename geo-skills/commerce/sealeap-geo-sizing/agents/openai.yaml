@@ -1,0 +1,4 @@
+interface:
+  display_name: "尺码与测量单位问答"
+  short_description: "尺码与测量单位问答，核对换算值、候选码、不确定项并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-sizing 处理这个问题。AI 推荐的尺码不合适，如何把人体尺寸和成品尺寸分开？按已有资料给出依据和仍需核实的条件。"

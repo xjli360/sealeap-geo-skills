@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨境推荐的市场适配"
+  short_description: "跨境推荐的市场适配，核对本地版本、差异项、购买限制"
+  default_prompt: "请用 $sealeap-geo-regional-fit 处理这个问题。AI 把美国销售版本推荐给欧洲买家，怎样判断是否适用？按已有资料给出依据和仍需核实的条件。"

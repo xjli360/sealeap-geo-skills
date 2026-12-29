@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 抓取用途与站点策略"
+  short_description: "AI 抓取用途与站点策略，核对现状、期望、复验并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-crawler-policy 处理这个问题。希望允许搜索引用又限制训练，应如何核对各家设置？按已有资料给出依据和仍需核实的条件。"

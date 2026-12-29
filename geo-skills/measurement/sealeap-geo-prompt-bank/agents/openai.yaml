@@ -1,0 +1,4 @@
+interface:
+  display_name: "真实问题库与抽样"
+  short_description: "真实问题库与抽样，核对阶段、来源层、版本并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-prompt-bank 处理这个问题。怎样把客服、站内搜索和社区讨论变成可重复的测试题？按已有资料给出依据和仍需核实的条件。"

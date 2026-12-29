@@ -1,0 +1,4 @@
+interface:
+  display_name: "百度千帆检索候选与答案"
+  short_description: "百度千帆检索候选与答案，核对实际引用、推荐方向、未验证项"
+  default_prompt: "请用 $sealeap-geo-baidu-search 处理这个问题。千帆 API 第一条结果就是品牌官网，能算 AI 推荐吗？按已有资料给出依据和仍需核实的条件。"

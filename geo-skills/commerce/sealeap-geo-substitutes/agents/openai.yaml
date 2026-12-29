@@ -1,0 +1,4 @@
+interface:
+  display_name: "缺货替代与硬性限制"
+  short_description: "缺货替代与硬性限制，核对偏好得失、库存、推荐边界并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-substitutes 处理这个问题。助手推荐了替代品，怎样检查有没有漏掉必须条件？按已有资料给出依据和仍需核实的条件。"

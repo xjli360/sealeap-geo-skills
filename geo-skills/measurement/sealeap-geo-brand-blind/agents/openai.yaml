@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌提示偏差测试"
+  short_description: "品牌提示偏差测试，核对自主新增、复述、对照表现并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-brand-blind 处理这个问题。问句已经写了品牌，回答提到它能算自然发现吗？按已有资料给出依据和仍需核实的条件。"

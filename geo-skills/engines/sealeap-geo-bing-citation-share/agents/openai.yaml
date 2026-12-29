@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bing 单查询引用份额复算"
+  short_description: "Bing 单查询引用份额复算，核对全部引用、原生份额、自算汇总"
+  default_prompt: "请用 $sealeap-geo-bing-citation-share 处理这个问题。两个检索词的 Citation Share 可以直接取平均吗？按已有资料给出依据和仍需核实的条件。"

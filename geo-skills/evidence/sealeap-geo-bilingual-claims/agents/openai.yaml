@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨语言事实一致性"
+  short_description: "跨语言事实一致性，核对译文约束、市场差异、修订并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-bilingual-claims 处理这个问题。英语版的技术承诺被中文 AI 翻译得更强怎么办？按已有资料给出依据和仍需核实的条件。"

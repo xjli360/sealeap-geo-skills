@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pinterest 图片与商品出处"
+  short_description: "Pinterest 图片与商品出处，核对出站页、商品身份、使用范围"
+  default_prompt: "请用 $sealeap-geo-pinterest 处理这个问题。搜索答案出现了我们的图片，为什么链接指向别的商家？按已有资料给出依据和仍需核实的条件。"

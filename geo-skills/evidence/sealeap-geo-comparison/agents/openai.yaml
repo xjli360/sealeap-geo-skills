@@ -1,0 +1,4 @@
+interface:
+  display_name: "可核查的对比表"
+  short_description: "可核查的对比表，核对条件、换算值、出处并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-comparison 处理这个问题。怎样避免 AI 把竞品的参数错安到我们产品上？按已有资料给出依据和仍需核实的条件。"

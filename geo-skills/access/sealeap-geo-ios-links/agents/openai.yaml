@@ -1,0 +1,4 @@
+interface:
+  display_name: "iPhone 引用跳转验收"
+  short_description: "iPhone 引用跳转验收，核对实际接收端、内容编号、回退"
+  default_prompt: "请用 $sealeap-geo-ios-links 处理这个问题。AI 给的链接在 iPhone 上打开 App 后只到首页怎么办？按已有资料给出依据和仍需核实的条件。"

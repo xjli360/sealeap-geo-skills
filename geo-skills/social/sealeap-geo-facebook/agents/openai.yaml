@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facebook 公开讨论与群组边界"
+  short_description: "Facebook 公开讨论与群组边界，核对公开性、事实依据、是否计入"
+  default_prompt: "请用 $sealeap-geo-facebook 处理这个问题。品牌在群组反复被提到，可以算作公开 AI 信号吗？按已有资料给出依据和仍需核实的条件。"

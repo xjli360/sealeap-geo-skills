@@ -1,0 +1,4 @@
+interface:
+  display_name: "商业 GEO 稿件真实性审查"
+  short_description: "商业 GEO 稿件真实性审查，核对处置、替换稿、复核人角色"
+  default_prompt: "请用 $sealeap-geo-editorial-safety 处理这个问题。投放前怎样识别假榜单、伪专家和虚构引用？按已有资料给出依据和仍需核实的条件。"

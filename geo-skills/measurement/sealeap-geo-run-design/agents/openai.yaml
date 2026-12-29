@@ -1,0 +1,4 @@
+interface:
+  display_name: "重复采样与运行条件"
+  short_description: "重复采样与运行条件，核对原尝试、结果状态、偏差并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-run-design 处理这个问题。同一句话每次答案不同，如何设计复测？按已有资料给出依据和仍需核实的条件。"

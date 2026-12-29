@@ -1,0 +1,4 @@
+interface:
+  display_name: "直播回放与限时话术"
+  short_description: "直播回放与限时话术，核对有效窗口、当前状态、提示稿"
+  default_prompt: "请用 $sealeap-geo-livestream 处理这个问题。直播里的限量承诺为什么会变成 AI 的长期报价？按已有资料给出依据和仍需核实的条件。"

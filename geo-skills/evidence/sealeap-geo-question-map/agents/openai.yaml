@@ -1,0 +1,4 @@
+interface:
+  display_name: "复合问题与证据分工"
+  short_description: "复合问题与证据分工，核对证据位置、整合方式、待证假设"
+  default_prompt: "请用 $sealeap-geo-question-map 处理这个问题。如何覆盖购买决策里的隐含追问，又避免批量造页？按已有资料给出依据和仍需核实的条件。"

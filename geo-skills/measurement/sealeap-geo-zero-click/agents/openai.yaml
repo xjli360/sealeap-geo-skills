@@ -1,0 +1,4 @@
+interface:
+  display_name: "有引用无点击的分层诊断"
+  short_description: "有引用无点击的分层诊断，核对可比点击率、到站差额、排查方向"
+  default_prompt: "请用 $sealeap-geo-zero-click 处理这个问题。曝光提高、流量没涨，应先查哪一步？按已有资料给出依据和仍需核实的条件。"

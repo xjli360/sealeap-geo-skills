@@ -1,0 +1,4 @@
+interface:
+  display_name: "B2B 供应商入选证据"
+  short_description: "B2B 供应商入选证据，核对证据类型、能力范围、待询价"
+  default_prompt: "请用 $sealeap-geo-wholesale 处理这个问题。海外客户让 AI 找工厂时，哪些能力要有公开依据？按已有资料给出依据和仍需核实的条件。"

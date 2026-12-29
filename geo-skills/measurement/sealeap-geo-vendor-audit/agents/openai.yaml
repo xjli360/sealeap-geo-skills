@@ -1,0 +1,4 @@
+interface:
+  display_name: "GEO 服务商报表验收"
+  short_description: "GEO 服务商报表验收，核对抽查证据、争议、验收建议"
+  default_prompt: "请用 $sealeap-geo-vendor-audit 处理这个问题。供应商说引用率九成，验收前要拿什么证据？按已有资料给出依据和仍需核实的条件。"

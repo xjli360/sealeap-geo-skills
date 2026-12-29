@@ -1,0 +1,1258 @@
+{
+  "edition": "2026-12-29",
+  "rule_checks": [
+    {
+      "id": "R-AI",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "title": "Google 生成式搜索指南",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检索与扩展查询可引出多条来源。Google 不要求特殊 AI 文件、固定段长或专属标记。不能推断其他引擎的实现。",
+      "used_by": [
+        "sealeap-geo-answer-block",
+        "sealeap-geo-baseline",
+        "sealeap-geo-channel-study",
+        "sealeap-geo-claim-support",
+        "sealeap-geo-definition",
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-google-ai-mode",
+        "sealeap-geo-google-ai-overviews",
+        "sealeap-geo-llms-evaluation",
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-prompt-weights",
+        "sealeap-geo-question-map",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-structured-parity",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "R-CTRL",
+      "url": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls",
+      "title": "Google 生成式 AI 内容控制",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按训练、搜索外的检索辅助、搜索和 Discover 展示区分控制项。检查域级设置和页内预览限制各自的范围。",
+      "used_by": [
+        "sealeap-geo-gemini-sources",
+        "sealeap-geo-google-controls",
+        "sealeap-geo-llms-evaluation",
+        "sealeap-geo-preview",
+        "sealeap-geo-withdrawal"
+      ]
+    },
+    {
+      "id": "R-SOC",
+      "url": "https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content",
+      "title": "Google 社交与视频内容表现",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "先分别验证平台账号，再看这些内容在 Google 的表现。平台内曝光需要另取。",
+      "used_by": [
+        "sealeap-geo-channel-study"
+      ]
+    },
+    {
+      "id": "R-SPAM",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "title": "Google 搜索垃圾内容政策",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "审查批量低价值内容、隐藏文本、门页、链接操纵及滥用站点声誉等行为。不要自行宣判处罚。",
+      "used_by": [
+        "sealeap-geo-editorial-safety",
+        "sealeap-geo-question-map",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "R-HELP",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "title": "Google 以读者为中心的内容自查",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查受众、实际经验、可验证性和新增价值。作者、过程与目的可帮助读者判断可靠性。",
+      "used_by": [
+        "sealeap-geo-answer-block",
+        "sealeap-geo-bilibili",
+        "sealeap-geo-bilingual-claims",
+        "sealeap-geo-case-study",
+        "sealeap-geo-certification",
+        "sealeap-geo-chart-audit",
+        "sealeap-geo-comparison",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-conflict",
+        "sealeap-geo-correction",
+        "sealeap-geo-definition",
+        "sealeap-geo-entity-match",
+        "sealeap-geo-facebook",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-method-note",
+        "sealeap-geo-numbers",
+        "sealeap-geo-original-source",
+        "sealeap-geo-podcast",
+        "sealeap-geo-prompt-bank",
+        "sealeap-geo-publish-check",
+        "sealeap-geo-recommendation",
+        "sealeap-geo-returns",
+        "sealeap-geo-sizing",
+        "sealeap-geo-social-reuse",
+        "sealeap-geo-wholesale",
+        "sealeap-geo-xiaohongshu",
+        "sealeap-geo-zhihu"
+      ]
+    },
+    {
+      "id": "R-THIRD",
+      "url": "https://developers.google.com/search/docs/fundamentals/third-party-seo",
+      "title": "Google 对第三方工具的说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "外部估算和分数有各自的数据来源与计算方法，单独标示，避免当作 Google 内部指标。",
+      "used_by": [
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-prompt-weights",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "R-AG",
+      "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+      "title": "Google 生成式内容指南",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "自动化可用于辅助研究与组织信息。检查原创增量、准确性和规模化滥用风险。",
+      "used_by": [
+        "sealeap-geo-publish-check"
+      ]
+    },
+    {
+      "id": "R-REVIEW",
+      "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews",
+      "title": "Google 高质量评测建议",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "给出可核实体验、测量、比较对象和适用场景，尤其说明推荐理由与取舍。",
+      "used_by": [
+        "sealeap-geo-author-proof",
+        "sealeap-geo-comparison",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-conflict",
+        "sealeap-geo-method-note",
+        "sealeap-geo-source-gap",
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "id": "R-ROB",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+      "title": "Google robots.txt 说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "控制抓取范围。外链已知的地址仍可能以 URL 形式出现，保密内容应有访问控制。",
+      "used_by": [
+        "sealeap-geo-catalog-exclusion",
+        "sealeap-geo-withdrawal"
+      ]
+    },
+    {
+      "id": "R-META",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      "title": "Google 预览与索引指令",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分 robots 元标记、响应头和 data-nosnippet 的对象、位置与组合约束。",
+      "used_by": [
+        "sealeap-geo-asset-format",
+        "sealeap-geo-google-controls",
+        "sealeap-geo-preview"
+      ]
+    },
+    {
+      "id": "R-NOIDX",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "title": "Google noindex 说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "爬虫需能读取页面或响应头中的排除指令。阻止抓取可能让该指令不可见。",
+      "used_by": [
+        "sealeap-geo-google-controls"
+      ]
+    },
+    {
+      "id": "R-CAN",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      "title": "Google 规范网址合并",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "重定向、canonical、站内链接与站点地图可传递归并信号，需回读 Google 实际选择。",
+      "used_by": [
+        "sealeap-geo-brave-answers",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-citation-drift"
+      ]
+    },
+    {
+      "id": "R-REDIR",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+      "title": "Google 重定向说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分永久与临时迁移的意图，优先核实服务器实际返回码及最终地址。",
+      "used_by": [
+        "sealeap-geo-citation-drift",
+        "sealeap-geo-stale-source"
+      ]
+    },
+    {
+      "id": "R-JS",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "title": "Google JavaScript SEO",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "抓取、渲染和索引处于不同阶段。对照原始响应、资源可用性、渲染结果和可发现链接。",
+      "used_by": [
+        "sealeap-geo-rendered-facts"
+      ]
+    },
+    {
+      "id": "R-LAZY",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading",
+      "title": "Google 延迟加载",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "关键内容应能随视口加载。爬虫未必点击按钮或执行需要交互的动作。",
+      "used_by": [
+        "sealeap-geo-rendered-facts"
+      ]
+    },
+    {
+      "id": "R-HTTP",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors",
+      "title": "Google HTTP 状态码",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查最终响应和实际内容。软 404、服务器错误和限流对抓取与索引的影响不同。",
+      "used_by": [
+        "sealeap-geo-fetch-failure"
+      ]
+    },
+    {
+      "id": "R-LOC",
+      "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "title": "Google 多语言版本标注",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对每一组等价页的语言地区代码、完整地址、自引用与相互返回关系。",
+      "used_by": [
+        "sealeap-geo-bilingual-claims"
+      ]
+    },
+    {
+      "id": "R-REG",
+      "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "title": "Google 多区域网站",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "语言、国家和可服务市场分开处理。自动跳转可能妨碍其他版本的发现。",
+      "used_by": [
+        "sealeap-geo-bilingual-claims",
+        "sealeap-geo-regional-fit"
+      ]
+    },
+    {
+      "id": "R-SNIP",
+      "url": "https://developers.google.com/search/docs/appearance/snippet",
+      "title": "Google 摘要说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "搜索摘要可能随查询变化，可来自正文或描述。分别保存输入和实际展示。",
+      "used_by": [
+        "sealeap-geo-preview"
+      ]
+    },
+    {
+      "id": "R-DATE",
+      "url": "https://developers.google.com/search/docs/appearance/publication-dates",
+      "title": "Google 可见日期",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "可见日期和结构化时间应表达本页的发布或实质修改时间，避免与文中事件时间混淆。",
+      "used_by": [
+        "sealeap-geo-bilibili",
+        "sealeap-geo-blog",
+        "sealeap-geo-podcast",
+        "sealeap-geo-stale-source",
+        "sealeap-geo-version-control",
+        "sealeap-geo-whatsapp",
+        "sealeap-geo-x-thread",
+        "sealeap-geo-zhihu"
+      ]
+    },
+    {
+      "id": "R-IMG",
+      "url": "https://developers.google.com/search/docs/appearance/google-images",
+      "title": "Google 图片说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对图片来源、可抓取性、替代文本和周边解释。不要堆砌无关关键词。",
+      "used_by": [
+        "sealeap-geo-bundle",
+        "sealeap-geo-camera",
+        "sealeap-geo-chart-audit",
+        "sealeap-geo-image-answer",
+        "sealeap-geo-instagram",
+        "sealeap-geo-pinterest"
+      ]
+    },
+    {
+      "id": "R-VID",
+      "url": "https://developers.google.com/search/docs/appearance/video",
+      "title": "Google 视频说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分以观看为主要目的的页面与附带演示的页面，核视频发现、缩略图和可访问性。",
+      "used_by": [
+        "sealeap-geo-bilibili",
+        "sealeap-geo-tiktok",
+        "sealeap-geo-youtube"
+      ]
+    },
+    {
+      "id": "R-EXP",
+      "url": "https://developers.google.com/search/docs/appearance/page-experience",
+      "title": "Google 页面体验",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "结合主要内容可用性、干扰元素及页面性能评估，不将单项检查等同排名。",
+      "used_by": [
+        "sealeap-geo-android-links",
+        "sealeap-geo-embedded-browser",
+        "sealeap-geo-ios-links",
+        "sealeap-geo-tablet"
+      ]
+    },
+    {
+      "id": "R-SD",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      "title": "Google 结构化数据通则",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "标记应忠于可见内容。技术验证、展示资格与真实富结果分开验收。",
+      "used_by": [
+        "sealeap-geo-entity-profile",
+        "sealeap-geo-rendered-facts",
+        "sealeap-geo-structured-parity"
+      ]
+    },
+    {
+      "id": "R-ORG",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/organization",
+      "title": "Google 组织信息",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "用可验证的名称、网址、标识和组织属性帮助消歧，先核对主体和官网。",
+      "used_by": [
+        "sealeap-geo-correction",
+        "sealeap-geo-entity-match",
+        "sealeap-geo-entity-profile",
+        "sealeap-geo-fact-ledger",
+        "sealeap-geo-linkedin",
+        "sealeap-geo-source-ownership",
+        "sealeap-geo-wholesale"
+      ]
+    },
+    {
+      "id": "R-LOCAL",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+      "title": "Google 本地商家数据",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按门店核对地址、营业时间、商家类别等。标记范围以具体地点为准。",
+      "used_by": [
+        "sealeap-geo-correction",
+        "sealeap-geo-store-location"
+      ]
+    },
+    {
+      "id": "R-ART",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/article",
+      "title": "Google 文章标记",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对文章标题、作者、图片和发布时间等字段与页面可见内容的对应。",
+      "used_by": [
+        "sealeap-geo-author-proof",
+        "sealeap-geo-blog"
+      ]
+    },
+    {
+      "id": "R-PRODVAR",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/product-variants",
+      "title": "Google 商品变体",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对 ProductGroup、变体差异属性、分组标识与可访问的具体选项。",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-compatibility",
+        "sealeap-geo-sizing",
+        "sealeap-geo-structured-parity",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "id": "R-MERCH",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+      "title": "Google 商家商品标记",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对可购买商品与 Offer 的价格、币种、库存及配送退货条件。",
+      "used_by": [
+        "sealeap-geo-returns",
+        "sealeap-geo-shipping",
+        "sealeap-geo-stock-window"
+      ]
+    },
+    {
+      "id": "R-RATING",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+      "title": "Google 评价摘要",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核实评价对象、来源、数量及可见评分，注意特定实体对自评展示的限制。",
+      "used_by": [
+        "sealeap-geo-review-summary"
+      ]
+    },
+    {
+      "id": "R-GA",
+      "url": "https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console",
+      "title": "Google Analytics 与 Search Console 联合分析",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "搜索点击与站内会话的触发和归属不同。先统一网址、时区和渠道再解释差额。",
+      "used_by": [
+        "sealeap-geo-assisted-sales",
+        "sealeap-geo-embedded-browser",
+        "sealeap-geo-paired-lift",
+        "sealeap-geo-referrals",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "R-FEED",
+      "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+      "title": "Merchant Center 商品规范",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按商品与市场核对标识、分组、属性、价格、库存及链接的适用要求。",
+      "used_by": [
+        "sealeap-geo-bundle",
+        "sealeap-geo-catalog-exclusion",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion",
+        "sealeap-geo-stock-window",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "id": "R-LAND",
+      "url": "https://support.google.com/merchants/answer/4752265?hl=en",
+      "title": "Merchant Center 落地要求",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查点击后的选中变体、语言、币种和可售状态，尤其关注跳转后的地址。",
+      "used_by": [
+        "sealeap-geo-bundle",
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-shipping",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-stock-window",
+        "sealeap-geo-variant-match"
+      ]
+    },
+    {
+      "id": "R-PRICE",
+      "url": "https://support.google.com/merchants/answer/9773429?hl=en",
+      "title": "Merchant Center 价格不一致",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按同一变体对照源数据与落地页价格，复查促销区间、动态渲染及刷新时间。",
+      "used_by": [
+        "sealeap-geo-conflict",
+        "sealeap-geo-livestream",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion"
+      ]
+    },
+    {
+      "id": "R-CTR",
+      "url": "https://support.google.com/webmasters/answer/7042828?hl=en",
+      "title": "Google 计数口径",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "不同结果元素和聚合层级会改变位置、展示及点击的计数，先明确数据归属网址。",
+      "used_by": [
+        "sealeap-geo-google-gen-report",
+        "sealeap-geo-numbers"
+      ]
+    },
+    {
+      "id": "R-GEN",
+      "url": "https://support.google.com/webmasters/answer/16984139?hl=en",
+      "title": "Search Console 搜索生成式 AI 报告",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对 AI Overviews 与 AI Mode 的展示、点击、CTR 和分组。页面表与属性总数可能不同，报告可见性取决于数据。",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-desktop-mobile",
+        "sealeap-geo-executive-review",
+        "sealeap-geo-google-ai-mode",
+        "sealeap-geo-google-ai-overviews",
+        "sealeap-geo-google-gen-report",
+        "sealeap-geo-zero-click"
+      ]
+    },
+    {
+      "id": "R-GAI",
+      "url": "https://support.google.com/analytics/answer/19061024?hl=en",
+      "title": "Google Analytics 生成式 AI 报告",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "先确认网站数据流与 Search Console 已关联。这里的搜索表现和其他 AI 工具引荐流量分开报告。",
+      "used_by": [
+        "sealeap-geo-google-gen-report",
+        "sealeap-geo-referrals"
+      ]
+    },
+    {
+      "id": "R-UTM",
+      "url": "https://support.google.com/analytics/answer/10917952?hl=en",
+      "title": "Google Analytics 活动参数",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "保留来源、媒介和活动字段的一致命名与大小写，检查最终网址是否传递了标记。",
+      "used_by": [
+        "sealeap-geo-embedded-browser",
+        "sealeap-geo-referrals",
+        "sealeap-geo-tv"
+      ]
+    },
+    {
+      "id": "R-ATTR",
+      "url": "https://support.google.com/analytics/answer/10596866?hl=en",
+      "title": "Google Analytics 归因",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分渠道在转化路径上的贡献与模型分配结果，记录所用归因设置和观察范围。",
+      "used_by": [
+        "sealeap-geo-assisted-sales",
+        "sealeap-geo-executive-review"
+      ]
+    },
+    {
+      "id": "R-BUS",
+      "url": "https://support.google.com/business/answer/7091?hl=en",
+      "title": "Google 本地结果",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "本地结果与相关性、距离和知名度等有关。保持商家信息完整、准确并及时更新。",
+      "used_by": [
+        "sealeap-geo-store-location"
+      ]
+    },
+    {
+      "id": "R-SCP",
+      "url": "https://support.google.com/webmasters/answer/17148418?hl=en",
+      "title": "Search Console 平台属性",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "支持 Instagram、TikTok、X 与 YouTube 等平台账号的 Google 表现分析。每个账号需验证权限并等待数据。",
+      "used_by": [
+        "sealeap-geo-instagram",
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "id": "R-UCI",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+      "title": "Google 外链关系",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "根据商业关系、用户提交与编辑选择标明链接性质，按场景检查 sponsored、ugc 和 nofollow。",
+      "used_by": [
+        "sealeap-geo-author-proof",
+        "sealeap-geo-source-ownership"
+      ]
+    },
+    {
+      "id": "R-REM",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/remove-information",
+      "title": "Google 移除内容",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分紧急隐藏和长期处理。删除、限制访问与排除索引的作用范围不同。",
+      "used_by": [
+        "sealeap-geo-withdrawal"
+      ]
+    },
+    {
+      "id": "R-PDF",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/indexable-file-types",
+      "title": "Google 可索引文件类型",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "PDF 等非网页文件也可能进入搜索。可解析文字、链接发现和响应头仍需独立核对。",
+      "used_by": [
+        "sealeap-geo-asset-format"
+      ]
+    },
+    {
+      "id": "R-DUP",
+      "url": "https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/",
+      "title": "Bing 重复内容与 AI 搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "重复地址、分发副本和本地化版本可能分散信号。明确原始来源和每个版本的用途。",
+      "used_by": [
+        "sealeap-geo-asset-format",
+        "sealeap-geo-blog",
+        "sealeap-geo-citation-domains",
+        "sealeap-geo-original-source",
+        "sealeap-geo-perplexity-sources",
+        "sealeap-geo-social-reuse",
+        "sealeap-geo-stale-source",
+        "sealeap-geo-threads",
+        "sealeap-geo-version-control",
+        "sealeap-geo-wechat-article"
+      ]
+    },
+    {
+      "id": "R-NOW",
+      "url": "https://www.indexnow.org/documentation",
+      "title": "IndexNow 协议",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对所有权、网址范围和变更类型。接收回执只说明请求已送达。",
+      "used_by": [
+        "sealeap-geo-bing-source"
+      ]
+    },
+    {
+      "id": "R-OPEN",
+      "url": "https://developers.openai.com/api/docs/bots",
+      "title": "OpenAI 爬虫说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "OAI-SearchBot、GPTBot 和 ChatGPT-User 对应搜索、训练相关抓取和用户发起访问。逐项核对意图与实际访问。",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-bot-log",
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-crawler-policy",
+        "sealeap-geo-fetch-failure",
+        "sealeap-geo-llms-evaluation"
+      ]
+    },
+    {
+      "id": "R-CHAT",
+      "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+      "title": "ChatGPT 联网搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查实际是否联网、来源链接和搜索上下文。地区与个性化条件可能影响检索。",
+      "used_by": [
+        "sealeap-geo-baseline",
+        "sealeap-geo-brand-blind",
+        "sealeap-geo-chatgpt-context",
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-desktop-mobile",
+        "sealeap-geo-recommendation",
+        "sealeap-geo-run-design",
+        "sealeap-geo-visibility",
+        "sealeap-geo-voice"
+      ]
+    },
+    {
+      "id": "R-SHOP",
+      "url": "https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search",
+      "title": "ChatGPT 购物搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分商品结果、商家选项、价格和广告呈现。可见商品与最终交易条件分别验收。",
+      "used_by": [
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-checkout-path",
+        "sealeap-geo-image-answer",
+        "sealeap-geo-offer-parity",
+        "sealeap-geo-promotion",
+        "sealeap-geo-regional-fit",
+        "sealeap-geo-shipping",
+        "sealeap-geo-shopping-journey",
+        "sealeap-geo-substitutes"
+      ]
+    },
+    {
+      "id": "R-CJ",
+      "url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+      "title": "ChatGPT 搜索与个性化",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核实查询、位置和个性化上下文。相关性信号的公开说明不能反推出单次排序原因。",
+      "used_by": [
+        "sealeap-geo-brand-blind",
+        "sealeap-geo-chatgpt-context",
+        "sealeap-geo-run-design"
+      ]
+    },
+    {
+      "id": "R-BING",
+      "url": "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+      "title": "Bing Webmaster Tools AI Performance",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对引用次数、被引用页面和检索用语。数据覆盖指定 AI 场景，无法还原每一次对话。",
+      "used_by": [
+        "sealeap-geo-anomaly",
+        "sealeap-geo-bing-ai-performance",
+        "sealeap-geo-bing-citation-share",
+        "sealeap-geo-bing-source",
+        "sealeap-geo-copilot-boundary"
+      ]
+    },
+    {
+      "id": "R-BC",
+      "url": "https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/",
+      "title": "Bing AI 可见度报告扩展",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "Citation Share 在同一个检索用语下按该站引用数占全部站点引用数计算。预览维度需以当前账号为准。",
+      "used_by": [
+        "sealeap-geo-bing-ai-performance",
+        "sealeap-geo-bing-citation-share",
+        "sealeap-geo-competitive-share",
+        "sealeap-geo-executive-review"
+      ]
+    },
+    {
+      "id": "R-GEM",
+      "url": "https://support.google.com/gemini/answer/14143489?hl=en",
+      "title": "Gemini 来源与相关链接",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "相关内容可能来自网页、上传文件或连接的工作区。先区分来源性质再核对具体陈述。",
+      "used_by": [
+        "sealeap-geo-claim-support",
+        "sealeap-geo-desktop-mobile",
+        "sealeap-geo-gemini-sources",
+        "sealeap-geo-tablet"
+      ]
+    },
+    {
+      "id": "R-PP",
+      "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "title": "Perplexity 爬虫说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分自动检索机器人和用户触发的访问。按官方用途与当前规则复核站点响应。",
+      "used_by": [
+        "sealeap-geo-bot-log",
+        "sealeap-geo-crawler-policy",
+        "sealeap-geo-perplexity-sources"
+      ]
+    },
+    {
+      "id": "R-CLA",
+      "url": "https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "title": "Anthropic 爬虫说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "分别核对 ClaudeBot、Claude-SearchBot、Claude-User 的访问用途和控制范围。",
+      "used_by": [
+        "sealeap-geo-bot-log",
+        "sealeap-geo-claude-search",
+        "sealeap-geo-crawler-policy"
+      ]
+    },
+    {
+      "id": "R-CLW",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+      "title": "Claude 网页搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分联网搜索和提供网址后的页面获取，记录引用、功能状态和工作区限制。",
+      "used_by": [
+        "sealeap-geo-claude-search",
+        "sealeap-geo-fetch-failure"
+      ]
+    },
+    {
+      "id": "R-GROK",
+      "url": "https://help.x.com/en/using-x/about-grok",
+      "title": "X 关于 Grok 的说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "Grok 可查询公开帖子和网页。记录实际来源类型，避免将帖子热度等同事实可靠性。",
+      "used_by": [
+        "sealeap-geo-grok-x",
+        "sealeap-geo-x-thread"
+      ]
+    },
+    {
+      "id": "R-COP",
+      "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-information-does-copilot-use-to-answer-my-prompt",
+      "title": "Microsoft 365 Copilot 的回答依据",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按使用场景核查工作数据与网页信息边界。组织内回答需要与公开回答分开。",
+      "used_by": [
+        "sealeap-geo-copilot-boundary"
+      ]
+    },
+    {
+      "id": "R-BRAVE",
+      "url": "https://brave.com/blog/ask-brave/",
+      "title": "Brave Ask Brave 介绍",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "核对回答、来源与后续追问的实际展示。产品介绍只说明相应入口的设计。",
+      "used_by": [
+        "sealeap-geo-brave-answers"
+      ]
+    },
+    {
+      "id": "R-QW",
+      "url": "https://help.aliyun.com/zh/model-studio/web-search/",
+      "title": "阿里云百炼联网搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "接口协议影响工具开启方式和返回形式。需核实际检索记录、引用和搜索策略。",
+      "used_by": [
+        "sealeap-geo-qwen-search"
+      ]
+    },
+    {
+      "id": "R-DS",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/web_tools/",
+      "title": "DeepSeek 联网工具",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "声明搜索工具后仍需核是否触发。阅读指定链接、联网搜索和深度思考搜索分别留证。",
+      "used_by": [
+        "sealeap-geo-deepseek-web"
+      ]
+    },
+    {
+      "id": "R-KIMI",
+      "url": "https://www.kimi.com/academy/best-practices-for-web-search",
+      "title": "Kimi 联网搜索实践",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按任务选择搜索接口与查询约束，记录实际返回与成本条件。API 样本限对应接口。",
+      "used_by": [
+        "sealeap-geo-kimi-search"
+      ]
+    },
+    {
+      "id": "R-DB",
+      "url": "https://docs.volcengine.com/docs/ark/web-search?lang=zh",
+      "title": "火山方舟联网搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "区分工具配置和模型实际发起的搜索，可能发生多次检索。豆包客户端表现需单独采样。",
+      "used_by": [
+        "sealeap-geo-doubao-web",
+        "sealeap-geo-douyin"
+      ]
+    },
+    {
+      "id": "R-WX",
+      "url": "https://www.tencent.com/products/weixin-search/",
+      "title": "腾讯微信搜一搜产品说明",
+      "read_scope": "官方页面可见索引段落",
+      "checked_at": "2026-12-29",
+      "scope": "微信内可搜索内容与服务。公开介绍未提供公众号自然排序公式，也不证明站外可见。",
+      "used_by": [
+        "sealeap-geo-wechat-article",
+        "sealeap-geo-yuanbao-weixin"
+      ]
+    },
+    {
+      "id": "R-YB",
+      "url": "https://developer.cloud.tencent.com/techpedia/2550/20062",
+      "title": "腾讯云元宝搜索产品问答",
+      "read_scope": "腾讯云产品问答，限该产品",
+      "checked_at": "2026-12-29",
+      "scope": "该云端产品问答注明暂不支持公众号内容。适用范围限相应产品，元宝客户端和微信内搜索另验。",
+      "used_by": [
+        "sealeap-geo-wechat-article",
+        "sealeap-geo-yuanbao-weixin"
+      ]
+    },
+    {
+      "id": "R-XHS",
+      "url": "https://fe.xiaohongshu.com/apps/vincent/barley?fullscreen=true&id=ba0aee82139d40739ee31731406736b6&naviHidden=yes",
+      "title": "小红书商家热搜词指南",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "从热词类型、人群和相关场景筛选商品笔记候选，适用商家入口。不可外推成自然排名权重。",
+      "used_by": [
+        "sealeap-geo-xiaohongshu"
+      ]
+    },
+    {
+      "id": "R-DY",
+      "url": "https://www.oceanengine.com/resource/douyin/search",
+      "title": "巨量引擎抖音搜索营销",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "商业搜索包含品牌展示、内容联动等场景。先分辨商业资源、看后搜索与自然结果。",
+      "used_by": [
+        "sealeap-geo-doubao-web",
+        "sealeap-geo-douyin",
+        "sealeap-geo-livestream"
+      ]
+    },
+    {
+      "id": "R-SHOPIFY",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/",
+      "title": "Shopify AI 销售渠道",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "商店、Catalog、商品和渠道资格需分别核验。市场和政策配置会影响可用路径。",
+      "used_by": [
+        "sealeap-geo-catalog-exclusion",
+        "sealeap-geo-checkout-path",
+        "sealeap-geo-returns",
+        "sealeap-geo-shopify-channel",
+        "sealeap-geo-shopping-journey"
+      ]
+    },
+    {
+      "id": "R-SCHAT",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt",
+      "title": "Shopify 的 ChatGPT 渠道",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核对 Catalog 发现、具体购买方式与当前商店资格。不同购买入口可能采用不同结账路径。",
+      "used_by": [
+        "sealeap-geo-chatgpt-shopping",
+        "sealeap-geo-checkout-path",
+        "sealeap-geo-shopify-channel"
+      ]
+    },
+    {
+      "id": "R-AMZ",
+      "url": "https://www.aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping",
+      "title": "Amazon 购物 AI 产品说明",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "对话选购、评论摘要、视觉与音频功能面向不同任务，按站点和实际界面记录。",
+      "used_by": [
+        "sealeap-geo-amazon-shopping",
+        "sealeap-geo-review-summary"
+      ]
+    },
+    {
+      "id": "R-YT",
+      "url": "https://support.google.com/youtube/answer/16090438?hl=en",
+      "title": "YouTube 搜索机制",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查内容与查询的相关性、受众互动和内容质量，注意个性化影响。",
+      "used_by": [
+        "sealeap-geo-youtube"
+      ]
+    },
+    {
+      "id": "R-YTA",
+      "url": "https://support.google.com/youtube/answer/9314355?hl=en",
+      "title": "YouTube 视频触达报告",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "从流量来源核对 YouTube 搜索词、建议播放和外部访问，记录可用维度。",
+      "used_by": [
+        "sealeap-geo-tv"
+      ]
+    },
+    {
+      "id": "R-AUDIO",
+      "url": "https://support.google.com/youtube/answer/9314416?hl=en",
+      "title": "YouTube 受众设备报告",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "设备类型按观看时长占比拆分手机、电脑、电视和平板。该占比不能直接代表搜索量占比。",
+      "used_by": [
+        "sealeap-geo-tv"
+      ]
+    },
+    {
+      "id": "R-TT",
+      "url": "https://newsroom.tiktok.com/creator-search-insights/?lang=en",
+      "title": "TikTok Creator Search Insights",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "按可用地区与账号检查搜索主题和内容缺口。选题信号需另用真实作品验证。",
+      "used_by": [
+        "sealeap-geo-livestream",
+        "sealeap-geo-tiktok"
+      ]
+    },
+    {
+      "id": "R-RDT",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/19695647891988-How-does-Reddit-search-work",
+      "title": "Reddit 搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按社区、帖子和评论限定观察范围，结合搜索结果类型解释差异。",
+      "used_by": [
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-reddit-community"
+      ]
+    },
+    {
+      "id": "R-RAI",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/32026729424916-Reddit-s-AI-search",
+      "title": "Reddit AI 搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "答案可以综合帖子及评论，回到关联讨论核查具体措辞、条件和意见分歧。",
+      "used_by": [
+        "sealeap-geo-reddit-answers",
+        "sealeap-geo-reddit-community"
+      ]
+    },
+    {
+      "id": "R-X",
+      "url": "https://help.x.com/en/using-x/x-advanced-search",
+      "title": "X 高级搜索",
+      "read_scope": "官方页面可见索引段落",
+      "checked_at": "2026-12-29",
+      "scope": "用词组、账号和起止日期缩小检索范围，记录登录状态与结果筛选。",
+      "used_by": [
+        "sealeap-geo-grok-x",
+        "sealeap-geo-x-thread"
+      ]
+    },
+    {
+      "id": "R-IG",
+      "url": "https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/",
+      "title": "Meta 推荐与内容排序概览",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "Facebook 和 Instagram 的推荐界面与信号有场景差异，不能用来认定站内搜索或 Google 排名权重。",
+      "used_by": [
+        "sealeap-geo-facebook",
+        "sealeap-geo-instagram",
+        "sealeap-geo-threads"
+      ]
+    },
+    {
+      "id": "R-LI",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a517940",
+      "title": "LinkedIn 订阅通讯指南",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "结合明确主题、系列一致性和分发方式核对不同期次的读者路径。",
+      "used_by": [
+        "sealeap-geo-linkedin"
+      ]
+    },
+    {
+      "id": "R-PIN",
+      "url": "https://help.pinterest.com/en/business/article/pinterest-analytics",
+      "title": "Pinterest 分析",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "按 Pin、时间与指标定义区分曝光、保存、站内互动和出站行为。",
+      "used_by": [
+        "sealeap-geo-pinterest"
+      ]
+    },
+    {
+      "id": "R-AP",
+      "url": "https://developer.apple.com/documentation/xcode/supporting-associated-domains",
+      "title": "Apple Associated Domains",
+      "read_scope": "官方页面可见索引段落",
+      "checked_at": "2026-12-29",
+      "scope": "通用链接依赖应用声明与站点关联。检查对应域名、路径与已安装应用状态。",
+      "used_by": [
+        "sealeap-geo-device-assistant",
+        "sealeap-geo-ios-links"
+      ]
+    },
+    {
+      "id": "R-AND",
+      "url": "https://developer.android.com/training/app-links/verify-applinks",
+      "title": "Android App Links 验证",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "核实域名关联和实际验证状态，区分网页跳转、系统默认选择与应用内路由。",
+      "used_by": [
+        "sealeap-geo-android-links"
+      ]
+    },
+    {
+      "id": "R-POD",
+      "url": "https://podcasters.apple.com/support/3686-search-on-apple-podcasts",
+      "title": "Apple Podcasts 搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查节目与单集的元数据、受众行为及搜索结果，区分节目名与单集主题。",
+      "used_by": [
+        "sealeap-geo-podcast"
+      ]
+    },
+    {
+      "id": "R-TH",
+      "url": "https://about.fb.com/news/2025/03/new-threads-features-more-personalized-experience-you-control/",
+      "title": "Meta Threads 主题与分发",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "核对主题入口及跨应用推荐的实际来源，避免将不同分发位置合并成搜索曝光。",
+      "used_by": [
+        "sealeap-geo-threads"
+      ]
+    },
+    {
+      "id": "R-WA",
+      "url": "https://about.fb.com/news/2023/09/whatsapp-channels-global-launch/",
+      "title": "Meta WhatsApp 频道说明",
+      "read_scope": "平台公开产品介绍",
+      "checked_at": "2026-12-29",
+      "scope": "区分频道目录、更新与转发链接。私人聊天不作为公开检索样本。",
+      "used_by": [
+        "sealeap-geo-whatsapp"
+      ]
+    },
+    {
+      "id": "R-LIVE",
+      "url": "https://support.google.com/websearch/answer/16329036?hl=en",
+      "title": "Google Search Live",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "记录语音来回问答和摄像头上下文，区分可听到的信息与屏幕可见链接。",
+      "used_by": [
+        "sealeap-geo-camera",
+        "sealeap-geo-meta-ai",
+        "sealeap-geo-voice"
+      ]
+    },
+    {
+      "id": "R-LENS",
+      "url": "https://support.google.com/websearch/answer/1325808?hl=en",
+      "title": "Google Lens 以图搜索",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "可以对图像或具体物体发起检索。裁切、对象选择与附加文本会改变问题范围。",
+      "used_by": [
+        "sealeap-geo-camera",
+        "sealeap-geo-image-answer"
+      ]
+    },
+    {
+      "id": "R-SIRI",
+      "url": "https://developer.apple.com/documentation/appintents/apple-intelligence-and-siri-ai",
+      "title": "Apple Intelligence 与 Siri",
+      "read_scope": "官方页面可见索引段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查 Spotlight 可发现的应用实体与相关动作。设备内数据不应作为公开网页被引用的证据。",
+      "used_by": [
+        "sealeap-geo-device-assistant"
+      ]
+    },
+    {
+      "id": "R-SH",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/2c984ad6a21a8c5901a258c51c284b1a",
+      "title": "上海市商业营销类 GEO 经营活动合规指引（2026 版）",
+      "read_scope": "上海地方指引正文相关条款",
+      "checked_at": "2026-12-29",
+      "scope": "上海市市场监管局 2026 年 12 月发布。第八、九条涉及内容真实性、虚假评价与服务验收等。仅作上海相关业务初筛，具体适用请当地专业人员核实。",
+      "used_by": [
+        "sealeap-geo-case-study",
+        "sealeap-geo-certification",
+        "sealeap-geo-douyin-claims",
+        "sealeap-geo-editorial-safety",
+        "sealeap-geo-method-note",
+        "sealeap-geo-publish-check",
+        "sealeap-geo-reddit-community",
+        "sealeap-geo-review-summary",
+        "sealeap-geo-social-reuse",
+        "sealeap-geo-vendor-audit",
+        "sealeap-geo-zhihu"
+      ]
+    },
+    {
+      "id": "R-BAIDU",
+      "url": "https://ziyuan.baidu.com/college/articleinfo?id=3152",
+      "title": "百度搜索结果基础展现",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "标题、摘要、配图与来源分别核对。公开课为历史指导，实际展示需按当前终端观察。",
+      "used_by": [
+        "sealeap-geo-baidu-search"
+      ]
+    },
+    {
+      "id": "R-BIL",
+      "url": "https://www.bilibili.com/opus/1208869908996161576",
+      "title": "哔哩哔哩平台视频内容标注公告",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "投稿时按当前要求选择适合的创作声明。内容分类与搜索匹配度分别处理。",
+      "used_by": [
+        "sealeap-geo-bilibili"
+      ]
+    },
+    {
+      "id": "R-BWEB",
+      "url": "https://www2.bing.com/webmasters/help/Webmaster-Guidelines-30fba23a",
+      "title": "Bing 网站管理员指南",
+      "read_scope": "官方页面可见索引段落",
+      "checked_at": "2026-12-29",
+      "scope": "检查可发现链接、站点地图与正文信息。索引和在生成式回答中成为来源分别观察。",
+      "used_by": [
+        "sealeap-geo-bing-source"
+      ]
+    },
+    {
+      "id": "R-BAI",
+      "url": "https://cloud.baidu.com/doc/qianfan-api/s/Jmwbl4qxs",
+      "title": "百度千帆 AI 搜索接口",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "检索接口可返回网页摘要和网址等结果。候选列表不能代替消费端答案的引用证据。",
+      "used_by": [
+        "sealeap-geo-baidu-search"
+      ]
+    },
+    {
+      "id": "R-METAAI",
+      "url": "https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/",
+      "title": "Meta AI 应用介绍",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "设备、应用入口、语音和个性化上下文影响可比性。产品发布介绍不证明所在地区或账号可用。",
+      "used_by": [
+        "sealeap-geo-meta-ai"
+      ]
+    },
+    {
+      "id": "R-DYS",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/search-management/item-search",
+      "title": "抖音开放平台搜索能力说明",
+      "read_scope": "官方正文相关段落",
+      "checked_at": "2026-12-29",
+      "scope": "开发者服务有对应的权限、展示和使用范围，不等于创作者后台的完整搜索流量，也不能推导排序权重。",
+      "used_by": [
+        "sealeap-geo-douyin"
+      ]
+    }
+  ]
+}

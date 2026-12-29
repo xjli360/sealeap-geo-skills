@@ -1,0 +1,4 @@
+interface:
+  display_name: "撤下错误或敏感来源"
+  short_description: "撤下错误或敏感来源，核对移除回执、复核结果、未决并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-withdrawal 处理这个问题。敏感说明已下线，如何复核 AI 回答还会不会显示？按已有资料给出依据和仍需核实的条件。"

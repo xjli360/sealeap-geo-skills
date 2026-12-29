@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brave 问答与传统结果对照"
+  short_description: "Brave 问答与传统结果对照，核对对话来源、新增事实、缺口"
+  default_prompt: "请用 $sealeap-geo-brave-answers 处理这个问题。Brave 结果页有我们，为什么 Ask Brave 没有？按已有资料给出依据和仍需核实的条件。"

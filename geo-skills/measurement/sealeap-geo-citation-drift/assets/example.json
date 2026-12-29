@@ -1,0 +1,31 @@
+{
+  "before": "W1",
+  "after": "W2",
+  "pairs": [
+    {
+      "question": "q1",
+      "old": [
+        "a",
+        "b",
+        "a"
+      ],
+      "new": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "question": "q2",
+      "old": [],
+      "new": []
+    },
+    {
+      "question": "q3",
+      "old": null,
+      "new": [
+        "p"
+      ]
+    }
+  ]
+}

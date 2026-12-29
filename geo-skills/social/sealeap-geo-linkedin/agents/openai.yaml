@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkedIn 文章与品牌声明"
+  short_description: "LinkedIn 文章与品牌声明，核对引用对象、承诺边界、正式依据"
+  default_prompt: "请用 $sealeap-geo-linkedin 处理这个问题。AI 把员工观点写成公司正式承诺，怎样追溯？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google AI Overviews 出现与引用"
+  short_description: "Google AI Overviews 出现与引用，核对链接位置、自有引用、未知原因"
+  default_prompt: "请用 $sealeap-geo-google-ai-overviews 处理这个问题。有些查询没有 AI 摘要，算丢失引用吗？按已有资料给出依据和仍需核实的条件。"

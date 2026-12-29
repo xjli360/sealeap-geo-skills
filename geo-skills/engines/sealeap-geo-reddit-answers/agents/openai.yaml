@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit AI 搜索与原帖核查"
+  short_description: "Reddit AI 搜索与原帖核查，核对条件、反例、可复核性"
+  default_prompt: "请用 $sealeap-geo-reddit-answers 处理这个问题。Reddit 生成的总结代表社区共识吗？按已有资料给出依据和仍需核实的条件。"

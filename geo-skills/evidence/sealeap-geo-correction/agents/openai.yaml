@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 错误陈述的修复路径"
+  short_description: "AI 错误陈述的修复路径，核对草稿、提交状态、复测"
+  default_prompt: "请用 $sealeap-geo-correction 处理这个问题。AI 说我们已经停业，怎样准备更正材料？按已有资料给出依据和仍需核实的条件。"

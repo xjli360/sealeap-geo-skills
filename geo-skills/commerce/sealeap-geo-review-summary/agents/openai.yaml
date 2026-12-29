@@ -1,0 +1,4 @@
+interface:
+  display_name: "评论摘要与负例复核"
+  short_description: "评论摘要与负例复核，核对未提及、条件、建议措辞并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-review-summary 处理这个问题。AI 总结“大家都认为静音”，能用在商品页吗？按已有资料给出依据和仍需核实的条件。"

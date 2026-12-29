@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音 GEO 教程的主张核验"
+  short_description: "抖音 GEO 教程的主张核验，核对对照设置、证据要求、采纳范围"
+  default_prompt: "请用 $sealeap-geo-douyin-claims 处理这个问题。抖音高赞教程说某种写法能让 AI 优先推荐，怎么验证？按已有资料给出依据和仍需核实的条件。"

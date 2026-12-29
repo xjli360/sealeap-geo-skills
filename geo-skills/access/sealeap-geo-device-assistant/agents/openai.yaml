@@ -1,0 +1,4 @@
+interface:
+  display_name: "Siri、Spotlight 与设备内内容"
+  short_description: "Siri、Spotlight 与设备内内容，核对访问条件、公开对应页、可计范围"
+  default_prompt: "请用 $sealeap-geo-device-assistant 处理这个问题。系统助手找到一份文档，这算品牌在公网被 AI 找到吗？按已有资料给出依据和仍需核实的条件。"

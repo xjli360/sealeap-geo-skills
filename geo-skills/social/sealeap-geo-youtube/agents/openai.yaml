@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube 章节与时间戳引用"
+  short_description: "YouTube 章节与时间戳引用，核对核读方式、直接证据、后续更正"
+  default_prompt: "请用 $sealeap-geo-youtube 处理这个问题。AI 给了一个 YouTube 链接，如何查到支持结论的具体画面？按已有资料给出依据和仍需核实的条件。"

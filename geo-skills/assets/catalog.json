@@ -1,0 +1,3602 @@
+{
+  "schema_version": 1,
+  "collection": "sealeap-geo-skills",
+  "edition": "2026-12-29",
+  "groups": {
+    "measurement": "测量与经营归因",
+    "engines": "AI 搜索产品",
+    "evidence": "信源与内容",
+    "commerce": "商品与交易",
+    "social": "社媒与内容渠道",
+    "access": "抓取与设备"
+  },
+  "skills": [
+    {
+      "name": "sealeap-geo-baseline",
+      "title": "AI 可见度基线审计",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-baseline",
+      "question": "第一次做 GEO，怎样判断现在的问题在哪？",
+      "inputs": "品牌及别称、市场、决策场景、公开事实页、问答样本",
+      "columns": [
+        "阶段",
+        "问题编号",
+        "提及",
+        "引用",
+        "错项",
+        "优先动作"
+      ],
+      "mode": "overview",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-CHAT"
+      ],
+      "sources": [
+        "E01",
+        "E04"
+      ],
+      "studies": [
+        "P01"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-prompt-bank",
+      "title": "真实问题库与抽样",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-prompt-bank",
+      "question": "怎样把客服、站内搜索和社区讨论变成可重复的测试题？",
+      "inputs": "脱敏原问题、来源、出现频次、市场、购买阶段、采样预算",
+      "columns": [
+        "题号",
+        "原意",
+        "约束",
+        "阶段",
+        "来源层",
+        "版本"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-HELP"
+      ],
+      "sources": [
+        "E27"
+      ],
+      "studies": [
+        "P03"
+      ],
+      "leads": [
+        "L01"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-brand-blind",
+      "title": "品牌提示偏差测试",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-brand-blind",
+      "question": "问句已经写了品牌，回答提到它能算自然发现吗？",
+      "inputs": "品牌词表、品类要求、原题、回答全文、会话历史",
+      "columns": [
+        "题对",
+        "提示位置",
+        "自主新增",
+        "复述",
+        "对照表现"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CHAT",
+        "R-CJ"
+      ],
+      "sources": [
+        "E04"
+      ],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-run-design",
+      "title": "重复采样与运行条件",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-run-design",
+      "question": "同一句话每次答案不同，如何设计复测？",
+      "inputs": "固定问题、入口、版本、语言、位置、会话状态、可用次数",
+      "columns": [
+        "条件组",
+        "题号",
+        "轮次",
+        "原尝试",
+        "结果状态",
+        "偏差"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CHAT",
+        "R-CJ"
+      ],
+      "sources": [
+        "E05"
+      ],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-visibility",
+      "title": "品牌提及与自有来源引用率",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-visibility",
+      "question": "如何从多次回答里算出不重复的品牌提及率和官网引用率？",
+      "inputs": "每次请求唯一号、题号、引擎与设备、是否有效、已判定提及与官网引用、可观察状态",
+      "columns": [
+        "条件组",
+        "总尝试",
+        "有效回答",
+        "提及率",
+        "官网引用率",
+        "同时出现"
+      ],
+      "mode": "task",
+      "tools": [
+        "scripts/analyze.py"
+      ],
+      "rule_checks": [
+        "R-AI",
+        "R-CHAT"
+      ],
+      "sources": [
+        "E01",
+        "E04"
+      ],
+      "studies": [],
+      "leads": [
+        "L10"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-entity-match",
+      "title": "同名品牌与别称匹配",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-entity-match",
+      "question": "品牌名也是常用词，如何剔除误报？",
+      "inputs": "品牌别名、排除词、官网域名、所属行业、原句与链接",
+      "columns": [
+        "文本片段",
+        "候选主体",
+        "支持特征",
+        "排除特征",
+        "判定"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ORG",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [
+        "P04"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-recommendation",
+      "title": "推荐、否定与中性提及",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-recommendation",
+      "question": "AI 点名了我们，究竟是建议购买还是提醒避开？",
+      "inputs": "完整问答、候选列表、预算与用途、目标品牌",
+      "columns": [
+        "对象",
+        "原意",
+        "立场",
+        "限制条件",
+        "是否满足需求"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CHAT",
+        "R-HELP"
+      ],
+      "sources": [
+        "E01"
+      ],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-competitive-share",
+      "title": "竞品共现与份额口径",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-competitive-share",
+      "question": "一条回答提到多家，怎样算竞品份额？",
+      "inputs": "同批有效回答、固定竞品名册、匹配记录、未命名候选",
+      "columns": [
+        "候选集合",
+        "覆盖率",
+        "与回答的配对数",
+        "份额",
+        "未归类"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BC",
+        "R-CHAT"
+      ],
+      "sources": [
+        "E04",
+        "E27"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-citation-domains",
+      "title": "引用域名与来源集中度",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-citation-domains",
+      "question": "引用数很多，究竟有多少独立信息来源？",
+      "inputs": "答案编号、原链、最终链接、出版主体、原创或转载标记",
+      "columns": [
+        "回答",
+        "目标网址",
+        "域名",
+        "发布主体",
+        "上游",
+        "去重原因"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DUP",
+        "R-CAN"
+      ],
+      "sources": [],
+      "studies": [
+        "P02",
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-citation-drift",
+      "title": "跨期引用稳定性",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-citation-drift",
+      "question": "引用换了链接，是来源丢失还是页面迁移？",
+      "inputs": "两期同题回答、可见来源列表、重定向链、采样条件",
+      "columns": [
+        "题号",
+        "保留",
+        "新增",
+        "消失",
+        "集合重合度",
+        "迁移依据"
+      ],
+      "mode": "task",
+      "tools": [
+        "scripts/analyze.py"
+      ],
+      "rule_checks": [
+        "R-REDIR",
+        "R-CAN"
+      ],
+      "sources": [
+        "E05"
+      ],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-claim-support",
+      "title": "逐条主张与引用支持度",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-claim-support",
+      "question": "回答有脚注，怎样确认脚注真的支持结论？",
+      "inputs": "答案句段、脚注落点、引用原文片段、有效期、可核查主张清单",
+      "columns": [
+        "主张号",
+        "来源号",
+        "关系",
+        "缺失条件",
+        "覆盖结论"
+      ],
+      "mode": "task",
+      "tools": [
+        "scripts/analyze.py"
+      ],
+      "rule_checks": [
+        "R-AI",
+        "R-GEM"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-source-ownership",
+      "title": "自有、经销与独立信源归属",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-source-ownership",
+      "question": "品牌出现了，引用的是谁的页面？",
+      "inputs": "品牌站点清单、授权店、社媒账号、引用网址、赞助关系",
+      "columns": [
+        "网址",
+        "托管平台",
+        "发布主体",
+        "控制权",
+        "商业关系",
+        "归属"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ORG",
+        "R-UCI"
+      ],
+      "sources": [
+        "E26",
+        "E30"
+      ],
+      "studies": [
+        "P04"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-referrals",
+      "title": "AI 引荐会话识别",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-referrals",
+      "question": "分析后台怎样识别真正从 AI 链接进入的会话？",
+      "inputs": "会话来源与媒介、引荐主机、活动标记、落地页、跳转测试",
+      "columns": [
+        "会话来源",
+        "识别依据",
+        "落地页",
+        "冲突",
+        "归类"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-UTM",
+        "R-GA",
+        "R-GAI"
+      ],
+      "sources": [
+        "E03"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-assisted-sales",
+      "title": "AI 辅助订单与末次来源",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-assisted-sales",
+      "question": "AI 参与了决策，订单后来经邮件成交怎么记？",
+      "inputs": "授权脱敏路径、订单号、退款、归因模型、回看窗、币种",
+      "columns": [
+        "订单",
+        "前序渠道",
+        "末次渠道",
+        "净收入",
+        "辅助标记"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ATTR",
+        "R-GA"
+      ],
+      "sources": [
+        "E03"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-prompt-weights",
+      "title": "问题权重与样本偏斜",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-prompt-weights",
+      "question": "品牌题跑得多，怎么防止总分被抬高？",
+      "inputs": "意图层、抽样次数、权重依据、分层有效样本、未知数",
+      "columns": [
+        "意图",
+        "权重来源",
+        "可观察数",
+        "分层率",
+        "加权贡献"
+      ],
+      "mode": "task",
+      "tools": [
+        "scripts/analyze.py"
+      ],
+      "rule_checks": [
+        "R-AI",
+        "R-THIRD"
+      ],
+      "sources": [
+        "E27"
+      ],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-paired-lift",
+      "title": "内容改版前后配对评估",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-paired-lift",
+      "question": "换了证据页后引用变多，能归功于改版吗？",
+      "inputs": "改版组、未改对照、前后同题样本、版本与促销日志",
+      "columns": [
+        "组别",
+        "前值",
+        "后值",
+        "差值",
+        "对照调整",
+        "干扰"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-GA"
+      ],
+      "sources": [
+        "E28"
+      ],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-zero-click",
+      "title": "有引用无点击的分层诊断",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-zero-click",
+      "question": "曝光提高、流量没涨，应先查哪一步？",
+      "inputs": "同源曝光和点击、引荐会话、问题类型、链接展示、设备",
+      "columns": [
+        "入口",
+        "可见链接",
+        "可比点击率",
+        "到站差额",
+        "排查方向"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEN",
+        "R-GA"
+      ],
+      "sources": [
+        "E28"
+      ],
+      "studies": [
+        "P05"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-vendor-audit",
+      "title": "GEO 服务商报表验收",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-vendor-audit",
+      "question": "供应商说引用率九成，验收前要拿什么证据？",
+      "inputs": "服务范围、计费方式、题库版本、抽样时间、失败日志、来源与修改记录",
+      "columns": [
+        "约定指标",
+        "复算结果",
+        "抽查证据",
+        "争议",
+        "验收建议"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SH",
+        "R-THIRD",
+        "R-SPAM"
+      ],
+      "sources": [
+        "E27"
+      ],
+      "studies": [],
+      "leads": [
+        "L07"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-anomaly",
+      "title": "AI 引用突降排查",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-anomaly",
+      "question": "昨天还被引用，今天全没了，如何定位？",
+      "inputs": "历史题组、变更时间、来源可见性、对照品牌、抓取与页面日志",
+      "columns": [
+        "异常时段",
+        "对照",
+        "域名",
+        "来源可读性",
+        "最早差异",
+        "恢复条件"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BING",
+        "R-GEN",
+        "R-OPEN"
+      ],
+      "sources": [],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-executive-review",
+      "title": "GEO 月度经营复盘",
+      "group": "measurement",
+      "path": "measurement/sealeap-geo-executive-review",
+      "question": "怎样把引擎观察、站内访问和经营结果放进一页月报？",
+      "inputs": "两期固定样本、站长报告、分析会话、已核订单、行动记录",
+      "columns": [
+        "层级",
+        "本期与基期",
+        "样本量",
+        "可信范围",
+        "行动",
+        "复测日期"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEN",
+        "R-BC",
+        "R-ATTR"
+      ],
+      "sources": [
+        "E04",
+        "E27"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-chatgpt-search",
+      "title": "ChatGPT 联网答案溯源",
+      "group": "engines",
+      "path": "engines/sealeap-geo-chatgpt-search",
+      "question": "ChatGPT 搜索里有品牌却找不到我们的网站，引用了什么？",
+      "inputs": "完整提问、搜索状态、来源抽屉、内联脚注、官网范围",
+      "columns": [
+        "题号",
+        "联网证据",
+        "主张",
+        "脚注目标",
+        "归属",
+        "缺口"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CHAT",
+        "R-OPEN"
+      ],
+      "sources": [
+        "E06"
+      ],
+      "studies": [],
+      "leads": [
+        "L10"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-chatgpt-context",
+      "title": "ChatGPT 位置与个性化对照",
+      "group": "engines",
+      "path": "engines/sealeap-geo-chatgpt-context",
+      "question": "同一问题在我的账号和访客窗口为什么推荐不同品牌？",
+      "inputs": "市场、位置精度、语言、历史上下文、搜索设置、答案",
+      "columns": [
+        "条件对",
+        "固定项",
+        "变化项",
+        "新增候选",
+        "解释限制"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CHAT",
+        "R-CJ"
+      ],
+      "sources": [],
+      "studies": [
+        "P03"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-chatgpt-shopping",
+      "title": "ChatGPT 购物结果验收",
+      "group": "engines",
+      "path": "engines/sealeap-geo-chatgpt-shopping",
+      "question": "搜索能找到商品，点进商家后为什么不一样？",
+      "inputs": "意图问法、商品卡、所选商家、规格与地区、落地详情",
+      "columns": [
+        "商品卡",
+        "商家",
+        "卡片选项",
+        "落地选项",
+        "差异",
+        "复查"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SHOP",
+        "R-SCHAT",
+        "R-LAND"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-google-ai-overviews",
+      "title": "Google AI Overviews 出现与引用",
+      "group": "engines",
+      "path": "engines/sealeap-geo-google-ai-overviews",
+      "question": "有些查询没有 AI 摘要，算丢失引用吗？",
+      "inputs": "查询字面、地区、搜索结果截图、展开前后链接、时间",
+      "columns": [
+        "查询",
+        "触发",
+        "链接位置",
+        "自有引用",
+        "未知原因"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-GEN"
+      ],
+      "sources": [
+        "E09"
+      ],
+      "studies": [
+        "P05"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-google-ai-mode",
+      "title": "Google AI Mode 追问路径",
+      "group": "engines",
+      "path": "engines/sealeap-geo-google-ai-mode",
+      "question": "从宽泛搜索到追问，官网在哪一轮进入 AI Mode？",
+      "inputs": "初始意图、完整轮次、每轮新增条件、可见来源",
+      "columns": [
+        "会话",
+        "轮次",
+        "继承条件",
+        "新增来源",
+        "独立复测"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-GEN"
+      ],
+      "sources": [
+        "E05"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-google-gen-report",
+      "title": "Search Console 生成式 AI 报表核对",
+      "group": "engines",
+      "path": "engines/sealeap-geo-google-gen-report",
+      "question": "生成式 AI 报表里页面展示相加为何高于站点总数？",
+      "inputs": "属性类型、日期、搜索或 Discover 报告、页面过滤器、图表和表格导出",
+      "columns": [
+        "属性",
+        "报告",
+        "筛选",
+        "聚合层",
+        "点击",
+        "展示",
+        "CTR"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEN",
+        "R-GAI",
+        "R-CTR"
+      ],
+      "sources": [
+        "E09"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-gemini-sources",
+      "title": "Gemini 相关链接与私人来源",
+      "group": "engines",
+      "path": "engines/sealeap-geo-gemini-sources",
+      "question": "Gemini 答复带链接，哪些可作为公开引用？",
+      "inputs": "答案、Sources 面板、文件或工作区连接状态、可公开证据",
+      "columns": [
+        "来源位置",
+        "来源类型",
+        "对应句",
+        "外部可核性",
+        "处理"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEM",
+        "R-CTRL"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bing-ai-performance",
+      "title": "Bing AI Performance 引用诊断",
+      "group": "engines",
+      "path": "engines/sealeap-geo-bing-ai-performance",
+      "question": "Bing 站长工具的引用数能换算成 Copilot 用户数吗？",
+      "inputs": "验证站点、报告日期、可用体验、检索用语、被引页面、导出定义",
+      "columns": [
+        "站点",
+        "窗口",
+        "覆盖产品",
+        "引用量",
+        "被引页",
+        "待改善主题"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BING",
+        "R-BC"
+      ],
+      "sources": [
+        "E04"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bing-citation-share",
+      "title": "Bing 单查询引用份额复算",
+      "group": "engines",
+      "path": "engines/sealeap-geo-bing-citation-share",
+      "question": "两个检索词的 Citation Share 可以直接取平均吗？",
+      "inputs": "同站同窗检索用语、站点引用、全站点引用、平台份额精度",
+      "columns": [
+        "检索用语",
+        "本站引用",
+        "全部引用",
+        "原生份额",
+        "自算汇总"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BC",
+        "R-BING"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-copilot-boundary",
+      "title": "Microsoft Copilot 工作与网页来源",
+      "group": "engines",
+      "path": "engines/sealeap-geo-copilot-boundary",
+      "question": "Copilot 能答出内部资料，外部客户也能搜到吗？",
+      "inputs": "产品版本、组织上下文、工作或网页模式、引用类型、公开网址",
+      "columns": [
+        "产品",
+        "模式",
+        "来源类别",
+        "对外证据",
+        "复测结果"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-COP",
+        "R-BING"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-perplexity-sources",
+      "title": "Perplexity 多来源核对",
+      "group": "engines",
+      "path": "engines/sealeap-geo-perplexity-sources",
+      "question": "Perplexity 列了六条来源，为何结论仍可能有误？",
+      "inputs": "问题、来源卡、正文编号引用、最终网址、页面版本",
+      "columns": [
+        "主张",
+        "编号",
+        "目标页",
+        "同源组",
+        "独立支持数"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-PP",
+        "R-DUP"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-claude-search",
+      "title": "Claude 联网与指定网址对照",
+      "group": "engines",
+      "path": "engines/sealeap-geo-claude-search",
+      "question": "给 Claude 链接能读到，为什么自然提问未引用？",
+      "inputs": "联网工具可用性、未提示网址的原问、指定网址的对照问、来源列表",
+      "columns": [
+        "提示模式",
+        "工具事件",
+        "读取状态",
+        "自然命中",
+        "证据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CLW",
+        "R-CLA"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-grok-x",
+      "title": "Grok 对公开 X 帖和网页的使用",
+      "group": "engines",
+      "path": "engines/sealeap-geo-grok-x",
+      "question": "Grok 回答引用了旧帖，怎样追到原始说明？",
+      "inputs": "问题时点、引用链接、帖文链、网页公告、后续更正",
+      "columns": [
+        "时间",
+        "来源类型",
+        "首发链",
+        "更正版本",
+        "适用结论"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GROK",
+        "R-X"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-brave-answers",
+      "title": "Brave 问答与传统结果对照",
+      "group": "engines",
+      "path": "engines/sealeap-geo-brave-answers",
+      "question": "Brave 结果页有我们，为什么 Ask Brave 没有？",
+      "inputs": "相同查询、地区、普通结果、问答来源、追问轨迹",
+      "columns": [
+        "查询",
+        "普通结果",
+        "对话来源",
+        "新增事实",
+        "缺口"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BRAVE",
+        "R-CAN"
+      ],
+      "sources": [
+        "E06"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-deepseek-web",
+      "title": "DeepSeek 联网检索与读链",
+      "group": "engines",
+      "path": "engines/sealeap-geo-deepseek-web",
+      "question": "DeepSeek 能读取商品网址，能证明它主动搜索到了吗？",
+      "inputs": "产品入口、请求类型、模型、思考设置、脱敏工具事件、引用",
+      "columns": [
+        "入口",
+        "思考设置",
+        "工具声明",
+        "搜索事件",
+        "读链",
+        "引用"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DS"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [
+        "L04"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-doubao-web",
+      "title": "豆包与火山方舟检索核查",
+      "group": "engines",
+      "path": "engines/sealeap-geo-doubao-web",
+      "question": "豆包客户端与方舟的搜索答案可以合成一份排名吗？",
+      "inputs": "客户端版本、方舟接口配置、可见搜索词或调用次数、答案与地区",
+      "columns": [
+        "产品",
+        "工具",
+        "检索次数",
+        "载体",
+        "引用对象",
+        "差异"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DB",
+        "R-DY"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L04"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-yuanbao-weixin",
+      "title": "腾讯元宝与微信来源边界",
+      "group": "engines",
+      "path": "engines/sealeap-geo-yuanbao-weixin",
+      "question": "元宝、微信搜一搜和云端搜索对公众号的覆盖相同吗？",
+      "inputs": "实际产品名、客户端或云端、账号地区、引用卡、可公开文章标识",
+      "columns": [
+        "产品",
+        "入口",
+        "文章卡",
+        "正文可见",
+        "来源关系",
+        "范围"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-WX",
+        "R-YB"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L04"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-qwen-search",
+      "title": "千问联网配置与返回核验",
+      "group": "engines",
+      "path": "engines/sealeap-geo-qwen-search",
+      "question": "千问已经打开搜索，为什么没有可用的引用记录？",
+      "inputs": "百炼请求协议、模型版本、联网选项、工具调用及返回字段",
+      "columns": [
+        "协议",
+        "启用参数",
+        "执行证据",
+        "结果字段",
+        "引用映射"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-QW"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-kimi-search",
+      "title": "Kimi 搜索接口与深度研究对账",
+      "group": "engines",
+      "path": "engines/sealeap-geo-kimi-search",
+      "question": "Kimi 的检索列表和报告参考文献数不一样怎么办？",
+      "inputs": "搜索任务、入口、查询条件、返回候选、报告脚注、成本记录",
+      "columns": [
+        "模式",
+        "查询条件",
+        "候选数",
+        "引用数",
+        "通过数",
+        "费用口径"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-KIMI"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-reddit-answers",
+      "title": "Reddit AI 搜索与原帖核查",
+      "group": "engines",
+      "path": "engines/sealeap-geo-reddit-answers",
+      "question": "Reddit 生成的总结代表社区共识吗？",
+      "inputs": "搜索语种、摘要、关联帖子与评论树、帖子时间、产品版本",
+      "columns": [
+        "摘要观点",
+        "原帖或回复",
+        "条件",
+        "反例",
+        "可复核性"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-RAI",
+        "R-RDT"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-baidu-search",
+      "title": "百度千帆检索候选与答案",
+      "group": "engines",
+      "path": "engines/sealeap-geo-baidu-search",
+      "question": "千帆 API 第一条结果就是品牌官网，能算 AI 推荐吗？",
+      "inputs": "查询请求范围、实际接口、返回网址与摘要、独立答案及引用标识",
+      "columns": [
+        "入口",
+        "候选位置",
+        "摘要事实",
+        "实际引用",
+        "推荐方向",
+        "未验证项"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BAI",
+        "R-BAIDU"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-meta-ai",
+      "title": "Meta AI 跨应用与眼镜问答",
+      "group": "engines",
+      "path": "engines/sealeap-geo-meta-ai",
+      "question": "Meta AI 语音结果和网页版差别很大，怎样做可复核的对比？",
+      "inputs": "已开放的产品与设备、地区语言、输入形式、上下文、可见链接",
+      "columns": [
+        "设备",
+        "模式",
+        "上下文",
+        "语音内容",
+        "可见来源",
+        "差异"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-METAAI",
+        "R-LIVE"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bing-source",
+      "title": "Bing 网页与 AI 检索资格",
+      "group": "engines",
+      "path": "engines/sealeap-geo-bing-source",
+      "question": "网页已被 Bing 收录，为什么生成式回答还是不引用？",
+      "inputs": "页面抓取状态、索引样本、普通搜索结果、AI 报表和来源片段",
+      "columns": [
+        "网址",
+        "发现与索引",
+        "对应事实",
+        "引文证据",
+        "替代解释",
+        "复验"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BWEB",
+        "R-BING",
+        "R-NOW"
+      ],
+      "sources": [
+        "E06"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-fact-ledger",
+      "title": "品牌事实台账",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-fact-ledger",
+      "question": "怎样整理一套可以对照 AI 回答的品牌事实？",
+      "inputs": "品牌主体、产品型号、市场、声明原文、公开凭证、版本负责人",
+      "columns": [
+        "事实编号",
+        "主体",
+        "谓词",
+        "取值",
+        "地区",
+        "有效期",
+        "证据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-ORG"
+      ],
+      "sources": [
+        "E02"
+      ],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-entity-profile",
+      "title": "品牌主体消歧页",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-entity-profile",
+      "question": "AI 总把公司、商标和系列当成同一个主体，官网要改哪里？",
+      "inputs": "注册主体公开名称、品牌别名、官网、产品线、可验证关系",
+      "columns": [
+        "实体",
+        "别名",
+        "关系类型",
+        "公开凭证",
+        "拟改位置"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ORG",
+        "R-SD"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L08"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-answer-block",
+      "title": "带条件的直接回答段落",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-answer-block",
+      "question": "如何把一篇长文改成读者能直接核实的短答案？",
+      "inputs": "真实问句、原文、事实凭证、例外和下一步",
+      "columns": [
+        "问句",
+        "直接结论",
+        "前提",
+        "例外",
+        "依据",
+        "下一步"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-HELP"
+      ],
+      "sources": [
+        "E02"
+      ],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-definition",
+      "title": "术语定义与反例",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-definition",
+      "question": "同一个行业术语被 AI 用错，如何写清边界？",
+      "inputs": "争议术语、业务语境、权威定义、近义概念、正反样例",
+      "columns": [
+        "术语",
+        "语境",
+        "判据",
+        "反例",
+        "未知条件"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-AI"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L08"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-comparison",
+      "title": "可核查的对比表",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-comparison",
+      "question": "怎样避免 AI 把竞品的参数错安到我们产品上？",
+      "inputs": "同市场同版本产品、测试条件、规格页、单位与缺失项",
+      "columns": [
+        "型号",
+        "指标",
+        "原值与单位",
+        "条件",
+        "换算值",
+        "出处"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-REVIEW",
+        "R-HELP"
+      ],
+      "sources": [
+        "E30"
+      ],
+      "studies": [
+        "P02"
+      ],
+      "leads": [
+        "L08"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-method-note",
+      "title": "原创测量与方法说明",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-method-note",
+      "question": "有一组实测数字，怎样发布才能让他人复查？",
+      "inputs": "样本来源、筛选和排除、测量工具、原始计数、误差、测试日",
+      "columns": [
+        "研究问题",
+        "抽样",
+        "条件",
+        "分母",
+        "统计量",
+        "局限"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-REVIEW",
+        "R-SH"
+      ],
+      "sources": [],
+      "studies": [
+        "P01"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-numbers",
+      "title": "百分比与单位校核",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-numbers",
+      "question": "回答引用报告中的增长率，怎样查分母和换算？",
+      "inputs": "原表、基准值、现值、时间、币种单位、题目中的比较词",
+      "columns": [
+        "指标",
+        "两期计数",
+        "单位",
+        "绝对差",
+        "相对差",
+        "修正文"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-CTR"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-version-control",
+      "title": "时效事实与旧版纠错",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-version-control",
+      "question": "AI 仍在引用过期政策，应该先改哪些页面？",
+      "inputs": "历史版本、公告日、生效日、适用市场、被引用的页面或 PDF",
+      "columns": [
+        "版本",
+        "生效范围",
+        "旧引用",
+        "现行依据",
+        "处理",
+        "复测"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DATE",
+        "R-DUP"
+      ],
+      "sources": [
+        "E05"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-conflict",
+      "title": "矛盾信源裁决",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-conflict",
+      "question": "官网、经销商和测评说法冲突，该保留哪个结论？",
+      "inputs": "冲突句段、签发主体、时间版本、适用地区、验证手段",
+      "columns": [
+        "冲突点",
+        "可比性",
+        "证据职责",
+        "采信范围",
+        "未决项"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-PRICE",
+        "R-REVIEW"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-original-source",
+      "title": "转载源头与独立佐证",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-original-source",
+      "question": "多篇报道都说同一件事，是否足以证明真实性？",
+      "inputs": "候选网页、署名和发布日、出站引用、独有数据与资助说明",
+      "columns": [
+        "页面",
+        "上游",
+        "关系",
+        "独有增量",
+        "独立证据数"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DUP",
+        "R-HELP"
+      ],
+      "sources": [
+        "E26"
+      ],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-case-study",
+      "title": "案例证据与结果边界",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-case-study",
+      "question": "客户案例怎样写才不会被概括成普遍效果？",
+      "inputs": "授权范围、时间段、基线、实施记录、同期变化、结果和反例",
+      "columns": [
+        "场景",
+        "动作",
+        "基线",
+        "现值",
+        "混杂项",
+        "可发布范围"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-SH"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-author-proof",
+      "title": "作者、测试者与利益披露",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-author-proof",
+      "question": "评测页如何表明谁实际测试过、谁提供了样品？",
+      "inputs": "作者公开署名、测试者、复核记录、样品来源、赞助或佣金约定",
+      "columns": [
+        "角色",
+        "贡献",
+        "公开证据",
+        "商业关系",
+        "披露稿"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ART",
+        "R-REVIEW",
+        "R-UCI"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-editorial-safety",
+      "title": "商业 GEO 稿件真实性审查",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-editorial-safety",
+      "question": "投放前怎样识别假榜单、伪专家和虚构引用？",
+      "inputs": "拟发布文本、署名权限、评价证据、委托关系、发布地区",
+      "columns": [
+        "声明",
+        "风险",
+        "证据",
+        "处置",
+        "替换稿",
+        "复核人角色"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SH",
+        "R-SPAM"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L07",
+        "L09"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-correction",
+      "title": "AI 错误陈述的修复路径",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-correction",
+      "question": "AI 说我们已经停业，怎样准备更正材料？",
+      "inputs": "错误问答时间、引用出处、主体信息、最新公开状态、变更权限",
+      "columns": [
+        "错误句意",
+        "路径",
+        "正确依据",
+        "草稿",
+        "提交状态",
+        "复测"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ORG",
+        "R-LOCAL",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L09"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-source-gap",
+      "title": "竞品被引页面差距",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-source-gap",
+      "question": "为什么同一个问题总引用竞品的页面？",
+      "inputs": "同题多轮来源、竞品公开页面、自有页面、可独立确认的资料",
+      "columns": [
+        "子问题",
+        "竞品证据类型",
+        "自有缺口",
+        "可补材料",
+        "复验"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-REVIEW"
+      ],
+      "sources": [
+        "E06"
+      ],
+      "studies": [
+        "P04"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-question-map",
+      "title": "复合问题与证据分工",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-question-map",
+      "question": "如何覆盖购买决策里的隐含追问，又避免批量造页？",
+      "inputs": "用户完整问题、约束和决策步骤、现有页面、原始事实",
+      "columns": [
+        "问题",
+        "必要条件",
+        "证据位置",
+        "整合方式",
+        "待证假设"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-SPAM"
+      ],
+      "sources": [
+        "E05"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bilingual-claims",
+      "title": "跨语言事实一致性",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-bilingual-claims",
+      "question": "英语版的技术承诺被中文 AI 翻译得更强怎么办？",
+      "inputs": "原文与目标语言、术语表、市场条款、对照答案、单位规则",
+      "columns": [
+        "事实号",
+        "原文约束",
+        "译文约束",
+        "市场差异",
+        "修订"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-REG",
+        "R-LOC",
+        "R-HELP"
+      ],
+      "sources": [
+        "E25"
+      ],
+      "studies": [],
+      "leads": [
+        "L03"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-chart-audit",
+      "title": "图表和截图的引用复核",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-chart-audit",
+      "question": "AI 从图表读出一个数字，怎样检查有无误读？",
+      "inputs": "原图、可核对的数据表、图例、坐标轴、裁剪版本、来源日期",
+      "columns": [
+        "系列",
+        "时间",
+        "轴与单位",
+        "原值或区间",
+        "回答值",
+        "纠正"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-IMG",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [
+        "P02"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-asset-format",
+      "title": "说明书、网页与 PDF 的版本统一",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-asset-format",
+      "question": "为什么 AI 引用的是多年前的 PDF，而非新网页？",
+      "inputs": "附件地址、页码、版本号、产品页、更新时间、公开权限",
+      "columns": [
+        "文件",
+        "版本",
+        "页码",
+        "对应网页",
+        "冲突事实",
+        "修复"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-PDF",
+        "R-META",
+        "R-DUP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-publish-check",
+      "title": "答案型内容发布前复核",
+      "group": "evidence",
+      "path": "evidence/sealeap-geo-publish-check",
+      "question": "一篇 GEO 草稿能否交给编辑发布？",
+      "inputs": "稿件、事实台账、目标问题、第三方材料许可、预览页",
+      "columns": [
+        "位置",
+        "读者任务",
+        "事实依据",
+        "缺口",
+        "处置",
+        "复验"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-AG",
+        "R-SH"
+      ],
+      "sources": [
+        "E02"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-shopping-journey",
+      "title": "对话购物全链路验收",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-shopping-journey",
+      "question": "AI 推荐我们的产品后，消费者真的能买到对应款吗？",
+      "inputs": "目标市场、购物需求、可售清单、商品卡与商家路径、购买限制",
+      "columns": [
+        "阶段",
+        "推荐对象",
+        "商家",
+        "选项",
+        "结果",
+        "下一证据"
+      ],
+      "mode": "overview",
+      "tools": [],
+      "rule_checks": [
+        "R-SHOP",
+        "R-LAND",
+        "R-SHOPIFY"
+      ],
+      "sources": [
+        "E19"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-shopify-channel",
+      "title": "Shopify AI 渠道准入与目录",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-shopify-channel",
+      "question": "网页能打开，店里的商品为何没进入 AI 销售渠道？",
+      "inputs": "店铺及市场、目标渠道、Catalog 状态、发布范围、商店政策、商品样本",
+      "columns": [
+        "商店",
+        "市场",
+        "渠道资格",
+        "商品资格",
+        "目录状态",
+        "排除项"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SHOPIFY",
+        "R-SCHAT"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-amazon-shopping",
+      "title": "Amazon 购物助手问答",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-amazon-shopping",
+      "question": "Amazon 购物助手把变体和评论混在一起，卖家先查哪里？",
+      "inputs": "站点、父子商品标识、用户场景、选中规格、详情页与回答",
+      "columns": [
+        "站点与子款",
+        "入口",
+        "问题",
+        "冲突属性",
+        "证据",
+        "处理路径"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AMZ",
+        "R-PRODVAR"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-variant-match",
+      "title": "AI 商品变体归并",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-variant-match",
+      "question": "AI 把不同颜色、容量或代际合成一个报价怎么办？",
+      "inputs": "商品组、SKU、GTIN 或其他确认标识、选项矩阵、回答链接",
+      "columns": [
+        "商品组",
+        "用户条件",
+        "候选子款",
+        "映射依据",
+        "可售性"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-FEED",
+        "R-PRODVAR",
+        "R-LAND"
+      ],
+      "sources": [
+        "E19"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-offer-parity",
+      "title": "AI 报价与库存三方对账",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-offer-parity",
+      "question": "怎样找到 AI 卡片、商品源和网页之间的第一处差异？",
+      "inputs": "SKU、市场、卖家、币种、含税口径、同窗三方价格库存、时间",
+      "columns": [
+        "身份键",
+        "源值",
+        "页面",
+        "卡片",
+        "差异位置",
+        "复查"
+      ],
+      "mode": "task",
+      "tools": [
+        "scripts/analyze.py"
+      ],
+      "rule_checks": [
+        "R-PRICE",
+        "R-LAND",
+        "R-FEED",
+        "R-SHOP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-promotion",
+      "title": "限时优惠和会员价说明",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-promotion",
+      "question": "AI 把新人优惠报成所有人都能享受的价格怎么办？",
+      "inputs": "标价、优惠类型、身份要求、门槛、叠加规则、时区与有效期",
+      "columns": [
+        "人群",
+        "门槛",
+        "时窗",
+        "基价",
+        "实付条件",
+        "纠错稿"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-PRICE",
+        "R-FEED",
+        "R-SHOP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-stock-window",
+      "title": "缺货、预售与到货承诺",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-stock-window",
+      "question": "AI 说现在有货，但官网其实在接受预订，怎么更正？",
+      "inputs": "变体、邮区、现货、预售日期、履约主体、商品源更新时间",
+      "columns": [
+        "款式",
+        "地区",
+        "库存状态",
+        "接单状态",
+        "发货日",
+        "到货依据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-FEED",
+        "R-MERCH",
+        "R-LAND"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-shipping",
+      "title": "配送范围与到手总额",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-shipping",
+      "question": "AI 回答包邮，为什么结算前仍需付运费？",
+      "inputs": "目的地区、件数、购物篮金额、服务档、免邮条件、附加费、税费",
+      "columns": [
+        "邮区层级",
+        "门槛基数",
+        "服务档",
+        "已知合计",
+        "缺项"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-LAND",
+        "R-MERCH",
+        "R-SHOP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-returns",
+      "title": "退换货问答条件",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-returns",
+      "question": "怎样让 AI 在回答退货期时保留例外？",
+      "inputs": "销售地、购买渠道、购买和签收时间、商品状态、现行退货条款",
+      "columns": [
+        "渠道",
+        "起算点",
+        "期限",
+        "状态条件",
+        "费用",
+        "依据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-MERCH",
+        "R-SHOPIFY",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-compatibility",
+      "title": "配件兼容性矩阵",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-compatibility",
+      "question": "接口形状一致是否就能推荐为兼容配件？",
+      "inputs": "主机代际、配件型号、物理接口、协议、版本和实测证据",
+      "columns": [
+        "设备",
+        "配件",
+        "连接",
+        "协议",
+        "特定功能",
+        "证据等级"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-PRODVAR",
+        "R-REVIEW"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bundle",
+      "title": "套装和配件清单",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-bundle",
+      "question": "用户以为包装里包括展示图里的所有东西，如何排查？",
+      "inputs": "套装标识、装箱单、主图、可选配件、详情页和回答",
+      "columns": [
+        "套装",
+        "组件",
+        "数量",
+        "随箱状态",
+        "图片差异",
+        "修改稿"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-FEED",
+        "R-LAND",
+        "R-IMG"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-sizing",
+      "title": "尺码与测量单位问答",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-sizing",
+      "question": "AI 推荐的尺码不合适，如何把人体尺寸和成品尺寸分开？",
+      "inputs": "市场尺码表、版型、测量位置、单位、用户偏好与容差",
+      "columns": [
+        "测量对象",
+        "量法",
+        "原数",
+        "换算值",
+        "候选码",
+        "不确定项"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-PRODVAR",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-substitutes",
+      "title": "缺货替代与硬性限制",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-substitutes",
+      "question": "助手推荐了替代品，怎样检查有没有漏掉必须条件？",
+      "inputs": "原款、用途、不可妥协条件、可调整偏好、候选与本地库存",
+      "columns": [
+        "候选",
+        "硬条件缺口",
+        "偏好得失",
+        "库存",
+        "推荐边界"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SHOP",
+        "R-REVIEW"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-review-summary",
+      "title": "评论摘要与负例复核",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-review-summary",
+      "question": "AI 总结“大家都认为静音”，能用在商品页吗？",
+      "inputs": "授权评论样本、变体、时间范围、筛选规则、原始摘要",
+      "columns": [
+        "属性",
+        "样本框",
+        "正反例",
+        "未提及",
+        "条件",
+        "建议措辞"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AMZ",
+        "R-RATING",
+        "R-SH"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-wholesale",
+      "title": "B2B 供应商入选证据",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-wholesale",
+      "question": "海外客户让 AI 找工厂时，哪些能力要有公开依据？",
+      "inputs": "目标采购要求、企业身份、产能口径、起订量、交期、可公开证明",
+      "columns": [
+        "采购要求",
+        "主体角色",
+        "证据类型",
+        "能力范围",
+        "待询价"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ORG",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L11"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-certification",
+      "title": "检测与资质陈述核查",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-certification",
+      "question": "AI 把某个部件的测试报告当成整机认证怎么办？",
+      "inputs": "证据编号的脱敏版本、签发主体、对象、范围、期限和市场",
+      "columns": [
+        "文件类型",
+        "覆盖对象",
+        "期限",
+        "可支持句",
+        "越界句",
+        "复核"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SH",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-store-location",
+      "title": "地图问答与多门店消歧",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-store-location",
+      "question": "AI 推荐了附近门店，却报出另一家店的营业时间怎么办？",
+      "inputs": "门店标识、城市、营业与特殊日期、服务项目、地图卡和官网",
+      "columns": [
+        "门店",
+        "地区",
+        "日期",
+        "助手说法",
+        "门店依据",
+        "纠错"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-BUS",
+        "R-LOCAL"
+      ],
+      "sources": [
+        "E11"
+      ],
+      "studies": [],
+      "leads": [
+        "L04"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-checkout-path",
+      "title": "代理结账与普通跳转识别",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-checkout-path",
+      "question": "进入聊天内购买入口就等于已启用代理结账吗？",
+      "inputs": "入口截图、市场、商店资格、购物车及最后可见步骤、授权范围",
+      "columns": [
+        "入口",
+        "路径类型",
+        "最后可验步骤",
+        "卖家",
+        "未决动作"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SCHAT",
+        "R-SHOPIFY",
+        "R-SHOP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-catalog-exclusion",
+      "title": "非公开商品分发复核",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-catalog-exclusion",
+      "question": "只在网页隐藏批发价，AI 还会展示吗？",
+      "inputs": "公开和受限商品清单、各分发源与规则、实际链接权限、已授权目录状态",
+      "columns": [
+        "字段",
+        "权限要求",
+        "分发路径",
+        "外显证据",
+        "处置",
+        "回读"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SHOPIFY",
+        "R-ROB",
+        "R-FEED"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-regional-fit",
+      "title": "跨境推荐的市场适配",
+      "group": "commerce",
+      "path": "commerce/sealeap-geo-regional-fit",
+      "question": "AI 把美国销售版本推荐给欧洲买家，怎样判断是否适用？",
+      "inputs": "购买国、销售渠道、地区型号、交付范围、语言与售后条款",
+      "columns": [
+        "购买国",
+        "推荐版本",
+        "本地版本",
+        "差异项",
+        "购买限制"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-REG",
+        "R-LAND",
+        "R-SHOP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-xiaohongshu",
+      "title": "小红书体验笔记的证据链",
+      "group": "social",
+      "path": "social/sealeap-geo-xiaohongshu",
+      "question": "小红书笔记里的体验结论被 AI 当成产品通用性能，怎样说明？",
+      "inputs": "笔记正文、图卡顺序、使用条件、商品款式、公开评论更正、回答片段",
+      "columns": [
+        "笔记位置",
+        "体验条件",
+        "客观事实",
+        "主观判断",
+        "被引载体",
+        "修订"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-XHS",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-wechat-article",
+      "title": "微信公众号原文与转载核验",
+      "group": "social",
+      "path": "social/sealeap-geo-wechat-article",
+      "question": "回答声称来自公众号，只找到转载文章怎么办？",
+      "inputs": "公众号名的公开标识、标题、发布时间、原文状态、转载页和回答链接",
+      "columns": [
+        "文章标识",
+        "原文可见性",
+        "转载关系",
+        "差异",
+        "引用归属"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-WX",
+        "R-YB",
+        "R-DUP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-douyin",
+      "title": "抖音口播、字幕与地点卡",
+      "group": "social",
+      "path": "social/sealeap-geo-douyin",
+      "question": "豆包提到了短视频里的门店活动，怎样核实来源？",
+      "inputs": "视频时码、可见字幕、地点卡、套餐说明、活动时段和回答来源",
+      "columns": [
+        "时码",
+        "话术",
+        "字幕",
+        "门店与套餐",
+        "引文证据",
+        "有效期"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DY",
+        "R-DB",
+        "R-DYS"
+      ],
+      "sources": [
+        "E30"
+      ],
+      "studies": [],
+      "leads": [
+        "L04"
+      ],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-tiktok",
+      "title": "TikTok 短视频问答来源",
+      "group": "social",
+      "path": "social/sealeap-geo-tiktok",
+      "question": "TikTok 里的操作步骤被助手引用时漏了关键条件，怎样修？",
+      "inputs": "目标语言、原片时码、贴文、字幕、置顶补充、引用目标",
+      "columns": [
+        "视频位置",
+        "原始条件",
+        "被省略步骤",
+        "链接范围",
+        "字幕修订"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-TT",
+        "R-SCP",
+        "R-VID"
+      ],
+      "sources": [
+        "E22"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-instagram",
+      "title": "Instagram 图组与 Reels 引用",
+      "group": "social",
+      "path": "social/sealeap-geo-instagram",
+      "question": "如何判断 AI 看到的是 Instagram 封面、正文还是转贴？",
+      "inputs": "公开范围、原帖媒体顺序、帖子说明、链接预览、引用页和同图副本",
+      "columns": [
+        "载体",
+        "页序或时码",
+        "限定语",
+        "可达范围",
+        "归属"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-IG",
+        "R-SCP",
+        "R-IMG"
+      ],
+      "sources": [
+        "E21"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-x-thread",
+      "title": "X 讨论串更正追踪",
+      "group": "social",
+      "path": "social/sealeap-geo-x-thread",
+      "question": "AI 引用了传播很广的第一条推文，后面的更正如何核查？",
+      "inputs": "原帖和引用帖、回复链、作者可公开身份、时间、回答中的链接",
+      "columns": [
+        "帖子位置",
+        "时点",
+        "声明状态",
+        "更正指向",
+        "回答偏差"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-X",
+        "R-GROK",
+        "R-DATE"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-reddit-community",
+      "title": "Reddit 社区意见转成验证题",
+      "group": "social",
+      "path": "social/sealeap-geo-reddit-community",
+      "question": "能从 Reddit 的吐槽提炼出可信的 AI 问题库吗？",
+      "inputs": "版块范围、帖子与回复上下文、型号、时间、社区规则",
+      "columns": [
+        "版块范围",
+        "症状",
+        "条件",
+        "相反意见",
+        "中性问法",
+        "待补凭证"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-RDT",
+        "R-RAI",
+        "R-SH"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L10"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-youtube",
+      "title": "YouTube 章节与时间戳引用",
+      "group": "social",
+      "path": "social/sealeap-geo-youtube",
+      "question": "AI 给了一个 YouTube 链接，如何查到支持结论的具体画面？",
+      "inputs": "公开视频链接、章节和时码、可用字幕、画面证据、描述区更新",
+      "columns": [
+        "章节",
+        "起止时间",
+        "核读方式",
+        "直接证据",
+        "后续更正"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-YT",
+        "R-VID"
+      ],
+      "sources": [
+        "E05",
+        "E17"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bilibili",
+      "title": "B 站分集教程与版本",
+      "group": "social",
+      "path": "social/sealeap-geo-bilibili",
+      "question": "AI 引用一套多集教程时怎样定位正确的软件版本？",
+      "inputs": "分集标题、更新时间、操作环境、时码、简介与作者勘误",
+      "columns": [
+        "分集",
+        "版本",
+        "步骤",
+        "时码",
+        "勘误",
+        "当前适用性"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-VID",
+        "R-DATE",
+        "R-HELP",
+        "R-BIL"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L05"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-zhihu",
+      "title": "知乎多回答与资历核对",
+      "group": "social",
+      "path": "social/sealeap-geo-zhihu",
+      "question": "同一问题下高赞回答互相矛盾，怎样供 AI 核查？",
+      "inputs": "问题限定、回答编辑日期、证据链接、声明角色、实际讨论条件",
+      "columns": [
+        "回答编号",
+        "适用条件",
+        "资历依据",
+        "证据族",
+        "分歧"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-DATE",
+        "R-SH"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [
+        "L09"
+      ],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-blog",
+      "title": "独立博客原始资料页",
+      "group": "social",
+      "path": "social/sealeap-geo-blog",
+      "question": "一篇博客被大量摘要转载，怎样让读者找到原始证据？",
+      "inputs": "原稿、发布时间、原始数据、更新日志、转载列表和现行链接",
+      "columns": [
+        "主张",
+        "原始材料",
+        "章节定位",
+        "版本",
+        "副本差异",
+        "修订"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-ART",
+        "R-DATE",
+        "R-DUP"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-linkedin",
+      "title": "LinkedIn 文章与品牌声明",
+      "group": "social",
+      "path": "social/sealeap-geo-linkedin",
+      "question": "AI 把员工观点写成公司正式承诺，怎样追溯？",
+      "inputs": "公司主页、员工文章、通讯期次、官方政策和回答来源",
+      "columns": [
+        "主体角色",
+        "内容类型",
+        "引用对象",
+        "承诺边界",
+        "正式依据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-LI",
+        "R-ORG"
+      ],
+      "sources": [
+        "E26"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-pinterest",
+      "title": "Pinterest 图片与商品出处",
+      "group": "social",
+      "path": "social/sealeap-geo-pinterest",
+      "question": "搜索答案出现了我们的图片，为什么链接指向别的商家？",
+      "inputs": "原图归属、Pin、画板、目标链接、商品型号、图片变体",
+      "columns": [
+        "图像版本",
+        "Pin 对象",
+        "出站页",
+        "商品身份",
+        "使用范围"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-PIN",
+        "R-IMG"
+      ],
+      "sources": [
+        "E24"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-threads",
+      "title": "Threads 话题与跨平台副本",
+      "group": "social",
+      "path": "social/sealeap-geo-threads",
+      "question": "同一话题在 Threads 和 Instagram 都出现，如何避免重复计证？",
+      "inputs": "主题标记、原帖、回复和跨应用展示、链接目标、公开范围",
+      "columns": [
+        "发布处",
+        "展示处",
+        "版本",
+        "回复增量",
+        "独立性"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-TH",
+        "R-IG",
+        "R-DUP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-facebook",
+      "title": "Facebook 公开讨论与群组边界",
+      "group": "social",
+      "path": "social/sealeap-geo-facebook",
+      "question": "品牌在群组反复被提到，可以算作公开 AI 信号吗？",
+      "inputs": "页面与群组可见性、公开贴文、品牌公告、获准的匿名汇总",
+      "columns": [
+        "范围",
+        "内容类型",
+        "公开性",
+        "事实依据",
+        "是否计入"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-IG",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-podcast",
+      "title": "播客观点与节目说明",
+      "group": "social",
+      "path": "social/sealeap-geo-podcast",
+      "question": "AI 将嘉宾口头预测当成已经发生的事实怎么办？",
+      "inputs": "节目、单集、时间戳、公开简介、录制和发布日期、后续勘误",
+      "columns": [
+        "单集",
+        "角色",
+        "时码",
+        "语气",
+        "当时状态",
+        "后续验证"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-POD",
+        "R-DATE",
+        "R-HELP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-whatsapp",
+      "title": "WhatsApp 频道转发的公开边界",
+      "group": "social",
+      "path": "social/sealeap-geo-whatsapp",
+      "question": "被截取转发的频道消息能作为 AI 引用的原始依据吗？",
+      "inputs": "自有公开频道更新、转发可见标识、正式公告、目标市场",
+      "columns": [
+        "内容类型",
+        "可见范围",
+        "原始更新",
+        "转述缺口",
+        "可用依据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-WA",
+        "R-DATE"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-livestream",
+      "title": "直播回放与限时话术",
+      "group": "social",
+      "path": "social/sealeap-geo-livestream",
+      "question": "直播里的限量承诺为什么会变成 AI 的长期报价？",
+      "inputs": "开播时间、时区、回放片段、限量条件、上架链接、现行价",
+      "columns": [
+        "场次",
+        "时码",
+        "限量门槛",
+        "有效窗口",
+        "当前状态",
+        "提示稿"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DY",
+        "R-TT",
+        "R-PRICE"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-social-reuse",
+      "title": "一份研究的多渠道改写",
+      "group": "social",
+      "path": "social/sealeap-geo-social-reuse",
+      "question": "同一研究要发公众号、短视频和博客，怎样防止结果失真？",
+      "inputs": "主报告、可公开数据、限制条件、目标渠道、授权形式",
+      "columns": [
+        "事实号",
+        "渠道",
+        "必须同现信息",
+        "稿件",
+        "遗漏风险",
+        "来源"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HELP",
+        "R-SH",
+        "R-DUP"
+      ],
+      "sources": [
+        "E26"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-channel-study",
+      "title": "多渠道新增引用验证",
+      "group": "social",
+      "path": "social/sealeap-geo-channel-study",
+      "question": "怎样判断新增引用与哪一批社媒内容有关？",
+      "inputs": "内容版本、各平台发布时间、可公开链接、问题样本、同期事件",
+      "columns": [
+        "版本",
+        "时点",
+        "可达",
+        "实际引链",
+        "事实采信",
+        "干扰"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-SOC"
+      ],
+      "sources": [
+        "E27"
+      ],
+      "studies": [
+        "P06"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-douyin-claims",
+      "title": "抖音 GEO 教程的主张核验",
+      "group": "social",
+      "path": "social/sealeap-geo-douyin-claims",
+      "question": "抖音高赞教程说某种写法能让 AI 优先推荐，怎么验证？",
+      "inputs": "API 公开说明的脱敏摘要、单条互动区间、读到的范围、对应产品与可用对照",
+      "columns": [
+        "主张",
+        "材料范围",
+        "规则或假设",
+        "对照设置",
+        "证据要求",
+        "采纳范围"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-SH",
+        "R-THIRD"
+      ],
+      "sources": [
+        "E30"
+      ],
+      "studies": [
+        "P01"
+      ],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-crawler-policy",
+      "title": "AI 抓取用途与站点策略",
+      "group": "access",
+      "path": "access/sealeap-geo-crawler-policy",
+      "question": "希望允许搜索引用又限制训练，应如何核对各家设置？",
+      "inputs": "公开域名、路径分级、业务允许用途、现行 robots 与站点配置",
+      "columns": [
+        "厂商",
+        "用途",
+        "标识",
+        "主机路径",
+        "现状",
+        "期望",
+        "复验"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-OPEN",
+        "R-CLA",
+        "R-PP"
+      ],
+      "sources": [
+        "E07"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-google-controls",
+      "title": "Google 生成式内容控制拆解",
+      "group": "access",
+      "path": "access/sealeap-geo-google-controls",
+      "question": "想限制某段数据进入 Google 的 AI 摘要，还要保留网页搜索怎么办？",
+      "inputs": "站点所有权、目标段落、允许用途、现有预览指令、后台设置",
+      "columns": [
+        "目标",
+        "层级",
+        "控制候选",
+        "影响面",
+        "恢复方法",
+        "回读"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-CTRL",
+        "R-META",
+        "R-NOIDX"
+      ],
+      "sources": [
+        "E10"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-bot-log",
+      "title": "AI 机器人访问日志判读",
+      "group": "access",
+      "path": "access/sealeap-geo-bot-log",
+      "question": "服务器有很多 AI 爬虫访问，代表我们被引用了吗？",
+      "inputs": "脱敏日志、时间窗、请求标识、已验证来源标记、响应码、页面集合",
+      "columns": [
+        "用途",
+        "可信状态",
+        "请求数",
+        "独立页",
+        "响应分布",
+        "引用旁证"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-OPEN",
+        "R-PP",
+        "R-CLA"
+      ],
+      "sources": [
+        "E07"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-fetch-failure",
+      "title": "AI 读取失败定位",
+      "group": "access",
+      "path": "access/sealeap-geo-fetch-failure",
+      "question": "普通浏览器能打开，为什么助手给出页面不可访问？",
+      "inputs": "公开测试 URL、响应头、获准访问日志、跳转链、机器人政策和错误信息",
+      "columns": [
+        "入口",
+        "请求证据",
+        "首个异常",
+        "影响路径",
+        "复查"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-HTTP",
+        "R-OPEN",
+        "R-CLW"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-rendered-facts",
+      "title": "动态页面的事实可读性",
+      "group": "access",
+      "path": "access/sealeap-geo-rendered-facts",
+      "question": "价格和规格靠脚本加载，AI 读到旧值怎么办？",
+      "inputs": "原始 HTML、渲染内容、关键接口的脱敏返回、可见选项、回答版本",
+      "columns": [
+        "字段",
+        "原始响应",
+        "渲染后",
+        "交互条件",
+        "错位点",
+        "修复"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-JS",
+        "R-LAZY",
+        "R-SD"
+      ],
+      "sources": [
+        "E08"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-preview",
+      "title": "片段截断与例外丢失",
+      "group": "access",
+      "path": "access/sealeap-geo-preview",
+      "question": "网页被引用时只剩结论，关键限制条件怎么保住？",
+      "inputs": "可见段落、预览限制、表格标题、页面摘要与实际引用片段",
+      "columns": [
+        "主张",
+        "被截断边界",
+        "邻近条件",
+        "预览限制",
+        "修订句"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-META",
+        "R-CTRL",
+        "R-SNIP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-structured-parity",
+      "title": "可见正文与结构化事实一致性",
+      "group": "access",
+      "path": "access/sealeap-geo-structured-parity",
+      "question": "架构化标记正确，为什么 AI 仍会读错商品或企业？",
+      "inputs": "可见页面、嵌入数据、同页主实体、选中变体与答案事实",
+      "columns": [
+        "实体",
+        "属性",
+        "可见值",
+        "标记值",
+        "冲突来源",
+        "回测"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SD",
+        "R-PRODVAR",
+        "R-AI"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-llms-evaluation",
+      "title": "llms.txt 提案评估",
+      "group": "access",
+      "path": "access/sealeap-geo-llms-evaluation",
+      "question": "供应商要求新增 llms.txt 才能进入 AI 搜索，值得做吗？",
+      "inputs": "目标引擎、当前公开文档、维护成本、现有内容清单、声称依据",
+      "columns": [
+        "目标厂商",
+        "支持证据",
+        "公开范围",
+        "维护成本",
+        "试验结论"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AI",
+        "R-CTRL",
+        "R-OPEN"
+      ],
+      "sources": [
+        "E07"
+      ],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "public_evidence_and_rules",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-stale-source",
+      "title": "旧页面、镜像和缓存排查",
+      "group": "access",
+      "path": "access/sealeap-geo-stale-source",
+      "question": "页面已更新，回答还在引用旧版本，怎么定位？",
+      "inputs": "修改时间、旧新页面、副本、响应更新时间、被引目标、可用抓取记录",
+      "columns": [
+        "目标页",
+        "版本",
+        "最后确认时间",
+        "旧值位置",
+        "复验条件"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-DUP",
+        "R-DATE",
+        "R-REDIR"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-withdrawal",
+      "title": "撤下错误或敏感来源",
+      "group": "access",
+      "path": "access/sealeap-geo-withdrawal",
+      "question": "敏感说明已下线，如何复核 AI 回答还会不会显示？",
+      "inputs": "脱敏定位号、可控来源、公开边界、移除记录、已知副本和授权",
+      "columns": [
+        "位置",
+        "责任方",
+        "访问现状",
+        "移除回执",
+        "复核结果",
+        "未决"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-REM",
+        "R-ROB",
+        "R-CTRL"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-desktop-mobile",
+      "title": "手机与桌面 AI 来源差异",
+      "group": "access",
+      "path": "access/sealeap-geo-desktop-mobile",
+      "question": "电脑有来源列表，手机端却找不到链接，如何判定？",
+      "inputs": "同题同地区样本、设备、浏览器或 App 版本、展开前后截图",
+      "columns": [
+        "回答是否同一",
+        "设备",
+        "显示位置",
+        "可展开",
+        "可点击",
+        "差异"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEN",
+        "R-GEM",
+        "R-CHAT"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-tablet",
+      "title": "平板分屏与来源侧栏",
+      "group": "access",
+      "path": "access/sealeap-geo-tablet",
+      "question": "平板分屏时脚注不见了，怎样确认引用还在？",
+      "inputs": "平板方向、窗口宽度、缩放比例、同一回答、外链打开路径",
+      "columns": [
+        "方向",
+        "窗口",
+        "脚注",
+        "目标段",
+        "返回状态",
+        "问题类型"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-GEM",
+        "R-EXP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-voice",
+      "title": "语音提问和转写偏差",
+      "group": "access",
+      "path": "access/sealeap-geo-voice",
+      "question": "语音助手一直把品牌听错，怎么区分识别错误与答案错误？",
+      "inputs": "获准的转写、原意、口音语言、文本对照问、可听结果与屏幕链接",
+      "columns": [
+        "原意",
+        "转写",
+        "文本对照",
+        "播报",
+        "屏幕证据",
+        "判断"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-LIVE",
+        "R-CHAT"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-camera",
+      "title": "相机搜索与视觉误认",
+      "group": "access",
+      "path": "access/sealeap-geo-camera",
+      "question": "拍图问 AI 总认错相似款，怎样做对照？",
+      "inputs": "自有或获准图片、已知型号、裁切范围、附加文字、返回图卡和链接",
+      "columns": [
+        "图像版本",
+        "可见特征",
+        "提示",
+        "候选",
+        "型号证据",
+        "误认"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-LENS",
+        "R-LIVE",
+        "R-IMG"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-tv",
+      "title": "电视端视频答案与跨屏承接",
+      "group": "access",
+      "path": "access/sealeap-geo-tv",
+      "question": "电视上看到推荐视频，扫码后是否还是同一款？",
+      "inputs": "电视界面、视频章节、可见短链或码、手机落地页、设备报告",
+      "columns": [
+        "电视画面",
+        "时码",
+        "入口",
+        "手机目标",
+        "身份保持",
+        "归因证据"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AUDIO",
+        "R-YTA",
+        "R-UTM"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-ios-links",
+      "title": "iPhone 引用跳转验收",
+      "group": "access",
+      "path": "access/sealeap-geo-ios-links",
+      "question": "AI 给的链接在 iPhone 上打开 App 后只到首页怎么办？",
+      "inputs": "用户可见链接、最终域、应用版本、安装状态、关联范围与预期内容",
+      "columns": [
+        "域名",
+        "路径",
+        "安装状态",
+        "实际接收端",
+        "内容编号",
+        "回退"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AP",
+        "R-EXP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-android-links",
+      "title": "Android 引用与 App Links",
+      "group": "access",
+      "path": "access/sealeap-geo-android-links",
+      "question": "安卓用户点同一脚注，有时进 App 有时开浏览器，怎样定位？",
+      "inputs": "安卓版本、域名、应用版本、系统关联状态、默认打开选择、目标页",
+      "columns": [
+        "主机",
+        "验证状态",
+        "默认选择",
+        "实际处理端",
+        "内容一致性"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-AND",
+        "R-EXP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-device-assistant",
+      "title": "Siri、Spotlight 与设备内内容",
+      "group": "access",
+      "path": "access/sealeap-geo-device-assistant",
+      "question": "系统助手找到一份文档，这算品牌在公网被 AI 找到吗？",
+      "inputs": "设备入口、应用实体、登录状态、公开对应页、可披露的结果类型",
+      "columns": [
+        "入口",
+        "实体来源",
+        "访问条件",
+        "公开对应页",
+        "可计范围"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-SIRI",
+        "R-AP"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-embedded-browser",
+      "title": "应用内浏览器的引用落地",
+      "group": "access",
+      "path": "access/sealeap-geo-embedded-browser",
+      "question": "在 AI App 里点开资料提示登录，系统浏览器却能读，如何核？",
+      "inputs": "来源应用、可见链接、浏览器类型、同意状态、最终地址与落地内容",
+      "columns": [
+        "应用",
+        "浏览器",
+        "登录前提",
+        "目标锚点",
+        "可读性",
+        "参数状态"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-EXP",
+        "R-GA",
+        "R-UTM"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    },
+    {
+      "name": "sealeap-geo-image-answer",
+      "title": "多模态答案图片归属",
+      "group": "access",
+      "path": "access/sealeap-geo-image-answer",
+      "question": "AI 生成的商品答案配了我们的图，却把来源给了别人，怎么算？",
+      "inputs": "答案配图、图像来源链接、文字脚注、商品原图和获准分发清单",
+      "columns": [
+        "配图",
+        "事实对象",
+        "图片来源",
+        "文字脚注",
+        "交易去向",
+        "处置"
+      ],
+      "mode": "task",
+      "tools": [],
+      "rule_checks": [
+        "R-IMG",
+        "R-SHOP",
+        "R-LENS"
+      ],
+      "sources": [],
+      "studies": [],
+      "leads": [],
+      "evidence_basis": "official_rules_and_model",
+      "verified_at": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "动态页面的事实可读性"
+  short_description: "动态页面的事实可读性，核对交互条件、错位点、修复并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-rendered-facts 处理这个问题。价格和规格靠脚本加载，AI 读到旧值怎么办？按已有资料给出依据和仍需核实的条件。"

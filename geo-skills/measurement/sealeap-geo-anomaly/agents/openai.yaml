@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 引用突降排查"
+  short_description: "AI 引用突降排查，核对来源可读性、最早差异、恢复条件"
+  default_prompt: "请用 $sealeap-geo-anomaly 处理这个问题。昨天还被引用，今天全没了，如何定位？按已有资料给出依据和仍需核实的条件。"

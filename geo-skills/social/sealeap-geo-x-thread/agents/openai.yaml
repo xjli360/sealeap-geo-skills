@@ -1,0 +1,4 @@
+interface:
+  display_name: "X 讨论串更正追踪"
+  short_description: "X 讨论串更正追踪，核对声明状态、更正指向、回答偏差"
+  default_prompt: "请用 $sealeap-geo-x-thread 处理这个问题。AI 引用了传播很广的第一条推文，后面的更正如何核查？按已有资料给出依据和仍需核实的条件。"

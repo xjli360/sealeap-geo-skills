@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bing AI Performance 引用诊断"
+  short_description: "Bing AI Performance 引用诊断，核对引用量、被引页、待改善主题"
+  default_prompt: "请用 $sealeap-geo-bing-ai-performance 处理这个问题。Bing 站长工具的引用数能换算成 Copilot 用户数吗？按已有资料给出依据和仍需核实的条件。"

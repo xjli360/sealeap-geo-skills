@@ -1,0 +1,64 @@
+{
+  "runs": [
+    {
+      "engine": "Demo",
+      "market": "US",
+      "device": "mobile",
+      "wave": "W1",
+      "bank": "v1",
+      "id": "a",
+      "question": "q1",
+      "status": "ok",
+      "mention": true,
+      "owned": true
+    },
+    {
+      "engine": "Demo",
+      "market": "US",
+      "device": "mobile",
+      "wave": "W1",
+      "bank": "v1",
+      "id": "b",
+      "question": "q1",
+      "status": "ok",
+      "mention": true,
+      "owned": false
+    },
+    {
+      "engine": "Demo",
+      "market": "US",
+      "device": "mobile",
+      "wave": "W1",
+      "bank": "v1",
+      "id": "c",
+      "question": "q2",
+      "status": "ok",
+      "mention": false,
+      "owned": null
+    },
+    {
+      "engine": "Demo",
+      "market": "US",
+      "device": "mobile",
+      "wave": "W1",
+      "bank": "v1",
+      "id": "d",
+      "question": "q2",
+      "status": "timeout",
+      "mention": null,
+      "owned": null
+    },
+    {
+      "engine": "Demo",
+      "market": "US",
+      "device": "mobile",
+      "wave": "W1",
+      "bank": "v1",
+      "id": "e",
+      "question": "q3",
+      "status": "refusal",
+      "mention": null,
+      "owned": null
+    }
+  ]
+}

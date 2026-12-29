@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microsoft Copilot 工作与网页来源"
+  short_description: "Microsoft Copilot 工作与网页来源，核对来源类别、对外证据、复测结果"
+  default_prompt: "请用 $sealeap-geo-copilot-boundary 处理这个问题。Copilot 能答出内部资料，外部客户也能搜到吗？按已有资料给出依据和仍需核实的条件。"

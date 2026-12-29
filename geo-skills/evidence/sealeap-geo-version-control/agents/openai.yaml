@@ -1,0 +1,4 @@
+interface:
+  display_name: "时效事实与旧版纠错"
+  short_description: "时效事实与旧版纠错，核对现行依据、处理、复测并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-version-control 处理这个问题。AI 仍在引用过期政策，应该先改哪些页面？按已有资料给出依据和仍需核实的条件。"

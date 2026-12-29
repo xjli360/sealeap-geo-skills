@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT 购物结果验收"
+  short_description: "ChatGPT 购物结果验收，核对落地选项、差异、复查"
+  default_prompt: "请用 $sealeap-geo-chatgpt-shopping 处理这个问题。搜索能找到商品，点进商家后为什么不一样？按已有资料给出依据和仍需核实的条件。"

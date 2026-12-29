@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 读取失败定位"
+  short_description: "AI 读取失败定位，核对首个异常、影响路径、复查并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-fetch-failure 处理这个问题。普通浏览器能打开，为什么助手给出页面不可访问？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "缺货、预售与到货承诺"
+  short_description: "缺货、预售与到货承诺，核对接单状态、发货日、到货依据"
+  default_prompt: "请用 $sealeap-geo-stock-window 处理这个问题。AI 说现在有货，但官网其实在接受预订，怎么更正？按已有资料给出依据和仍需核实的条件。"

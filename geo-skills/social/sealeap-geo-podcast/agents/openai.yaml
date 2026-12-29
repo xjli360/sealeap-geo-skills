@@ -1,0 +1,4 @@
+interface:
+  display_name: "播客观点与节目说明"
+  short_description: "播客观点与节目说明，核对语气、当时状态、后续验证并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-podcast 处理这个问题。AI 将嘉宾口头预测当成已经发生的事实怎么办？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GEO 月度经营复盘"
+  short_description: "GEO 月度经营复盘，核对可信范围、行动、复测日期"
+  default_prompt: "请用 $sealeap-geo-executive-review 处理这个问题。怎样把引擎观察、站内访问和经营结果放进一页月报？按已有资料给出依据和仍需核实的条件。"

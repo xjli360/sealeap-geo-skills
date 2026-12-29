@@ -1,0 +1,4 @@
+interface:
+  display_name: "问题权重与样本偏斜"
+  short_description: "问题权重与样本偏斜，核对可观察数、分层率、加权贡献"
+  default_prompt: "请用 $sealeap-geo-prompt-weights 处理这个问题。品牌题跑得多，怎么防止总分被抬高？按已有资料给出依据和仍需核实的条件。"

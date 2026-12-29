@@ -1,0 +1,4 @@
+interface:
+  display_name: "竞品被引页面差距"
+  short_description: "竞品被引页面差距，核对自有缺口、可补材料、复验并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-source-gap 处理这个问题。为什么同一个问题总引用竞品的页面？按已有资料给出依据和仍需核实的条件。"

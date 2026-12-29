@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shopify AI 渠道准入与目录"
+  short_description: "Shopify AI 渠道准入与目录，核对商品资格、目录状态、排除项"
+  default_prompt: "请用 $sealeap-geo-shopify-channel 处理这个问题。网页能打开，店里的商品为何没进入 AI 销售渠道？按已有资料给出依据和仍需核实的条件。"

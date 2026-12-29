@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 引荐会话识别"
+  short_description: "AI 引荐会话识别，核对落地页、冲突、归类并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-referrals 处理这个问题。分析后台怎样识别真正从 AI 链接进入的会话？按已有资料给出依据和仍需核实的条件。"

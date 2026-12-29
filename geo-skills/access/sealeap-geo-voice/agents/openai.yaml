@@ -1,0 +1,4 @@
+interface:
+  display_name: "语音提问和转写偏差"
+  short_description: "语音提问和转写偏差，核对播报、屏幕证据、判断并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-voice 处理这个问题。语音助手一直把品牌听错，怎么区分识别错误与答案错误？按已有资料给出依据和仍需核实的条件。"

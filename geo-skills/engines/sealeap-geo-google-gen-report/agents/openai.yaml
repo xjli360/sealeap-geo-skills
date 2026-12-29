@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Console 生成式 AI 报表核对"
+  short_description: "Search Console 生成式 AI 报表核对，核对点击、展示、CTR"
+  default_prompt: "请用 $sealeap-geo-google-gen-report 处理这个问题。生成式 AI 报表里页面展示相加为何高于站点总数？按已有资料给出依据和仍需核实的条件。"

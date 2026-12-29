@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bing 网页与 AI 检索资格"
+  short_description: "Bing 网页与 AI 检索资格，核对引文证据、替代解释、复验"
+  default_prompt: "请用 $sealeap-geo-bing-source 处理这个问题。网页已被 Bing 收录，为什么生成式回答还是不引用？按已有资料给出依据和仍需核实的条件。"

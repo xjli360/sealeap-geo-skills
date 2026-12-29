@@ -1,0 +1,4 @@
+interface:
+  display_name: "一份研究的多渠道改写"
+  short_description: "一份研究的多渠道改写，核对稿件、遗漏风险、来源并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-social-reuse 处理这个问题。同一研究要发公众号、短视频和博客，怎样防止结果失真？按已有资料给出依据和仍需核实的条件。"

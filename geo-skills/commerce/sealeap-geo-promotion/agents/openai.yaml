@@ -1,0 +1,4 @@
+interface:
+  display_name: "限时优惠和会员价说明"
+  short_description: "限时优惠和会员价说明，核对基价、实付条件、纠错稿并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-promotion 处理这个问题。AI 把新人优惠报成所有人都能享受的价格怎么办？按已有资料给出依据和仍需核实的条件。"

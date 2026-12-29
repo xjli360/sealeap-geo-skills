@@ -1,0 +1,4 @@
+interface:
+  display_name: "片段截断与例外丢失"
+  short_description: "片段截断与例外丢失，核对邻近条件、预览限制、修订句"
+  default_prompt: "请用 $sealeap-geo-preview 处理这个问题。网页被引用时只剩结论，关键限制条件怎么保住？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电视端视频答案与跨屏承接"
+  short_description: "电视端视频答案与跨屏承接，核对手机目标、身份保持、归因证据"
+  default_prompt: "请用 $sealeap-geo-tv 处理这个问题。电视上看到推荐视频，扫码后是否还是同一款？按已有资料给出依据和仍需核实的条件。"

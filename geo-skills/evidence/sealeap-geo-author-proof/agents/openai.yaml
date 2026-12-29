@@ -1,0 +1,4 @@
+interface:
+  display_name: "作者、测试者与利益披露"
+  short_description: "作者、测试者与利益披露，核对公开证据、商业关系、披露稿"
+  default_prompt: "请用 $sealeap-geo-author-proof 处理这个问题。评测页如何表明谁实际测试过、谁提供了样品？按已有资料给出依据和仍需核实的条件。"

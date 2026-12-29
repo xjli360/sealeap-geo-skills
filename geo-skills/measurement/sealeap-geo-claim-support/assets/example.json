@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "id": "a",
+      "links": [
+        {
+          "source": "A",
+          "verdict": "full"
+        }
+      ],
+      "joint_basis": null
+    },
+    {
+      "id": "b",
+      "links": [
+        {
+          "source": "B",
+          "verdict": "partial"
+        },
+        {
+          "source": "C",
+          "verdict": "partial"
+        }
+      ],
+      "joint_basis": "B 确认适配型号，C 补齐该批次的适用日期"
+    },
+    {
+      "id": "c",
+      "links": [],
+      "joint_basis": null
+    },
+    {
+      "id": "d",
+      "links": [
+        {
+          "source": "D",
+          "verdict": "unread"
+        },
+        {
+          "source": "E",
+          "verdict": "conflict"
+        }
+      ],
+      "joint_basis": null
+    }
+  ]
+}

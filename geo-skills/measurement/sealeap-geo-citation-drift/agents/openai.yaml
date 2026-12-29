@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨期引用稳定性"
+  short_description: "跨期引用稳定性，核对消失、集合重合度、迁移依据并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-citation-drift 处理这个问题。引用换了链接，是来源丢失还是页面迁移？按已有资料给出依据和仍需核实的条件。"

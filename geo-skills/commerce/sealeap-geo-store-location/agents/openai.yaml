@@ -1,0 +1,4 @@
+interface:
+  display_name: "地图问答与多门店消歧"
+  short_description: "地图问答与多门店消歧，核对助手说法、门店依据、纠错"
+  default_prompt: "请用 $sealeap-geo-store-location 处理这个问题。AI 推荐了附近门店，却报出另一家店的营业时间怎么办？按已有资料给出依据和仍需核实的条件。"

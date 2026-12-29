@@ -1,0 +1,115 @@
+{
+  "edition": "2026-12-29",
+  "leads": [
+    {
+      "id": "L01",
+      "channel": "抖音",
+      "observed_at": "2026-12-29",
+      "content_coverage": "视频说明中的客户用语与询盘回看",
+      "limitations": "只取问句采样线索",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-prompt-bank"
+      ]
+    },
+    {
+      "id": "L03",
+      "channel": "抖音",
+      "observed_at": "2026-12-29",
+      "content_coverage": "多语网站术语表的公开简介",
+      "limitations": "不推断整站表现",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-bilingual-claims"
+      ]
+    },
+    {
+      "id": "L04",
+      "channel": "抖音",
+      "observed_at": "2026-12-29",
+      "content_coverage": "同一问题在不同助手返回不同商家",
+      "limitations": "排除未经证实的平台偏好及权重",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-deepseek-web",
+        "sealeap-geo-doubao-web",
+        "sealeap-geo-douyin",
+        "sealeap-geo-store-location",
+        "sealeap-geo-yuanbao-weixin"
+      ]
+    },
+    {
+      "id": "L05",
+      "channel": "B 站",
+      "observed_at": "2026-12-29",
+      "content_coverage": "课程目录提到站点导航、内链与改版",
+      "limitations": "只用于选择问题",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-bilibili"
+      ]
+    },
+    {
+      "id": "L07",
+      "channel": "B 站",
+      "observed_at": "2026-12-29",
+      "content_coverage": "视频说明讨论虚假信源问题",
+      "limitations": "仅保留核实风险的方向",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-editorial-safety",
+        "sealeap-geo-vendor-audit"
+      ]
+    },
+    {
+      "id": "L08",
+      "channel": "B 站",
+      "observed_at": "2026-12-29",
+      "content_coverage": "视频说明提到定义、对比与品牌消歧",
+      "limitations": "不采用曝光承诺",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-comparison",
+        "sealeap-geo-definition",
+        "sealeap-geo-entity-profile"
+      ]
+    },
+    {
+      "id": "L09",
+      "channel": "知乎",
+      "observed_at": "2026-12-29",
+      "content_coverage": "文章索引涉及冒名传播争议",
+      "limitations": "不裁定个案真伪",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-correction",
+        "sealeap-geo-editorial-safety",
+        "sealeap-geo-zhihu"
+      ]
+    },
+    {
+      "id": "L10",
+      "channel": "Reddit",
+      "observed_at": "2026-12-29",
+      "content_coverage": "公开回复区分提及与来源链接",
+      "limitations": "不使用推广内容及固定样本量",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-chatgpt-search",
+        "sealeap-geo-reddit-community",
+        "sealeap-geo-visibility"
+      ]
+    },
+    {
+      "id": "L11",
+      "channel": "抖音",
+      "observed_at": "2026-12-29",
+      "content_coverage": "工厂与同类供应商如何被介绍",
+      "limitations": "营销示例不代表实测结果",
+      "read_scope": "公开搜索索引片段，未纳入互动证据",
+      "used_by": [
+        "sealeap-geo-wholesale"
+      ]
+    }
+  ]
+}

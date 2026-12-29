@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 辅助订单与末次来源"
+  short_description: "AI 辅助订单与末次来源，核对末次渠道、净收入、辅助标记"
+  default_prompt: "请用 $sealeap-geo-assisted-sales 处理这个问题。AI 参与了决策，订单后来经邮件成交怎么记？按已有资料给出依据和仍需核实的条件。"

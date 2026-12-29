@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok 短视频问答来源"
+  short_description: "TikTok 短视频问答来源，核对被省略步骤、链接范围、字幕修订"
+  default_prompt: "请用 $sealeap-geo-tiktok 处理这个问题。TikTok 里的操作步骤被助手引用时漏了关键条件，怎样修？按已有资料给出依据和仍需核实的条件。"

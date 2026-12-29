@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 机器人访问日志判读"
+  short_description: "AI 机器人访问日志判读，核对独立页、响应分布、引用旁证"
+  default_prompt: "请用 $sealeap-geo-bot-log 处理这个问题。服务器有很多 AI 爬虫访问，代表我们被引用了吗？按已有资料给出依据和仍需核实的条件。"

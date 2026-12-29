@@ -1,0 +1,4 @@
+interface:
+  display_name: "应用内浏览器的引用落地"
+  short_description: "应用内浏览器的引用落地，核对目标锚点、可读性、参数状态"
+  default_prompt: "请用 $sealeap-geo-embedded-browser 处理这个问题。在 AI App 里点开资料提示登录，系统浏览器却能读，如何核？按已有资料给出依据和仍需核实的条件。"

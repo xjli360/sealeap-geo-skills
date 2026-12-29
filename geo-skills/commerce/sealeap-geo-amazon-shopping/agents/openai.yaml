@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon 购物助手问答"
+  short_description: "Amazon 购物助手问答，核对冲突属性、证据、处理路径"
+  default_prompt: "请用 $sealeap-geo-amazon-shopping 处理这个问题。Amazon 购物助手把变体和评论混在一起，卖家先查哪里？按已有资料给出依据和仍需核实的条件。"

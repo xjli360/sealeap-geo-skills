@@ -1,0 +1,4 @@
+interface:
+  display_name: "自有、经销与独立信源归属"
+  short_description: "自有、经销与独立信源归属，核对控制权、商业关系、归属"
+  default_prompt: "请用 $sealeap-geo-source-ownership 处理这个问题。品牌出现了，引用的是谁的页面？按已有资料给出依据和仍需核实的条件。"

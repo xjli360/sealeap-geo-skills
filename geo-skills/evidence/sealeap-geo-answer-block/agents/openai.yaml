@@ -1,0 +1,4 @@
+interface:
+  display_name: "带条件的直接回答段落"
+  short_description: "带条件的直接回答段落，核对例外、依据、下一步并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-answer-block 处理这个问题。如何把一篇长文改成读者能直接核实的短答案？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信公众号原文与转载核验"
+  short_description: "微信公众号原文与转载核验，核对转载关系、差异、引用归属"
+  default_prompt: "请用 $sealeap-geo-wechat-article 处理这个问题。回答声称来自公众号，只找到转载文章怎么办？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threads 话题与跨平台副本"
+  short_description: "Threads 话题与跨平台副本，核对版本、回复增量、独立性"
+  default_prompt: "请用 $sealeap-geo-threads 处理这个问题。同一话题在 Threads 和 Instagram 都出现，如何避免重复计证？按已有资料给出依据和仍需核实的条件。"

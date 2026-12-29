@@ -1,0 +1,4 @@
+interface:
+  display_name: "百分比与单位校核"
+  short_description: "百分比与单位校核，核对绝对差、相对差、修正文并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-numbers 处理这个问题。回答引用报告中的增长率，怎样查分母和换算？按已有资料给出依据和仍需核实的条件。"

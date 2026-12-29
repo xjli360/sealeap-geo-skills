@@ -1,0 +1,4 @@
+interface:
+  display_name: "千问联网配置与返回核验"
+  short_description: "千问联网配置与返回核验，核对执行证据、结果字段、引用映射"
+  default_prompt: "请用 $sealeap-geo-qwen-search 处理这个问题。千问已经打开搜索，为什么没有可用的引用记录？按已有资料给出依据和仍需核实的条件。"

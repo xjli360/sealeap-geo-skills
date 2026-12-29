@@ -1,0 +1,4 @@
+interface:
+  display_name: "多渠道新增引用验证"
+  short_description: "多渠道新增引用验证，核对实际引链、事实采信、干扰并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-channel-study 处理这个问题。怎样判断新增引用与哪一批社媒内容有关？按已有资料给出依据和仍需核实的条件。"

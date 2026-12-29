@@ -1,0 +1,4 @@
+interface:
+  display_name: "竞品共现与份额口径"
+  short_description: "竞品共现与份额口径，核对与回答的配对数、份额、未归类"
+  default_prompt: "请用 $sealeap-geo-competitive-share 处理这个问题。一条回答提到多家，怎样算竞品份额？按已有资料给出依据和仍需核实的条件。"

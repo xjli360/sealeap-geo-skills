@@ -1,0 +1,4 @@
+interface:
+  display_name: "对话购物全链路验收"
+  short_description: "对话购物全链路验收，核对选项、结果、下一证据并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-shopping-journey 处理这个问题。AI 推荐我们的产品后，消费者真的能买到对应款吗？按已有资料给出依据和仍需核实的条件。"

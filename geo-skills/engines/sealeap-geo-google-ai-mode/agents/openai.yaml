@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google AI Mode 追问路径"
+  short_description: "Google AI Mode 追问路径，核对继承条件、新增来源、独立复测"
+  default_prompt: "请用 $sealeap-geo-google-ai-mode 处理这个问题。从宽泛搜索到追问，官网在哪一轮进入 AI Mode？按已有资料给出依据和仍需核实的条件。"

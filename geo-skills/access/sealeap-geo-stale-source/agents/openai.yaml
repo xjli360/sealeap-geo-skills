@@ -1,0 +1,4 @@
+interface:
+  display_name: "旧页面、镜像和缓存排查"
+  short_description: "旧页面、镜像和缓存排查，核对最后确认时间、旧值位置、复验条件"
+  default_prompt: "请用 $sealeap-geo-stale-source 处理这个问题。页面已更新，回答还在引用旧版本，怎么定位？按已有资料给出依据和仍需核实的条件。"

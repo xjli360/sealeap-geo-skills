@@ -1,0 +1,4 @@
+interface:
+  display_name: "内容改版前后配对评估"
+  short_description: "内容改版前后配对评估，核对差值、对照调整、干扰并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-paired-lift 处理这个问题。换了证据页后引用变多，能归功于改版吗？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kimi 搜索接口与深度研究对账"
+  short_description: "Kimi 搜索接口与深度研究对账，核对引用数、通过数、费用口径"
+  default_prompt: "请用 $sealeap-geo-kimi-search 处理这个问题。Kimi 的检索列表和报告参考文献数不一样怎么办？按已有资料给出依据和仍需核实的条件。"

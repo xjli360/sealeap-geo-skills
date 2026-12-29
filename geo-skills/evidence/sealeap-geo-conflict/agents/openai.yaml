@@ -1,0 +1,4 @@
+interface:
+  display_name: "矛盾信源裁决"
+  short_description: "矛盾信源裁决，核对证据职责、采信范围、未决项并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-conflict 处理这个问题。官网、经销商和测评说法冲突，该保留哪个结论？按已有资料给出依据和仍需核实的条件。"

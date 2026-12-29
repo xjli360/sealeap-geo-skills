@@ -1,0 +1,4 @@
+interface:
+  display_name: "B 站分集教程与版本"
+  short_description: "B 站分集教程与版本，核对时码、勘误、当前适用性并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-bilibili 处理这个问题。AI 引用一套多集教程时怎样定位正确的软件版本？按已有资料给出依据和仍需核实的条件。"

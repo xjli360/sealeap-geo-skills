@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google 生成式内容控制拆解"
+  short_description: "Google 生成式内容控制拆解，核对影响面、恢复方法、回读"
+  default_prompt: "请用 $sealeap-geo-google-controls 处理这个问题。想限制某段数据进入 Google 的 AI 摘要，还要保留网页搜索怎么办？按已有资料给出依据和仍需核实的条件。"

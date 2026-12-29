@@ -1,0 +1,4 @@
+interface:
+  display_name: "案例证据与结果边界"
+  short_description: "案例证据与结果边界，核对现值、混杂项、可发布范围并标记证据缺口"
+  default_prompt: "请用 $sealeap-geo-case-study 处理这个问题。客户案例怎样写才不会被概括成普遍效果？按已有资料给出依据和仍需核实的条件。"

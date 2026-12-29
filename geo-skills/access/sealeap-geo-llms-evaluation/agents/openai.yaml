@@ -1,0 +1,4 @@
+interface:
+  display_name: "llms.txt 提案评估"
+  short_description: "llms.txt 提案评估，核对公开范围、维护成本、试验结论"
+  default_prompt: "请用 $sealeap-geo-llms-evaluation 处理这个问题。供应商要求新增 llms.txt 才能进入 AI 搜索，值得做吗？按已有资料给出依据和仍需核实的条件。"

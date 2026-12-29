@@ -1,0 +1,16 @@
+{
+  "strata": [
+    {
+      "name": "品牌",
+      "weight_bp": 2000,
+      "hits": 9,
+      "observed": 10
+    },
+    {
+      "name": "发现",
+      "weight_bp": 8000,
+      "hits": 1,
+      "observed": 10
+    }
+  ]
+}

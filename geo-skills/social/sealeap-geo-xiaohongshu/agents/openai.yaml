@@ -1,0 +1,4 @@
+interface:
+  display_name: "小红书体验笔记的证据链"
+  short_description: "小红书体验笔记的证据链，核对主观判断、被引载体、修订"
+  default_prompt: "请用 $sealeap-geo-xiaohongshu 处理这个问题。小红书笔记里的体验结论被 AI 当成产品通用性能，怎样说明？按已有资料给出依据和仍需核实的条件。"

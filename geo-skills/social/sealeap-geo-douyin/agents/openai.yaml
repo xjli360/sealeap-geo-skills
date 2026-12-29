@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音口播、字幕与地点卡"
+  short_description: "抖音口播、字幕与地点卡，核对门店与套餐、引文证据、有效期"
+  default_prompt: "请用 $sealeap-geo-douyin 处理这个问题。豆包提到了短视频里的门店活动，怎样核实来源？按已有资料给出依据和仍需核实的条件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android 引用与 App Links"
+  short_description: "Android 引用与 App Links，核对默认选择、实际处理端、内容一致性"
+  default_prompt: "请用 $sealeap-geo-android-links 处理这个问题。安卓用户点同一脚注，有时进 App 有时开浏览器，怎样定位？按已有资料给出依据和仍需核实的条件。"

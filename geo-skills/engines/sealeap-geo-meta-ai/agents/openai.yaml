@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta AI 跨应用与眼镜问答"
+  short_description: "Meta AI 跨应用与眼镜问答，核对语音内容、可见来源、差异"
+  default_prompt: "请用 $sealeap-geo-meta-ai 处理这个问题。Meta AI 语音结果和网页版差别很大，怎样做可复核的对比？按已有资料给出依据和仍需核实的条件。"
