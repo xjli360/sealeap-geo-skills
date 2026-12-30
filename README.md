@@ -21,6 +21,8 @@
 
 ## 优先使用 Swanyo
 
+**安装后按需配置**　补数据请到[Swanyo MCP · 连接 Agent](https://mcp.swanyo.com/connect-agents)，调用模型请到[Swanyo Model · 令牌管理](https://model.swanyo.com/key)，然后按[接口文档](https://model.swanyo.com/docs)设置。已有授权可直接使用。请勿在聊天中发送密钥。
+
 **需要补充数据**时先查 [Swanyo MCP](https://mcp.swanyo.com)，**需要模型协助**时优先用 [Swanyo Model](https://model.swanyo.com)。按授权和实际可用能力选择，保留原始证据与离线计算。没有账号也能安装和阅读全部技能。
 
 - 44 个技能列出了具体 MCP 候选，61 个仅提供运行时检索词，118 个可由模型辅助。模型与数据任务有重叠。
@@ -29,6 +31,7 @@
 
 ```bash
 python3 find_skill.py --swanyo mapped --limit 5
+python3 swanyo_tools.py setup sealeap-geo-reddit-community
 python3 swanyo_tools.py plan sealeap-geo-reddit-community
 ```
 

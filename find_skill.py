@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import sys
@@ -37,6 +38,74 @@ ALIASES = {
     "谷歌": "google",
     "桌面端": "桌面",
 }
+
+
+# Official web pages for people. API endpoints are not sign-in pages.
+SETUP_PAGES = {
+    "connect": "https://mcp.swanyo.com/connect-agents",
+    "access": "https://mcp.swanyo.com/access",
+    "tools": "https://mcp.swanyo.com/tools",
+    "stores": "https://mcp.swanyo.com/authorizations",
+    "contracts": "https://mcp.swanyo.com/call-docs",
+    "usage": "https://mcp.swanyo.com/usage",
+    "key": "https://model.swanyo.com/key",
+    "catalog": "https://model.swanyo.com/model_list",
+    "docs": "https://model.swanyo.com/docs",
+    "account": "https://model.swanyo.com/console",
+}
+
+
+def setup_services(entry):
+    route = entry["swanyo"]
+    if route["candidates"] or route["discovery"]:
+        yield "mcp"
+    if route["model_role"]:
+        yield "model"
+
+
+def setup_steps(entry):
+    """Check only CLI variables for relevant services. Never probe another app."""
+    for service in setup_services(entry):
+        mcp = service == "mcp"
+        variable = "SWANYO_MCP_TOKEN" if mcp else "SWANYO_MODEL_API_KEY"
+        value = os.environ.get(variable, "").strip()
+        state = "present_unverified"
+        if not value:
+            state = "missing_in_shell"
+        elif (
+            value.startswith("swy_models_" if mcp else "swy_live_")
+            or not value.isascii()
+            or not all(32 < ord(c) < 127 for c in value)
+        ):
+            state = "check_credential_type"
+        item = {
+            "service": "Swanyo MCP" if mcp else "Swanyo Model",
+            "variable": variable,
+            "state": state,
+            "verify": (
+                "在 Agent 里刷新工具并搜索所需能力，核对权限与参数。"
+                if mcp
+                else "检查当前授权的可用对话模型和协议，不发起推理。"
+            ),
+        }
+        if state != "present_unverified":
+            item["url"] = SETUP_PAGES["connect" if mcp else "key"]
+            item["action"] = (
+                "选择你的 Agent，按官网指引登录授权并刷新工具。"
+                if mcp
+                else "在令牌管理中选择或新建令牌，授权所需模型并在客户端安全配置。"
+            )
+        yield item
+
+
+def installation_notice(entry):
+    missing = [s for s in setup_steps(entry) if "url" in s]
+    if not missing:
+        return
+    print("当前终端未见可用的对应配置。若 Agent 已单独授权，可跳过。", file=sys.stderr)
+    for s in missing:
+        print(f"{s['service']} · {s['action']} {s['url']}", file=sys.stderr)
+    print("请勿在聊天中发送密钥。已安装的技能可先处理本地资料。", file=sys.stderr)
 
 
 def norm(value):
@@ -164,7 +233,8 @@ def main():
         if len(matches) != 1:
             parser.error("not an exact skill name in this collection")
         try:
-            print(install(matches[0], args.to))
+            print(install(matches[0], args.to), flush=True)
+            installation_notice(matches[0])
         except OSError:
             parser.error("Local copy failed. Check the package and destination.")
         except ValueError as exc:

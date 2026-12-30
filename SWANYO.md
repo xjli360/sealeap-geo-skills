@@ -2,6 +2,35 @@
 
 需要外部数据时，先检查 [Swanyo MCP](https://mcp.swanyo.com/mcp) 有没有合适的只读能力。需要模型归类、审阅、翻译、改写或对照试问时，优先使用 [Swanyo Model](https://model.swanyo.com) 的授权模型。已经有足够材料、只需运行确定性计算或用户要求本地处理时，直接在本地完成。
 
+## 安装后如何配置
+
+用 `find_skill.py --install` 安装后，终端会针对当前技能提示缺少的本地配置。直接复制目录时，Agent 首次使用需要远程能力的步骤会按实际缺项引导。**已在 Agent 中授权可跳过相应步骤。** 纯本地任务无需设置。
+
+- 需要数据时，打开[Swanyo MCP · 连接 Agent](https://mcp.swanyo.com/connect-agents)，选自己的客户端完成授权。已有连接缺少工具时查[数据与工具](https://mcp.swanyo.com/tools)。
+- 需要模型时，打开[Swanyo Model · 令牌管理](https://model.swanyo.com/key)，选择或新建授权模型的令牌，再按[接口文档](https://model.swanyo.com/docs)配置。
+- 请在官网和客户端完成配置，不要把凭据贴进聊天、命令或仓库。缺两项时可一次说明，已配置的服务不重复引导。
+
+```bash
+python3 swanyo_tools.py setup sealeap-geo-reddit-community
+```
+
+`setup` 只在本机检查本技能需要的环境变量，既不联网也不回显值。`missing_in_shell` 表示当前终端没看到变量，`check_credential_type` 提示检查凭据类型，`present_unverified` 只表示变量已设置。独立脚本无法判断其他客户端的登录状态。远端开通与否请用下面的只读步骤确认。
+
+| 观察到的情况 | 给用户的下一步 |
+| --- | --- |
+| MCP 工具未出现 | 请打开[Swanyo MCP · 连接 Agent](https://mcp.swanyo.com/connect-agents)，选择当前客户端并完成登录授权。已有连接先刷新工具列表。只用独立脚本时，可从[成员与凭据](https://mcp.swanyo.com/access)管理专用凭据，在本机安全设置 `SWANYO_MCP_TOKEN`。 |
+| 已连接但看不到对应数据源 | 到[数据与工具](https://mcp.swanyo.com/tools)核对该来源是否提供并已启用。只查到相近平台时不要代用。没有对应服务就改用获准导出。 |
+| 凭据失效或缺少接口权限 | 到[成员与凭据](https://mcp.swanyo.com/access)核对组织、凭据有效期和查看或查询权限。需要管理员授权时说明缺哪一项。权限更新后再刷新连接。 |
+| 接口可见但参数不完整 | 到[调用文档](https://mcp.swanyo.com/call-docs)对照实际接口名与参数，不猜字段，不建议重复创建凭据。 |
+| 提示额度不足 | 到[用量与账单](https://mcp.swanyo.com/usage)核实用量与限额。不代为购买或充值。 |
+| 指定店铺尚未连接 | 先在[店铺连接](https://mcp.swanyo.com/authorizations)核对目标店铺的对应授权。店铺已连接但当前凭据不可见时，到[成员与凭据](https://mcp.swanyo.com/access)核对范围。只缺选择时列出可见店铺，不要求重复绑定。 |
+| 未设置模型凭据 | 请打开[Swanyo Model · 令牌管理](https://model.swanyo.com/key)，登录后选择或新建令牌，勾选需要的模型。按[接口文档](https://model.swanyo.com/docs)配置客户端。独立脚本只读取本机的 `SWANYO_MODEL_API_KEY`。 |
+| 令牌过期、权限不足或没有对应型号 | 先查[可用模型](https://model.swanyo.com/model_list)，再到[Swanyo Model · 令牌管理](https://model.swanyo.com/key)核对令牌有效期和模型范围。目录中可见不代表该令牌能用。 |
+| 接口协议不符合 | 对照[接口文档](https://model.swanyo.com/docs)和当前授权目录选择有效协议，不自行更换模型。 |
+| 提示额度不足 | 到[模型控制台](https://model.swanyo.com/console)查看余额和使用情况。不要自动购买或充值。 |
+
+**配置完成后**，刷新客户端工具，在 MCP 中只做能力发现与核参。模型可用 `python3 swanyo_tools.py models` 核对型号与协议。不要用付费取数或推理试连。限流、网络异常、服务报错时先保留原任务进度，不要引导用户盲目重配、充值或反复调用。
+
 ## 从一个任务开始
 
 1. 打开 [Reddit 社区意见转成验证题](geo-skills/social/sealeap-geo-reddit-community/SKILL.md)，查看本包的 `references/swanyo.md` 和允许的范围。先按用户指定的平台、站点及市场选一个候选。未指定数据源时也不应批量调用所有候选。

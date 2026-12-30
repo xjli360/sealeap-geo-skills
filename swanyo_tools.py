@@ -24,6 +24,8 @@ ENDPOINTS = {
     "chat": "/v1/chat/completions",
     "responses": "/v1/responses",
 }
+SETUP = runpy.run_path(str(ROOT / "find_skill.py"))
+PAGES = SETUP["SETUP_PAGES"]
 PROTOCOL = "2025-06-18"
 LIMIT = 2 * 1024 * 1024
 MAX_INPUT = 16000
@@ -37,6 +39,66 @@ class Stop(ValueError):
 def require(condition, reason):
     if not condition:
         raise Stop(reason)
+
+
+def guidance(service, problem):
+    """A specific next step without credentials, server text, or automatic writes."""
+    if service == "mcp":
+        messages = {
+            "missing": f"如客户端没有单独授权，去 Swanyo MCP 连接 Agent，按指引登录后刷新工具 {PAGES['connect']} 。独立脚本使用 SWANYO_MCP_TOKEN。",
+            "invalid": f"请在 Swanyo MCP 检查凭据、所属组织和有效期 {PAGES['access']} ，必要时重新连接 {PAGES['connect']} 。",
+            "permissions": f"请在 Swanyo MCP 核对成员与凭据的查看、查询和目标范围 {PAGES['access']} 。需要时请管理员授权，刷新连接后再查。",
+            "source": f"请在 Swanyo MCP 核对目标数据源是否提供并已启用 {PAGES['tools']} 。无匹配不代表未配置，也可用获准导出。",
+            "schema": f"请核对 Swanyo MCP 调用文档中的参数与范围 {PAGES['contracts']} 。参数不明时不要查询。",
+            "budget": f"请查看 Swanyo MCP 用量与账单 {PAGES['usage']} ，不自动充值或重复提交。",
+        }
+    else:
+        messages = {
+            "missing": f"请前往 Swanyo Model 令牌管理 {PAGES['key']} ，选择或新建令牌并授权模型。独立脚本使用 SWANYO_MODEL_API_KEY，客户端配置见 {PAGES['docs']} 。",
+            "invalid": f"请在 Swanyo Model 核对令牌类型、有效期和授权范围 {PAGES['key']} 。",
+            "permissions": f"请在 Swanyo Model 令牌管理核对当前令牌的模型权限 {PAGES['key']} 。",
+            "model": f"请对照可用模型 {PAGES['catalog']} 和当前令牌授权 {PAGES['key']} ，再运行 models 核对。",
+            "protocol": f"请按 Swanyo Model 接口文档 {PAGES['docs']} 选择当前令牌支持的协议，用 models 核对。",
+            "budget": f"请在 Swanyo Model 控制台核对用量、余额与请求状态 {PAGES['account']} ，不自动充值或重发。",
+        }
+    return messages[problem] + " 请勿在聊天中发送密钥。"
+
+
+def http_failure(service, code):
+    reason = {401: "invalid", 402: "budget", 403: "permissions"}.get(code)
+    if reason:
+        return f"Swanyo HTTP {code}. " + guidance(service, reason)
+    if code == 429:
+        return "Swanyo HTTP 429. 请求受限，请按服务提示稍后复核。不要自动重发。"
+    return f"Swanyo HTTP {code}. 暂时无法确认调用状态，请先核实服务和请求记录，不要自动重发。"
+
+
+def needed_key(service):
+    variable = "SWANYO_MCP_TOKEN" if service == "mcp" else "SWANYO_MODEL_API_KEY"
+    key = os.environ.get(variable, "").strip()
+    require(key, guidance(service, "missing"))
+    require(
+        not key.startswith("swy_models_" if service == "mcp" else "swy_live_")
+        and key.isascii()
+        and all(32 < ord(c) < 127 for c in key),
+        "Credential type mismatch. " + guidance(service, "invalid"),
+    )
+    return key
+
+
+def setup(skill):
+    checks = list(SETUP["setup_steps"](skill))
+    return {
+        "skill": skill["name"],
+        "scope": "current_shell_only",
+        "network_used": False,
+        "services": checks,
+        "note": (
+            "仅检查脚本环境，不代表 Agent 的 OAuth 状态或远端权限。已在客户端授权可跳过。请勿在聊天中粘贴密钥。"
+            if checks
+            else "本技能只在本地处理，无需配置 Swanyo。"
+        ),
+    }
 
 
 def load_skill(name):
@@ -68,6 +130,10 @@ def plan(skill):
         )
     return {
         "skill": skill["name"],
+        "setup_pages": {
+            service: PAGES["connect" if service == "mcp" else "key"]
+            for service in SETUP["setup_services"](skill)
+        },
         "mode": r["mode"],
         "purpose": r["purpose"],
         "candidates": calls,
@@ -115,20 +181,12 @@ def read_event(stream, request_id):
 
 def call(url, body=None, *, headers=None, session=None):
     if url == MCP:
-        variable = "SWANYO_MCP_TOKEN"
+        service = "mcp"
     elif url in {MODELS, *(MODEL + p for p in ENDPOINTS.values())}:
-        variable = "SWANYO_MODEL_API_KEY"
+        service = "model"
     else:
         raise Stop("Unknown endpoint.")
-    key = os.environ.get(variable, "").strip()
-    require(
-        not key.startswith("swy_models_" if url == MCP else "swy_live_"),
-        "Credential type mismatch.",
-    )
-    require(
-        key and key.isascii() and all(32 < ord(c) < 127 for c in key),
-        "Set " + variable + " in a protected local environment.",
-    )
+    key = needed_key(service)
     args = {
         "Accept": "application/json",
         "Content-Type": "application/json",
@@ -165,9 +223,8 @@ def call(url, body=None, *, headers=None, session=None):
                 return None
             return json.loads(content.decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        raise Stop(
-            f"Swanyo HTTP {exc.code}. Check access or quota. No automatic retry."
-        ) from None
+        exc.close()
+        raise Stop(http_failure(service, exc.code)) from None
     except (OSError, ValueError, http.client.HTTPException, RecursionError) as exc:
         if isinstance(exc, Stop):
             raise
@@ -214,7 +271,7 @@ class MCPClient:
         else:
             raise Stop("Tool list is incomplete.")
         require(
-            "swanyo_search_capabilities" in self.tools, "MCP discovery unavailable."
+            "swanyo_search_capabilities" in self.tools, guidance("mcp", "permissions")
         )
 
     def _transport(self, url, event, headers):
@@ -249,10 +306,17 @@ class MCPClient:
         require(
             name in ("swanyo_search_capabilities", "swanyo_describe_capability")
             and name in self.tools,
-            "Unsupported operation in read-only inspector.",
+            guidance("mcp", "permissions")
+            if name == "swanyo_describe_capability"
+            else "Unsupported operation in read-only inspector.",
         )
         response = self.rpc("tools/call", {"name": name, "arguments": arguments})
-        require(not response.get("isError"), "MCP lookup failed. Check access.")
+        if response.get("isError"):
+            details = response.get("structuredContent")
+            code = details.get("status_code") if isinstance(details, dict) else None
+            if type(code) is int and 400 <= code <= 599:
+                raise Stop(http_failure("mcp", code))
+            raise Stop("能力核查未完成。请检查连接状态，不自动重发。")
         result = response.get("structuredContent")
         require(isinstance(result, dict), "Expected a structured MCP response.")
         return result
@@ -284,7 +348,11 @@ class MCPClient:
                     "mode": "discovery_only",
                     "visible_matches": len(rows),
                     "more": page.get("has_more") is True,
-                    "action": "Check source and scope in your MCP client. No match is assumed.",
+                    "action": (
+                        "在客户端核实平台、市场和权限。模糊命中不代表该平台可用。"
+                        if rows or page.get("has_more")
+                        else guidance("mcp", "source")
+                    ),
                 }
             matches = [
                 x
@@ -292,25 +360,29 @@ class MCPClient:
                 if x.get("provider") == provider and x.get("capability") == query
             ]
             if matches:
+                require(len(matches) == 1, guidance("mcp", "source"))
                 require(
-                    len(matches) == 1 and matches[0].get("query_allowed") is True,
-                    "Capability disabled or ambiguous.",
+                    matches[0].get("query_allowed") is True,
+                    guidance("mcp", "permissions"),
                 )
                 spec = self.invoke(
                     "swanyo_describe_capability",
                     {"provider": provider, "capability": query},
                 )
                 require(
+                    spec.get("query_allowed", True) is True,
+                    guidance("mcp", "permissions"),
+                )
+                require(
                     spec.get("provider") == provider
                     and spec.get("capability") == query
-                    and spec.get("schema_available") is True
-                    and spec.get("query_allowed", True) is True,
-                    "Live schema unavailable or identity mismatch.",
+                    and spec.get("schema_available") is True,
+                    guidance("mcp", "schema"),
                 )
                 schema = spec.get("input_schema")
                 require(
                     isinstance(schema, dict) and schema.get("type") == "object",
-                    "Unexpected parameter schema.",
+                    guidance("mcp", "schema"),
                 )
                 keys = schema.get("properties", {})
                 required = schema.get("required", [])
@@ -343,6 +415,11 @@ class MCPClient:
                     or approved - set(keys)
                     or set(required) != set(record["required"])
                 )
+                incomplete = (
+                    drift
+                    or not keys
+                    or selected in ("google_trends/google_trends", "sellersprite/ocr")
+                )
                 return {
                     "mode": "schema_only",
                     "source": selected,
@@ -351,13 +428,12 @@ class MCPClient:
                     "fields": sorted(set(keys) & approved),
                     "unknown_field_count": len(changes),
                     "schema_changed": drift,
-                    "needs_contract": drift
-                    or not keys
-                    or selected in ("google_trends/google_trends", "sellersprite/ocr"),
+                    "needs_contract": incomplete,
+                    **({"action": guidance("mcp", "schema")} if incomplete else {}),
                     "upstream_called": False,
                 }
             if not page.get("has_more"):
-                raise Stop("No matching capability in this connection.")
+                raise Stop(guidance("mcp", "source"))
             new = page.get("next_offset")
             require(type(new) is int and new > offset, "Unusable discovery cursor.")
             offset = new
@@ -429,10 +505,10 @@ def send_review(skill, text, name, protocol, send=call, max_tokens=MAX_OUTPUT_TO
     )
     prompt = make_prompt(skill, text)
     matches = [m for m in model_list(send) if m["id"] == name]
-    require(len(matches) == 1, "Model unavailable or ambiguous for this credential.")
+    require(len(matches) == 1, guidance("model", "model"))
     require(
         protocol in matches[0]["protocols"] and protocol in ENDPOINTS,
-        "Model protocol not authorized.",
+        guidance("model", "protocol"),
     )
     request = {"model": name, "stream": False}
     headers = {}
@@ -446,9 +522,14 @@ def send_review(skill, text, name, protocol, send=call, max_tokens=MAX_OUTPUT_TO
         else:
             request["max_completion_tokens"] = max_tokens
     data = send(MODEL + ENDPOINTS[protocol], request, headers=headers)
+    if isinstance(data, dict) and data.get("error"):
+        details = data["error"]
+        code = details.get("status_code") if isinstance(details, dict) else None
+        if type(code) is int and 400 <= code <= 599:
+            raise Stop(http_failure("model", code))
+        raise Stop("Model call failed. Check status before retrying.")
     require(
-        isinstance(data, dict) and not data.get("error"),
-        "Model call failed. Check status before retrying.",
+        isinstance(data, dict), "Unexpected response. Check status before retrying."
     )
     if protocol == "messages":
         pieces = [
@@ -507,6 +588,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="action", required=True)
     local = sub.add_parser("plan", help="offline tool plan for one skill")
     local.add_argument("skill")
+    onboarding = sub.add_parser(
+        "setup", help="check local setup for one skill without network access"
+    )
+    onboarding.add_argument("skill")
     remote = sub.add_parser(
         "inspect", help="search authorized MCP capabilities and check a schema"
     )
@@ -532,8 +617,12 @@ def main(argv=None):
     )
     options = parser.parse_args(argv)
     if options.action == "models":
-        return model_list()
+        available = model_list()
+        require(available, guidance("model", "model"))
+        return available
     skill = load_skill(options.skill)
+    if options.action == "setup":
+        return setup(skill)
     if options.action == "plan":
         return plan(skill)
     if options.action == "inspect":
@@ -544,11 +633,19 @@ def main(argv=None):
                 options.source in r["candidates"], "Source not mapped to this skill."
             )
         elif len(r["candidates"]) > 1:
+            needed_key("mcp")
             raise Stop("Multiple candidates. Use plan and choose --source.")
         return MCPClient().inspect(skill, options.source)
     require(
         1 <= options.max_output_tokens <= MAX_OUTPUT_TOKENS, "Invalid output limit."
     )
+    if options.send:
+        require(skill["swanyo"]["model_role"], "No remote model step for this task.")
+        needed_key("model")
+        require(
+            options.model and options.protocol,
+            "请明确选择 --model 和 --protocol。" + guidance("model", "protocol"),
+        )
     text = sys.stdin.read(MAX_INPUT + 1)
     if not options.send:
         prompt = make_prompt(skill, text)
@@ -559,10 +656,6 @@ def main(argv=None):
             "prompt_characters": len(prompt),
             "max_output_tokens": options.max_output_tokens,
         }
-    require(
-        options.model and options.protocol,
-        "Choose both --model and --protocol explicitly.",
-    )
     return send_review(
         skill,
         text,

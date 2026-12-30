@@ -4,6 +4,25 @@
 
 先使用已有的合规材料和已覆盖同口径的结果。按用户指定的来源、范围和授权处理。明确要求本地或指定其他工具时遵从该要求。只为补充缺项调用外部服务。
 
+## 缺少配置时如何引导
+
+只提示影响当前步骤的缺项，说明缺少什么、用户应该去哪里以及完成后如何继续。缺少两项时合并为一条消息。登录、建令牌和授权由用户在官网完成，无需向 Agent 提供密钥原文。独立终端没有环境变量，不足以判断 Agent 未配置。
+
+| 观察到的情况 | 给用户的下一步 |
+| --- | --- |
+| MCP 工具未出现 | 请打开[Swanyo MCP · 连接 Agent](https://mcp.swanyo.com/connect-agents)，选择当前客户端并完成登录授权。已有连接先刷新工具列表。只用独立脚本时，可从[成员与凭据](https://mcp.swanyo.com/access)管理专用凭据，在本机安全设置 `SWANYO_MCP_TOKEN`。 |
+| 已连接但看不到对应数据源 | 到[数据与工具](https://mcp.swanyo.com/tools)核对该来源是否提供并已启用。只查到相近平台时不要代用。没有对应服务就改用获准导出。 |
+| 凭据失效或缺少接口权限 | 到[成员与凭据](https://mcp.swanyo.com/access)核对组织、凭据有效期和查看或查询权限。需要管理员授权时说明缺哪一项。权限更新后再刷新连接。 |
+| 接口可见但参数不完整 | 到[调用文档](https://mcp.swanyo.com/call-docs)对照实际接口名与参数，不猜字段，不建议重复创建凭据。 |
+| 提示额度不足 | 到[用量与账单](https://mcp.swanyo.com/usage)核实用量与限额。不代为购买或充值。 |
+| 指定店铺尚未连接 | 先在[店铺连接](https://mcp.swanyo.com/authorizations)核对目标店铺的对应授权。店铺已连接但当前凭据不可见时，到[成员与凭据](https://mcp.swanyo.com/access)核对范围。只缺选择时列出可见店铺，不要求重复绑定。 |
+| 未设置模型凭据 | 请打开[Swanyo Model · 令牌管理](https://model.swanyo.com/key)，登录后选择或新建令牌，勾选需要的模型。按[接口文档](https://model.swanyo.com/docs)配置客户端。独立脚本只读取本机的 `SWANYO_MODEL_API_KEY`。 |
+| 令牌过期、权限不足或没有对应型号 | 先查[可用模型](https://model.swanyo.com/model_list)，再到[Swanyo Model · 令牌管理](https://model.swanyo.com/key)核对令牌有效期和模型范围。目录中可见不代表该令牌能用。 |
+| 接口协议不符合 | 对照[接口文档](https://model.swanyo.com/docs)和当前授权目录选择有效协议，不自行更换模型。 |
+| 提示额度不足 | 到[模型控制台](https://model.swanyo.com/console)查看余额和使用情况。不要自动购买或充值。 |
+
+刷新客户端后只用 `swanyo_search_capabilities` 和 `swanyo_describe_capability` 复核目标接口。用 `GET /v1/models` 核对当前令牌可见的型号和协议。不使用付费调用或写操作验证连接。超时、限流和临时故障不视为缺少配置。若用户选择暂不配置，先完成可以离线处理的部分，明确哪些结论仍缺证据。
+
 ## 需要取数时优先 Swanyo MCP
 
 使用客户端已授权的 [Swanyo MCP](https://mcp.swanyo.com/mcp)，未配置时参考[官方指引](https://mcp.swanyo.com/api/client/install-guide)。调用 `swanyo_search_capabilities` 搜索实际可用能力，按返回的 `next_offset` 续查。用 `swanyo_describe_capability` 核对精确的 `provider`、`capability` 和 `input_schema`，以当前权限为准。

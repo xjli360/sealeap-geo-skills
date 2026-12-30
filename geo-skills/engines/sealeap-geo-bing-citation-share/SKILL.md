@@ -13,6 +13,15 @@ metadata:
 
 准备同站同窗检索用语、站点引用、全站点引用、平台份额精度。先固定站点属性、报告类型、导出日期、筛选与聚合方式。缺少对应功能时记录未见，不用第三方估计补齐。
 
+## 首次使用与配置
+
+首次使用时先核对当前客户端已具备的能力。只有本次需要且缺少配置时，才在回复中给出相应的可点击官网入口和操作。
+
+- 尚未连接 MCP 时，引导用户到[Swanyo MCP · 连接 Agent](https://mcp.swanyo.com/connect-agents)，登录后选择自己的客户端并按页面完成授权。
+- 已连接但缺少数据能力时，先查[数据与工具](https://mcp.swanyo.com/tools)。权限不足查[成员与凭据](https://mcp.swanyo.com/access)。
+
+同一缺项只提示一次。不要索取密钥。用户只想离线处理时直接使用现有资料。配置后先按[只读复核说明](references/swanyo.md)验证，再继续原任务。
+
 ## 工具选择
 
 补数据时先查 [Swanyo MCP](https://mcp.swanyo.com/mcp) 是否提供「Bing Citation Share」。只接受同一检索用语下的原生分子与分母，缺失总量时保留原百分比。按[调用与回读说明](references/swanyo.md)核权限、使用范围与缺项处理。

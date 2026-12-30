@@ -249,7 +249,21 @@ def review_sources(check, data, known):
     return by_id
 
 
+SETUP_PAGES = {
+    "connect": "https://mcp.swanyo.com/connect-agents",
+    "access": "https://mcp.swanyo.com/access",
+    "tools": "https://mcp.swanyo.com/tools",
+    "stores": "https://mcp.swanyo.com/authorizations",
+    "contracts": "https://mcp.swanyo.com/call-docs",
+    "usage": "https://mcp.swanyo.com/usage",
+    "key": "https://model.swanyo.com/key",
+    "catalog": "https://model.swanyo.com/model_list",
+    "docs": "https://model.swanyo.com/docs",
+    "account": "https://model.swanyo.com/console",
+}
+
 SWANYO_LINKS = {
+    *SETUP_PAGES.values(),
     "https://mcp.swanyo.com",
     "https://mcp.swanyo.com/mcp",
     "https://mcp.swanyo.com/api/client/install-guide",
@@ -274,6 +288,8 @@ def swanyo_checks(check, data, assets):
     check(len(sources) == len(directory["sources"]), "duplicate candidate")
     mapping = {k: [] for k in sources}
     dashboard = read(ROOT / "SWANYO.md")
+    for url in SETUP_PAGES.values():
+        check(url in dashboard, "missing setup page in SWANYO.md")
     for key, s in sources.items():
         check(
             key == s["provider"] + "/" + s["capability"] and key in dashboard,
@@ -356,10 +372,32 @@ def swanyo_checks(check, data, assets):
         base = COLLECTION / entry["path"]
         doc = base / "references/swanyo.md"
         check(r["purpose"] in read(base / "SKILL.md"), "missing task boundary: " + name)
+        entrypoint = read(base / "SKILL.md")
         if expected == "local":
             check(not doc.exists(), "local task must stay offline: " + name)
+            check(
+                not any(u in entrypoint for u in SETUP_PAGES.values()),
+                "unexpected setup: " + name,
+            )
             continue
         content = read(doc)
+        required = set()
+        if ids or r["discovery"]:
+            required.update(["connect", "tools", "access", "usage", "contracts"])
+        if store:
+            required.add("stores")
+        if r["model_role"]:
+            required.update(["key", "docs", "catalog", "account"])
+        for key, url in SETUP_PAGES.items():
+            check(
+                (url in content) == (key in required),
+                "incorrect setup route: " + name + "/" + key,
+            )
+            if key in ("connect", "key", "stores"):
+                check(
+                    (url in entrypoint) == (key in required),
+                    "incorrect first-use link: " + name + "/" + key,
+                )
         check(
             r["purpose"] in content
             and "references/swanyo.md" in read(base / "SKILL.md"),
